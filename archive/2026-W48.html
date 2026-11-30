@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Digest · Week of Nov 23 - 29, 2026</title>
+<meta content="A weekly distilled digest of AI/ML news worth an engineer's time." name="description"/>
+<style>
+  :root {
+    --bg: #0a0c11;
+    --surface: #12151d;
+    --surface-2: #1a1f2b;
+    --border: #252c3b;
+    --text: #e8eaf0;
+    --muted: #8a91a5;
+    --accent: #6ee7b7;
+    --c-models: #7dd3fc;
+    --c-agents: #c4b5fd;
+    --c-industry: #fcd34d;
+    --c-safety: #fca5a5;
+    --c-research: #f0abfc;
+    --c-craft: #6ee7b7;
+    --c-tools: #93c5fd;
+    --c-web: #fdba74;
+    --c-open: #5eead4;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6; -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 0 18px 90px; }
+
+  /* ---------- HERO HEADER ---------- */
+  header.hero { padding: 48px 0 26px; position: relative; }
+  .hero-glow {
+    position: absolute; inset: -80px -40px auto; height: 300px;
+    background:
+      radial-gradient(420px 200px at 15% 20%, rgba(110,231,183,0.13), transparent 70%),
+      radial-gradient(380px 220px at 85% 0%, rgba(196,181,253,0.12), transparent 70%);
+    pointer-events: none;
+  }
+  .kicker { color: var(--accent); font-size: 11.5px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 12px; }
+  h1 { font-size: 36px; font-weight: 800; letter-spacing: -1px; line-height: 1.1; }
+  h1 em {
+    font-style: normal;
+    background: linear-gradient(90deg, var(--accent), var(--c-models));
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .sub { color: var(--muted); margin-top: 12px; font-size: 15px; max-width: 46ch; }
+  .week-range {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin-top: 18px; padding: 7px 15px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 999px; font-size: 13px; color: var(--muted);
+  }
+  .week-range b { color: var(--text); font-weight: 600; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+
+  /* ---------- 30-SECOND VERSION ---------- */
+  .scan {
+    margin-top: 8px;
+    background: linear-gradient(160deg, #131824, #0e1119 75%);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 22px 20px 14px;
+  }
+  .scan-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px; }
+  .scan-head h2 { font-size: 19px; font-weight: 800; letter-spacing: -0.3px; }
+  .scan-head span { color: var(--muted); font-size: 12.5px; }
+  .scan-day { margin-top: 14px; }
+  .scan-day .sd {
+    font-size: 10.5px; font-weight: 800; letter-spacing: 1.8px; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 6px;
+  }
+  .scan-line {
+    display: flex; gap: 10px; align-items: flex-start;
+    padding: 5px 0; font-size: 14px; line-height: 1.5;
+  }
+  .scan-line .bullet {
+    flex: none; width: 8px; height: 8px; border-radius: 50%;
+    background: var(--tagc, var(--muted)); margin-top: 7px;
+    box-shadow: 0 0 8px color-mix(in srgb, var(--tagc, #8a91a5) 60%, transparent);
+  }
+  .scan-line a { color: var(--text); text-decoration: none; }
+  .scan-line a:hover b { color: var(--accent); }
+  .scan-line b { font-weight: 650; }
+  .scan-line .rest { color: #b9c0cf; }
+
+  /* ---------- DAY NAV ---------- */
+  nav.daynav {
+    display: flex; gap: 7px; flex-wrap: wrap;
+    padding: 14px 0 10px; position: sticky; top: 0;
+    background: linear-gradient(var(--bg) 82%, transparent); z-index: 10;
+  }
+  nav.daynav a {
+    font-size: 12px; font-weight: 600; color: var(--muted);
+    text-decoration: none; padding: 6px 12px;
+    border: 1px solid var(--border); border-radius: 999px;
+    background: rgba(18,21,29,0.85); backdrop-filter: blur(6px); transition: all .15s;
+  }
+  nav.daynav a:hover { color: var(--bg); background: var(--accent); border-color: var(--accent); }
+
+  /* ---------- DAY SECTIONS ---------- */
+  section.day { margin-top: 38px; scroll-margin-top: 104px; }
+  details.card { scroll-margin-top: 104px; }
+  .day-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .day-head h2 { font-size: 24px; font-weight: 800; letter-spacing: -0.5px; }
+  .day-head .date { color: var(--muted); font-size: 13px; font-weight: 500; }
+  .day-head .line { flex: 1; height: 1px; background: linear-gradient(90deg, var(--border), transparent); }
+
+  /* ---------- COLLAPSIBLE CARDS ---------- */
+  details.card {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  details.card::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 3px; background: var(--tagc, var(--border)); opacity: .8;
+  }
+  details.card summary {
+    list-style: none; cursor: pointer;
+    padding: 16px 18px;
+    display: flex; align-items: flex-start; gap: 12px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  details.card summary::-webkit-details-marker { display: none; }
+  details.card summary .sum-main { flex: 1; min-width: 0; }
+  details.card summary h3 { font-size: 15.5px; font-weight: 650; line-height: 1.4; letter-spacing: -0.1px; }
+  details.card[open] { border-color: #33405a; }
+  .chev {
+    flex: none; color: var(--muted); font-size: 18px; line-height: 1.2;
+    transition: transform .18s ease; margin-top: 1px;
+  }
+  details.card[open] .chev { transform: rotate(90deg); color: var(--accent); }
+  .card-body { padding: 0 18px 16px 48px; }
+  .card-body .takeaway { font-size: 14.5px; color: #c3c9d6; }
+  .why {
+    margin-top: 11px; font-size: 13.5px; line-height: 1.55; color: #a7f3d0;
+    background: rgba(110,231,183,0.06); border-radius: 10px; padding: 10px 13px;
+  }
+  .why b { color: var(--accent); font-weight: 700; }
+  .meta { margin-top: 12px; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .tag {
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 999px;
+    color: var(--tagc, var(--muted));
+    background: color-mix(in srgb, var(--tagc, #8a91a5) 10%, transparent);
+    border: 1px solid color-mix(in srgb, var(--tagc, #8a91a5) 30%, transparent);
+  }
+  .meta.in-summary { margin-top: 8px; }
+  .srclink { font-size: 13px; font-weight: 600; color: var(--c-models); text-decoration: none; margin-left: auto; }
+  .srclink:hover { text-decoration: underline; }
+  .srclink + .srclink { margin-left: 4px; }
+
+  details.card summary h3 a { color: inherit; text-decoration: none; }
+  details.card summary h3 a:hover { color: var(--tagc, var(--accent)); text-decoration: underline; text-underline-offset: 3px; }
+  .t-models { --tagc: var(--c-models); }
+  .t-agents { --tagc: var(--c-agents); }
+  .t-industry { --tagc: var(--c-industry); }
+  .t-safety { --tagc: var(--c-safety); }
+  .t-research, .t-llm { --tagc: var(--c-research); }
+  .t-craft, .t-mlops { --tagc: var(--c-craft); }
+  .t-tools, .t-inference, .t-rag, .t-tooling { --tagc: var(--c-tools); }
+  .t-web { --tagc: var(--c-web); }
+  .t-event { --tagc: var(--c-industry); }
+  .t-roundup { --tagc: var(--c-agents); }
+  .t-open { --tagc: var(--c-open); }
+
+  /* ---------- PICK OF THE WEEK ---------- */
+  .pick {
+    margin-top: 36px; border-radius: 20px; padding: 1px;
+    background: linear-gradient(135deg, rgba(110,231,183,0.55), rgba(125,211,252,0.45), rgba(196,181,253,0.5));
+  }
+  .pick-inner { background: linear-gradient(160deg, #131824, #0e1119 70%); border-radius: 19px; padding: 22px 20px 16px; }
+  .pick-label {
+    display: inline-block; font-size: 10.5px; font-weight: 800;
+    letter-spacing: 2.2px; text-transform: uppercase; color: #0a0c11;
+    background: linear-gradient(90deg, var(--accent), var(--c-models));
+    padding: 4px 12px; border-radius: 999px; margin-bottom: 12px;
+  }
+  .pick h3 { font-size: 20px; font-weight: 800; letter-spacing: -0.3px; line-height: 1.3; }
+  .pick h3 a { color: var(--text); text-decoration: none; }
+  .pick h3 a:hover { color: var(--accent); }
+  .pick .takeaway { font-size: 15px; margin-top: 9px; color: #c3c9d6; }
+
+
+  /* ---------- BOOKMARKS ---------- */
+  .bm {
+    flex: none; order: 3;
+    background: none; border: none; cursor: pointer;
+    color: var(--muted); padding: 9px; margin: -9px -11px -5px 0;
+    border-radius: 8px; transition: color .15s, transform .15s;
+    position: relative; z-index: 2;
+  }
+  .bm:hover { color: var(--accent); transform: scale(1.12); }
+  .bm.saved { color: var(--accent); }
+  .bm.saved svg path { fill: var(--accent); }
+  .bm-pick { float: right; margin: -6px -4px 0 0; }
+  #saved-view .sv-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 14px 16px; margin-bottom: 10px;
+    border-left: 3px solid var(--tagc, var(--border));
+  }
+  #saved-view .sv-item a {
+    flex: 1; color: var(--text); text-decoration: none;
+    font-size: 14.5px; font-weight: 600; line-height: 1.45;
+  }
+  #saved-view .sv-item a:hover { color: var(--accent); }
+  #saved-view .sv-date { font-size: 11.5px; color: var(--muted); flex: none; margin-top: 2px; }
+  #nav-saved.active { color: var(--bg); background: var(--accent); border-color: var(--accent); }
+
+  /* ---------- ARCHIVE / FOOTER ---------- */
+  section.archive { margin-top: 56px; border-top: 1px solid var(--border); padding-top: 28px; }
+  section.archive h2 { font-size: 21px; font-weight: 800; letter-spacing: -0.3px; margin-bottom: 12px; }
+  .archive-empty {
+    color: var(--muted); font-size: 14px;
+    background: var(--surface); border: 1px dashed var(--border);
+    border-radius: 16px; padding: 20px; text-align: center;
+  }
+  footer {
+    margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--border);
+    color: var(--muted); font-size: 12.5px; text-align: center; line-height: 1.8;
+  }
+
+  /* ---------- DESKTOP ---------- */
+  @media (min-width: 1024px) {
+    .wrap { max-width: 1180px; }
+    .layout { display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 44px; align-items: start; }
+    aside.side {
+      position: sticky; top: 24px;
+      max-height: calc(100vh - 48px); overflow-y: auto;
+      scrollbar-width: thin; scrollbar-color: var(--border) transparent;
+    }
+    aside.side .scan { margin-top: 0; }
+    section.day {
+      display: grid; grid-template-columns: 1fr 1fr;
+      column-gap: 14px; row-gap: 12px;
+    }
+    .day-head { grid-column: 1 / -1; margin-bottom: 2px; }
+    details.card { margin-bottom: 0; }
+    .day-head .line { margin-left: 8px; }
+    h1 { font-size: 44px; }
+    .sub { font-size: 16px; }
+  }
+
+  @media (max-width: 480px) {
+    h1 { font-size: 28px; }
+    .day-head h2 { font-size: 22px; }
+    header.hero { padding: 38px 0 22px; }
+    .card-body { padding-left: 30px; }
+    details.card summary { padding: 14px 15px; }
+    .archive-item { flex-direction: column; align-items: flex-start; gap: 4px; }
+    .archive-item a { white-space: nowrap; }
+  }
+  .archive-item { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
+  .archive-item a { color: var(--text); font-weight: 650; text-decoration: none; }
+  .archive-item a:hover { color: var(--accent); }
+  .archive-item span { color: var(--muted); font-size: 12.5px; flex: none; }
+
+@media (max-width:480px){.hero-glow{inset:-80px 0 auto}.archive-item{flex-direction:column;align-items:flex-start;gap:4px}.archive-item a{white-space:normal}.archive-item span{max-width:100%;overflow-wrap:anywhere}}
+
+section.day[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="hero-glow"></div><div class="kicker">AI Digest</div><h1>Your week in AI &amp; ML, <em>distilled.</em></h1><p class="sub">Scan the 30-second version, tap open whatever earns your time, skip the rest. Fresh week every Monday.</p><div class="week-range"><span class="dot"></span>This week: <b>Nov 23 - 29, 2026</b></div></header>
+<div class="layout"><aside class="side"><div class="scan">
+<div class="scan-head">
+<h2>The 30-second version</h2>
+<span>35 stories, zero scrolling</span>
+</div>
+<div class="scan-day">
+<div class="sd">Mon 23</div>
+<div class="scan-line t-models">
+<span class="bullet"></span>
+<a href="#s-glm-54-loop">
+<b>GLM-5.4 loops 28 layers twice at 750B scale.</b> <span class="rest">Z.ai claims 2T-3T-level intelligence and 70-80 tok/s at peak, but the API, weights and full benchmark table are not public yet.</span>
+</a>
+</div>
+<div class="scan-line t-industry">
+<span class="bullet"></span>
+<a href="#s-openrouter-zdr-incidents">
+<b>OpenRouter removes three providers and 125 ZDR endpoints.</b> <span class="rest">Security researchers found provider-side data-policy failures. OpenRouter says its own systems were not breached and has notified potentially affected customers.</span>
+</a>
+</div>
+<div class="scan-line t-agents">
+<span class="bullet"></span>
+<a href="#s-rudderstack-jev-shadow">
+<b>RudderStack&#x27;s Jev shadow test lost to its one-loop agent.</b> <span class="rest">Across about 9,600 real shadow runs, evidence gathering made the Jev version 7% costlier and 60% slower, even though Jev answered in under 0.1 seconds.</span>
+</a>
+</div>
+<div class="scan-line t-craft">
+<span class="bullet"></span>
+<a href="#s-hf-agentic-evals">
+<b>Hugging Face turns agent evals into maintained software.</b> <span class="rest">A practical guide covers oracle, no-op and shortcut checks, trace review, pass@k versus pass^k, contamination, and what to open or protect.</span>
+</a>
+</div>
+<div class="scan-line t-craft">
+<span class="bullet"></span>
+<a href="#s-vllm-nvme-kv">
+<b>vLLM shows NVMe can replace the DRAM KV tier.</b> <span class="rest">A 1.8TB NVMe pool matched same-size DRAM within 1% at 48-96 sessions by retaining agent prefixes longer; heavy-read and model-shape caveats remain.</span>
+</a>
+</div>
+</div>
+<div class="scan-day">
+<div class="sd">Tue 24</div>
+<div class="scan-line t-agents">
+<span class="bullet"></span>
+<a href="#s-claude-ship">
+<b>Claude Ship can review, fix and approve PRs under repo policy.</b> <span class="rest">Code Review is GA, while PR Steward and policy-based Claude Approvals are beta for Team and Enterprise GitHub repos.</span>
+</a>
+</div>
+<div class="scan-line t-industry">
+<span class="bullet"></span>
+<a href="#s-openai-cisco-shirudo">
+<b>OpenAI and Cisco open-source Shirudo for live Linux shields.</b> <span class="rest">The eBPF runtime can test and deploy signed temporary shields without restarting a service, with TPM-backed records of what loaded.</span>
+</a>
+</div>
+<div class="scan-line t-agents">
+<span class="bullet"></span>
+<a href="#s-medical-decision-models">
+<b>John Snow Labs ships medical decision models for private deployment.</b> <span class="rest">Medical DM Small and Nano return typed clinical judgments; vendor claims 0.917 and 0.901 composite scores, 40ms and 24ms per note, plus CPU PHI screening.</span>
+</a>
+</div>
+<div class="scan-line t-agents">
+<span class="bullet"></span>
+<a href="#s-gemini-file-slicing">
+<b>Gemini API slices Office files, PDFs and media server-side.</b> <span class="rest">Upload once, then ask for pages, cell ranges, clips, layers or resolutions across turns; Google bills tokens only for the parts inspected.</span>
+</a>
+</div>
+<div class="scan-line t-craft">
+<span class="bullet"></span>
+<a href="#s-durable-agent-stacks">
+<b>Two CodeClimb builds separate durable agents from convenient agents.</b> <span class="rest">The same long-running coding agent favored Inngest on durability, DevEx, cost and SDK reach, and LangChain on observability and deployment; the article is Inngest-sponsored.</span>
+</a>
+</div>
+</div>
+<div class="scan-day">
+<div class="sd">Wed 25</div>
+<div class="scan-line t-research">
+<span class="bullet"></span>
+<a href="#s-gpt6-protein-design">
+<b>GPT-6 designs proteins with prompts and code.</b> <span class="rest">OpenAI reports lab evidence of binding across five targets, but specialized models still filtered candidates and full structure prediction remains weak.</span>
+</a>
+</div>
+<div class="scan-line t-agents">
+<span class="bullet"></span>
+<a href="#s-mcp-skills-tasks">
+<b>MCP servers can ship skills and run long tasks.</b> <span class="rest">Skills over MCP is public beta; Tasks and Elicitation are GA, so servers can hold expertise, run background work and ask for user approval mid-flow.</span>
+</a>
+</div>
+<div class="scan-line t-models">
+<span class="bullet"></span>
+<a href="#s-ernie-flash-preview">
+<b>Baidu opens ERNIE 5.5 Flash Preview weights.</b> <span class="rest">The 280B-total, 14B-active MoE has a 1M context, FP4 expert weights and day-one SGLang and vLLM paths, under Apache 2.0.</span>
+</a>
+</div>
+<div class="scan-line t-agents">
+<span class="bullet"></span>
+<a href="#s-langsmith-agent-lake">
+<b>LangChain turns LangSmith traces into an agent lake.</b> <span class="rest">SmithDB stores traces and outcomes, while online evals, decision models, AI Search, Engine and SmithTune mine them for agent improvement.</span>
+</a>
+</div>
+<div class="scan-line t-craft">
+<span class="bullet"></span>
+<a href="#s-kv-aware-load-balancing">
+<b>KV-aware routing beats least-busy load balancing.</b> <span class="rest">Route by reusable prefix blocks plus queue cost, keep stable prompt prefixes first, and benchmark TTFT rather than cache hits alone.</span>
+</a>
+</div>
+</div>
+<div class="scan-day">
+<div class="sd">Thu 26</div>
+<div class="scan-line t-research">
+<span class="bullet"></span>
+<a href="#s-antigravity-mass-spec-skills">
+<b>DeepMind gives Antigravity mass-spec chemistry skills.</b> <span class="rest">Gemini now calls trusted mass-spec tools and databases, matching frontier accuracy with a lightweight model on a 100-compound library benchmark.</span>
+</a>
+</div>
+<div class="scan-line t-models">
+<span class="bullet"></span>
+<a href="#s-bonsai-25-27b">
+<b>PrismML packs a 27B agent model into 5.9GB.</b> <span class="rest">Ternary Bonsai 2.5 keeps Qwen3.8-27B tool calling near FP16 while fitting in 5.93GB, with Apache 2.0 GGUF and MLX packs.</span>
+</a>
+</div>
+<div class="scan-line t-craft">
+<span class="bullet"></span>
+<a href="#s-anthropic-rust-api-verification">
+<b>Anthropic shadow-tested its Rust API against production.</b> <span class="rest">After tests showed 98% pass but only 25% production parity, Anthropic replayed one model output, fingerprinted diffs and let agents fix them.</span>
+</a>
+</div>
+<div class="scan-line t-agents">
+<span class="bullet"></span>
+<a href="#s-docker-agent-sandboxes">
+<b>Docker Sandboxes give coding agents their own daemon.</b> <span class="rest">A microVM with a private Docker daemon lets an agent build containers without the host socket that can expose unrelated files.</span>
+</a>
+</div>
+<div class="scan-line t-inference">
+<span class="bullet"></span>
+<a href="#s-magnitude-expert-streaming">
+<b>Magnitude streams MoE experts from SSD to RAM.</b> <span class="rest">The Apache 2.0 local inference engine tiers GPU, RAM and NVMe, prefetching sparse experts instead of requiring every weight in VRAM.</span>
+</a>
+</div>
+</div>
+<div class="scan-day">
+<div class="sd">Fri 27</div>
+<div class="scan-line t-agents">
+<span class="bullet"></span>
+<a href="#s-microsoft-decision-11-ga">
+<b>Microsoft opens Decision-1.1 for typed app routing.</b> <span class="rest">GA in Foundry and through OpenRouter and Vercel, it returns noul, choice and score probabilities for classification, routing, grading and gates.</span>
+</a>
+</div>
+<div class="scan-line t-agents">
+<span class="bullet"></span>
+<a href="#s-spring-ai-decision-model-api">
+<b>Spring AI gives decision models a typed API.</b> <span class="rest">Spring AI 2.1 supports Ollama, OpenAI Decisions and System One providers such as Jev and Laya, with one-call probabilities and thresholds.</span>
+</a>
+</div>
+<div class="scan-line t-agents">
+<span class="bullet"></span>
+<a href="#s-antigravity-orchestrator-handoff">
+<b>Antigravity Orchestrator splits planning from execution.</b> <span class="rest">Gemini 4 Carbon or Neon plans while Hydrogen edits and tests, handing back on friction; Google claims 24% less quota and 19% faster runs.</span>
+</a>
+</div>
+<div class="scan-line t-inference">
+<span class="bullet"></span>
+<a href="#s-lmcache-disaggregated-kv">
+<b>LMCache moves KV cache work out of the engine.</b> <span class="rest">The Apache 2.0 layer tiers KV across GPU, CPU, disk and remote stores, reusing prefixes across serving engines and surviving cache-process failures.</span>
+</a>
+</div>
+<div class="scan-line t-inference">
+<span class="bullet"></span>
+<a href="#s-llamacpp-1-release">
+<b>llama.cpp reaches 1.0 with a server hardening pass.</b> <span class="rest">The release cleans the API, adds FP8 KV caches and a MoE host-memory cache, and ships a redesigned web UI with TTS.</span>
+</a>
+</div>
+<div class="scan-day">
+<div class="sd">Sat 28</div>
+<div class="scan-line t-agents">
+<span class="bullet"></span>
+<a href="#s-aws-strands-decider-v2">
+<b>AWS open-sources five calibrated Decider v2 models.</b> <span class="rest">The Apache 2.0 Gemma 4 family reads shared context bidirectionally and returns option probabilities for agent routing, gating and evaluation.</span>
+</a>
+</div>
+<div class="scan-line t-craft">
+<span class="bullet"></span>
+<a href="#s-langwatch-scenario-agent-tests">
+<b>Scenario tests agents by simulating users and judges.</b> <span class="rest">The framework-agnostic library plugs into pytest with one call() adapter, so prompt and tool changes get conversation-level regression tests.</span>
+</a>
+</div>
+<div class="scan-line t-tools">
+<span class="bullet"></span>
+<a href="#s-nemotron-parse-open-data">
+<b>NVIDIA opens 18.88M document-training examples.</b> <span class="rest">Nemotron 3.5 Parse adds chart, table and OCR datasets, an SFT-to-RLVR recipe, and DFlash2 decoding for faster structured extraction.</span>
+</a>
+</div>
+<div class="scan-line t-open">
+<span class="bullet"></span>
+<a href="#s-gigachat-4-open-moe">
+<b>GigaChat 4 releases a 708B MIT-licensed MoE.</b> <span class="rest">The 41B-active model combines hybrid attention, a 1M-token context and instant/reasoning modes; vendor tables still trail some rivals.</span>
+</a>
+</div>
+<div class="scan-line t-safety">
+<span class="bullet"></span>
+<a href="#s-1password-github-cicd-incident">
+<b>1Password traces a backend breach to a GitHub account.</b> <span class="rest">Vaults stayed encrypted, but the attacker reached source, backend services and CI/CD credentials, a warning for agent-connected development pipelines.</span>
+</a>
+</div>
+
+<div class="scan-day">
+<div class="sd">Sun 29</div>
+<div class="scan-line t-agents">
+<span class="bullet"></span>
+<a href="#s-liquid-d13-ultra">
+<b>Liquid d1.3-ultra takes the decision-model lead.</b> <span class="rest">Artificial Analysis ranks the new d1.3-ultra first, adding top-k rankings and image/audio extraction, but Liquid docs still lag the launch.</span>
+</a>
+</div>
+<div class="scan-line t-research">
+<span class="bullet"></span>
+<a href="#s-google-cogentic-six-papers">
+<b>Google's Cogentic agent posts six autonomous math papers.</b> <span class="rest">The Gemini 4 prove-verify harness claims new bounds across factoring, discrete logs, Nash and log-rank; Lean files are promised, not public.</span>
+</a>
+</div>
+<div class="scan-line t-craft">
+<span class="bullet"></span>
+<a href="#s-two-mac-tp2-inference">
+<b>Two M6 Macs split a 27B coding model for 2x inference.</b> <span class="rest">Tensor parallelism over one Thunderbolt 4 cable doubles prefill and nearly doubles decode, but the RDMA driver lowers macOS security.</span>
+</a>
+</div>
+<div class="scan-line t-open">
+<span class="bullet"></span>
+<a href="#s-lingbot-navi-spatial-memory">
+<b>Robbyant opens a robot navigator with reusable 3D memory.</b> <span class="rest">LingBot-Navi ships Apache 2.0 Qwen-based weights, inference code and 511 reconstructed real scenes; reference success rates remain modest.</span>
+</a>
+</div>
+<div class="scan-line t-safety">
+<span class="bullet"></span>
+<a href="#s-sap-github-token-incident">
+<b>SAP investigates stolen tokens and modified GitHub source.</b> <span class="rest">SAP says it found no customer business data access so far; reports say employee tokens were used to copy and change code.</span>
+</a>
+</div>
+</div>
+</div></div></aside>
+<main class="main"><div class="pick">
+<div class="pick-inner" data-tagcls="t-agents" data-title="AWS open-sources five calibrated Decider v2 models" data-url="https://strandsagents.com/blog/introducing-strands-decider-v2/">
+<button aria-label="Save for later" class="bm bm-pick" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+<span class="pick-label">Pick of the week</span>
+<h3>
+<a href="https://strandsagents.com/blog/introducing-strands-decider-v2/" rel="noopener" target="_blank">AWS open-sources five calibrated Decider v2 models</a>
+</h3>
+<p class="takeaway">Strands Decider v2 is a family of Apache 2.0 system-one models from E2B to 31B. They do not generate prose: they read the state and return a probability for each allowed decision in one forward pass, ready for routing, tool gates and evaluation.</p>
+<p class="takeaway">The useful advance is calibration plus open weights. AWS reports 82.1 average on six text benchmarks for the 31B model, expected calibration error down to 0.027, and a Haiku/Sonnet router reaching 94% of Sonnet task success at 44% of the cost. Treat those as vendor results and calibrate thresholds on your own traces.</p>
+<div class="meta">
+<span class="tag t-agents">Agents</span>
+<span class="tag t-agents">Apache 2.0</span>
+<a class="srclink" href="https://strandsagents.com/blog/introducing-strands-decider-v2/" rel="noopener" target="_blank">Strands →</a>
+</div>
+</div>
+</div>
+<nav class="daynav">
+<a href="#mon">Mon 23</a>
+<a href="#tue">Tue 24</a>
+<a href="#wed">Wed 25</a>
+<a href="#thu">Thu 26</a>
+<a href="#fri">Fri 27</a>
+<a href="#sat">Sat 28</a>
+<a href="#sun">Sun 29</a>
+<a href="#saved" id="nav-saved">Saved</a>
+<a href="#archive">Archive</a>
+</nav> <section class="day" id="mon">
+<div class="day-head">
+<h2>Monday</h2>
+<span>Nov 23</span>
+</div>
+<details class="card t-models" data-tagcls="t-models" data-title="GLM-5.4 loops 28 layers twice at 750B scale" data-url="https://z.ai/blog/glm-5.4" id="s-glm-54-loop">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://z.ai/blog/glm-5.4" rel="noopener" target="_blank">GLM-5.4 loops 28 layers twice at 750B scale</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">Models</span>
+<span class="tag">Web</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Z.ai launched GLM-5.4, its first flagship Loop Transformer. It runs 28 layers of the GLM-5 base model for two iterations at the 750B scale, with per-token gated updates, a hybrid global-plus-sliding-window KV cache, and sparse attention index reuse to keep the second pass affordable. Z.ai claims intelligence comparable to 2T-3T models, up to 200 tok/s off-peak and 70-80 tok/s at peak load; its 30B iso-parameter ablation also cut average thinking length by 10-14% on most benchmarks.</p>
+<div class="why">
+<b>Why it matters:</b> This is another signal that repeated depth may buy reasoning without storing more weights, following last week&#x27;s Inkling work. Treat the headline capability as a vendor claim: the public post has the architecture and a 30B ablation, but no GLM-5.4 model card or benchmark table. API access is listed as coming soon and open weights are waiting on safety hardening, so the useful next check is independent coding quality, loop latency and cost per completed task.</div>
+<div class="meta">
+<a class="srclink" href="https://z.ai/blog/glm-5.4" rel="noopener" target="_blank">Z.ai →</a>
+</div>
+</div>
+</details>
+<details class="card t-industry" data-tagcls="t-industry" data-title="OpenRouter removes three providers and 125 ZDR endpoints" data-url="https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/" id="s-openrouter-zdr-incidents">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/" rel="noopener" target="_blank">OpenRouter removes three providers and 125 ZDR endpoints</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">Industry</span>
+<span class="tag">Web</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">OpenRouter said researchers found that some inference providers had data compromised or were not upholding their stated data policies. OpenRouter off-boarded three providers, removed 125 endpoints from Zero Data Retention eligibility, notified potentially affected customers, and started ongoing policy tests plus network-path verification. OpenRouter says the findings did not show a breach or unauthorized access to OpenRouter itself.</p>
+<div class="why">
+<b>Why it matters:</b> If you route production prompts through a model marketplace, ZDR is a per-endpoint operational claim, not a permanent property of the platform. Check whether your account was notified, pin sensitive traffic to providers whose policies you have reviewed, and keep an incident path for endpoints that silently lose ZDR eligibility. The provider-specific notices are linked from OpenRouter&#x27;s post.</div>
+<div class="meta">
+<a class="srclink" href="https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/" rel="noopener" target="_blank">OpenRouter →</a>
+</div>
+</div>
+</details>
+<details class="card t-agents" data-tagcls="t-agents" data-title="RudderStack&#x27;s Jev shadow test lost to its one-loop agent" data-url="https://www.rudderstack.com/blog/faster-decision-model-made-our-agent-slower/" id="s-rudderstack-jev-shadow">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://www.rudderstack.com/blog/faster-decision-model-made-our-agent-slower/" rel="noopener" target="_blank">RudderStack&#x27;s Jev shadow test lost to its one-loop agent</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">Agents</span>
+<span class="tag">Web</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">RudderStack split a one-loop production agent into an evidence-gathering LLM step plus Jev decision calls. Jev itself did what it promised: under 0.1 seconds and about $0.00015 per decision. But over roughly 9,600 comparable real runs, the full shadow version took 7.2 seconds against 4.5 and cost $0.00411 against $0.00383, about 7% more. The evidence step cost about as much as the whole existing agent.</p>
+<div class="why">
+<b>Why it matters:</b> This is the useful decision-model production lesson: the final choice is often not the expensive part. About three-quarters of RudderStack&#x27;s cost was reading context and tool results, so a typed judge pays when the evidence is already in the prompt, such as a final reviewer, not when another LLM must run the tool loop first. The post is honest about the remaining gap: it did not establish whether a tuned Jev chooses as well as the current agent.</div>
+<div class="meta">
+<a class="srclink" href="https://www.rudderstack.com/blog/faster-decision-model-made-our-agent-slower/" rel="noopener" target="_blank">RudderStack →</a>
+</div>
+</div>
+</details>
+<details class="card t-craft" data-tagcls="t-craft" data-title="Hugging Face turns agent evals into maintained software" data-url="https://huggingface.co/blog/agentic-evals" id="s-hf-agentic-evals">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://huggingface.co/blog/agentic-evals" rel="noopener" target="_blank">Hugging Face turns agent evals into maintained software</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">Craft</span>
+<span class="tag">Web</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Hugging Face&#x27;s new guide walks through building and maintaining an agentic evaluation: define the claim, reuse a task, run it unchanged, adapt it, check the eval, read traces, report the score, and compare models. Its example reuses Harbor and Terminal-Bench, builds eight synthetic Raman-lab tasks, and separates pass@3 (7/8 tasks passed at least once) from pass^3 (1/8 passed every time). It also shows how traces exposed 19 of 24 rollouts that declared completion before useful output.</p>
+<div class="why">
+<b>Why it matters:</b> This is directly useful for capstone and production eval design. Score what changed in the environment, not what the agent claims; make the oracle pass, the no-op fail, and a shortcut fail; read traces before publishing a score; and report uncertainty plus known benchmark flaws. The guide&#x27;s checklist for what to open, what to protect, and when to refresh tasks is a good template for an eval that has to survive real use.</div>
+<div class="meta">
+<a class="srclink" href="https://huggingface.co/blog/agentic-evals" rel="noopener" target="_blank">Hugging Face →</a>
+</div>
+</div>
+</details>
+<details class="card t-craft" data-tagcls="t-craft" data-title="vLLM shows NVMe can replace the DRAM KV tier" data-url="https://vllm.ai/blog/2026-11-23-skip-the-dram-tier" id="s-vllm-nvme-kv">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://vllm.ai/blog/2026-11-23-skip-the-dram-tier" rel="noopener" target="_blank">vLLM shows NVMe can replace the DRAM KV tier</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">Craft</span>
+<span class="tag">Web</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">A vLLM/MoRI serving test put a 1.8TB agent KV pool on two local NVMe drives, using only about 80GB of DRAM for write buffering and read staging. On replayed Claude Code sessions, Kimi-K3 throughput stayed within 1% of a same-size DRAM pool at 48, 70 and 96 concurrent sessions. The argument is retention: Kimi-K3 wrote 2.3-4.6TB of KV an hour, so a 1.8TB pool held only 23-47 minutes regardless of medium, while NVMe makes longer retention cheaper.</p>
+<div class="why">
+<b>Why it matters:</b> For agent serving, throughput followed KV hit rate more than pool latency because asynchronous loads finished while requests waited for prefill. The actionable model is to size the pool from session pause times and write rate, not just buy the fastest memory. Caveats are explicit: tests used AMD MI355X nodes, Kimi-K3 and DeepSeek models with low KV per token, many key runs were single runs, and NVMe is unproven where the pool serves most prompt tokens.</div>
+<div class="meta">
+<a class="srclink" href="https://vllm.ai/blog/2026-11-23-skip-the-dram-tier" rel="noopener" target="_blank">vLLM →</a>
+</div>
+</div>
+</details>
+</section>
+<section class="day" id="tue">
+<div class="day-head">
+<h2>Tuesday</h2>
+<span>Nov 24</span>
+</div>
+<details class="card t-agents" data-tagcls="t-agents" data-title="Claude Ship can review, fix and approve PRs under repo policy" data-url="https://claude.com/resources/articles/introducing-claude-ship" id="s-claude-ship">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://claude.com/resources/articles/introducing-claude-ship" rel="noopener" target="_blank">Claude Ship can review, fix and approve PRs under repo policy</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">Agents</span>
+<span class="tag">Web</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Anthropic launched Claude Ship in beta: Code Review checks PRs, PR Steward responds to failing CI, merge conflicts and review feedback, and Claude Approvals applies a policy file to decide what can merge. Developers can start with /ship in Claude Code; admins can enable one repository at a time, set review depth and spend limits, and run Approvals in observe-only mode. Anthropic says its own merged PRs more than doubled from June to September while the share reverted fell by more than 40%, an internal vendor metric.</p>
+<div class="why">
+<b>Why it matters:</b> This moves agents from writing code into the review and release path. The safe adoption shape is explicit: start in observe mode, keep branch protection and required checks, write an approval policy like a stricter CODEOWNERS file, and exclude security-sensitive paths from autonomous approval. Claude Ship is token-billed, and it is unavailable to organizations using Zero Data Retention, the HIPAA configuration or customer-managed encryption keys.</div>
+<div class="meta">
+<a class="srclink" href="https://claude.com/resources/articles/introducing-claude-ship" rel="noopener" target="_blank">Anthropic →</a>
+</div>
+</div>
+</details>
+<details class="card t-industry" data-tagcls="t-industry" data-title="OpenAI and Cisco open-source Shirudo for live Linux shields" data-url="https://openai.com/index/introducing-shirudo" id="s-openai-cisco-shirudo">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://openai.com/index/introducing-shirudo" rel="noopener" target="_blank">OpenAI and Cisco open-source Shirudo for live Linux shields</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">Industry</span>
+<span class="tag">Web</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">OpenAI and Cisco released Shirudo, an open-source runtime for temporary eBPF protections while patches are prepared. Shields are cryptographically signed, checked by the Linux eBPF verifier, deployed without restarting the target, and recorded with TPM-backed verification. In a controlled Java4Shell test, a Codex-generated shield added a Base64 input check to a running Elasticsearch process and blocked the exploit while the service stayed up.</p>
+<div class="why">
+<b>Why it matters:</b> This targets the gap between knowing about a vulnerability and safely patching every host. The useful pattern is mitigation as a testable artifact: generate a narrow shield, monitor its effect on real traffic, require operator approval, then remove it after the permanent patch. It is early infrastructure, not a patch replacement; try the VM quickstart or a canary before letting any agent propose kernel-level controls.</div>
+<div class="meta">
+<a class="srclink" href="https://openai.com/index/introducing-shirudo" rel="noopener" target="_blank">OpenAI →</a>
+</div>
+</div>
+</details>
+<details class="card t-agents" data-tagcls="t-agents" data-title="John Snow Labs ships medical decision models for private deployment" data-url="https://www.johnsnowlabs.com/john-snow-labs-launches-first-commercially-available-decision-models-for-healthcare/" id="s-medical-decision-models">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://www.johnsnowlabs.com/john-snow-labs-launches-first-commercially-available-decision-models-for-healthcare/" rel="noopener" target="_blank">John Snow Labs ships medical decision models for private deployment</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">Agents</span>
+<span class="tag">Web</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">John Snow Labs launched Medical DM Small and Nano, clinical-text decision models that return a fixed answer and probability instead of generated text. The vendor reports composite scores of 0.917 and 0.901 across nine clinical task areas, about 40ms and 24ms per note, and private deployment on premises or in AWS, Azure, Databricks and Snowflake. A separate PHI Guard model screens de-identified notes on CPU. The models are available to existing customers for private deployment.</p>
+<div class="why">
+<b>Why it matters:</b> This is the Jev pattern going vertical: small typed models for high-volume judgments inside a regulated data boundary. The cost and latency could make review-every-record workflows practical, but the comparison set, pricing and weights are not public, so treat the accuracy and GPU-cost figures as vendor claims. For healthcare or enterprise data, test calibration and abstention thresholds on your own notes before routing low-confidence cases.</div>
+<div class="meta">
+<a class="srclink" href="https://www.johnsnowlabs.com/john-snow-labs-launches-first-commercially-available-decision-models-for-healthcare/" rel="noopener" target="_blank">John Snow Labs →</a>
+</div>
+</div>
+</details>
+<details class="card t-agents" data-tagcls="t-agents" data-title="Gemini API slices Office files, PDFs and media server-side" data-url="https://blog.google/innovation-and-ai/technology/developers-tools/file-slicing-controls/" id="s-gemini-file-slicing">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://blog.google/innovation-and-ai/technology/developers-tools/file-slicing-controls/" rel="noopener" target="_blank">Gemini API slices Office files, PDFs and media server-side</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">Agents</span>
+<span class="tag">Web</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Google added native file slicing controls to the Gemini API across all Gemini 4 models, plus direct upload support for Office and OpenDocument files. A Files API URI can be reused across turns while the caller or agent requests a page range, sheet tab and cells, video interval, resolution, frame rate, or content layers such as text, formulas, transcript, frames and audio. Google says tokens are billed only for the portions the model inspects.</p>
+<div class="why">
+<b>Why it matters:</b> This removes a common agent-harness failure mode: running LibreOffice, PDF renderers and ffmpeg locally just to make a file small enough to inspect. The better pattern is skim cheaply with extracted text or low-resolution previews, then zoom into the exact page, sheet or frames at high resolution. Check file retention, residency and the actual token bill on your own workload, but this can materially simplify multimodal document agents.</div>
+<div class="meta">
+<a class="srclink" href="https://blog.google/innovation-and-ai/technology/developers-tools/file-slicing-controls/" rel="noopener" target="_blank">Google →</a>
+</div>
+</div>
+</details>
+<details class="card t-craft" data-tagcls="t-craft" data-title="Two CodeClimb builds separate durable agents from convenient agents" data-url="https://www.decodingai.com/p/inngest-vs-langchain-durable-agent-stack" id="s-durable-agent-stacks">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://www.decodingai.com/p/inngest-vs-langchain-durable-agent-stack" rel="noopener" target="_blank">Two CodeClimb builds separate durable agents from convenient agents</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">Craft</span>
+<span class="tag">Web</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Paul Iusztin built the same overnight coding agent, CodeClimb, on Inngest and on LangGraph plus LangSmith. Inngest&#x27;s separate state server could notice a dead worker, resume from the last experiment or evaluation, pause for a human without holding a worker, and clean up through a later event. LangChain&#x27;s Agent Server was easier to deploy and observe, but its one-second durability batching, in-process retries and whole-run sweeper meant a crash could lose recent work and leave sandboxes running unless the author added a watchdog.</p>
+<div class="why">
+<b>Why it matters:</b> If you use LangGraph in production, do not confuse checkpoints with full crash recovery. Wrap every side effect in a named step, keep step inputs and outputs small, make cleanup a queued task rather than a process-local hope, and test a worker kill mid-run before trusting an overnight agent. The comparison is hands-on and relevant, but Inngest sponsored it, so verify the durability and cost claims on your own workload.</div>
+<div class="meta">
+<a class="srclink" href="https://www.decodingai.com/p/inngest-vs-langchain-durable-agent-stack" rel="noopener" target="_blank">Decoding AI →</a>
+</div>
+</div>
+</details>
+</section>
+<section class="day" id="wed">
+<div class="day-head">
+<h2>Wednesday</h2>
+<span>Nov 25</span>
+</div>
+<details class="card t-research" data-tagcls="t-research" data-title="GPT-6 designs proteins with prompts and code" data-url="https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/" id="s-gpt6-protein-design">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/" rel="noopener" target="_blank">GPT-6 designs proteins with prompts and code</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">Research</span>
+<span class="tag">Web</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">OpenAI reports that GPT-6 models can design protein backbones and sequences from natural-language constraints plus code, without a specialized model generating the initial design. With partner Onava, 35 of 322 GPT-6.2-designed minibinders showed binding across five targets (10.9%), and 128 of 182 redesigned antibody loops retained binding. The strongest caveat is in OpenAI&#x27;s own limitations: specialized models supplied or filtered many sequences, so this is not yet end-to-end zero-shot protein design.</p>
+<div class="why">
+<b>Why it matters:</b> The important engineering shift is a general model becoming the interface to many scientific tasks: change the prompt, not the tool pipeline. Treat the results as early vendor evidence, not a replacement for RFdiffusion, ProteinMPNN or ESMFold. The reusable pattern is to pair general reasoning with deterministic code and specialist validators, then make the filtering step explicit in the workflow.</div>
+<div class="meta">
+<a class="srclink" href="https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/" rel="noopener" target="_blank">OpenAI →</a>
+</div>
+</div>
+</details>
+<details class="card t-agents" data-tagcls="t-agents" data-title="MCP servers can ship skills and run long tasks" data-url="https://claude.com/resources/articles/skills-over-mcp-tasks-and-more" id="s-mcp-skills-tasks">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://claude.com/resources/articles/skills-over-mcp-tasks-and-more" rel="noopener" target="_blank">MCP servers can ship skills and run long tasks</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">Agents</span>
+<span class="tag">Web</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Anthropic expanded MCP in Claude: servers can publish Skills beside tools, run long jobs as Tasks, pause for structured user input with Elicitation, and soon receive files without putting them in context. Skills over MCP is in public beta for Claude and Claude Code; Tasks and Elicitation are generally available on paid individual plans and rolling out to Team and Enterprise. Anthropic also reports more than 700 million monthly MCP SDK downloads and 10,000 connectors, both vendor metrics.</p>
+<div class="why">
+<b>Why it matters:</b> This turns an MCP server from a list of calls into a versioned mini-agent interface: package the workflow, expose background execution, and ask before consequential actions. If you build tools for agents, ship the playbook with the tool and use Elicitation at money, deletion or permission boundaries instead of making the model guess. Check which client supports each extension before relying on it.</div>
+<div class="meta">
+<a class="srclink" href="https://claude.com/resources/articles/skills-over-mcp-tasks-and-more" rel="noopener" target="_blank">Anthropic →</a>
+</div>
+</div>
+</details>
+<details class="card t-models" data-tagcls="t-models" data-title="Baidu opens ERNIE 5.5 Flash Preview weights" data-url="https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview" id="s-ernie-flash-preview">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview" rel="noopener" target="_blank">Baidu opens ERNIE 5.5 Flash Preview weights</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">Models</span>
+<span class="tag">Web</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Baidu released ERNIE 5.5 Flash Preview weights on Hugging Face under Apache 2.0. The model card describes a 280B-parameter MoE with 14B active per token, a 1M-token context, FP8 blockwise weights, MXFP4 routed experts, an FP8 KV cache and a DSpark speculative-decoding head. It is an intermediate post-training checkpoint, with BF16 and FP8 variants plus SGLang and vLLM deployment paths; Baidu&#x27;s benchmark table is self-evaluated.</p>
+<div class="why">
+<b>Why it matters:</b> The 14B active-parameter count is not the memory footprint: all 280B weights still have to be resident, so plan for a multi-GPU serving node even with FP4 experts. The useful parts to study are W4A8 quantization-aware training, compressed attention, sparse attention and a draft head trained with the model. Benchmark the preview checkpoint on your own agent harness before treating it as production-ready.</div>
+<div class="meta">
+<a class="srclink" href="https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview" rel="noopener" target="_blank">Hugging Face →</a>
+</div>
+</div>
+</details>
+<details class="card t-agents" data-tagcls="t-agents" data-title="LangChain turns LangSmith traces into an agent lake" data-url="https://www.langchain.com/blog/the-agent-lake" id="s-langsmith-agent-lake">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://www.langchain.com/blog/the-agent-lake" rel="noopener" target="_blank">LangChain turns LangSmith traces into an agent lake</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">Agents</span>
+<span class="tag">Web</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">LangChain laid out its agent-lake architecture: LangSmith stores traces, threads and outcomes in SmithDB, then runs intelligent compute over them. Online evaluators and decision models classify production traces, AI Search adds natural-language trace queries, Insights groups failures, Engine proposes fixes as PRs, and SmithTune fine-tunes models from good trajectories. LangChain says Engine has analyzed more than 60 million production traces and its internal SmithTune example beat the base model on IssueBench; those are vendor-reported numbers.</p>
+<div class="why">
+<b>Why it matters:</b> This is directly relevant to production agents: traces are not just debugging logs, they are the training and evaluation corpus. Instrument outcome signals with the trace, use cheap typed classifiers for always-on filtering, and reserve LLM judges for ambiguous slices. Keep a path from detected failure to regression eval or fine-tuning data, otherwise the lake becomes storage without improvement.</div>
+<div class="meta">
+<a class="srclink" href="https://www.langchain.com/blog/the-agent-lake" rel="noopener" target="_blank">LangChain →</a>
+</div>
+</div>
+</details>
+<details class="card t-craft" data-tagcls="t-craft" data-title="KV-aware routing beats least-busy load balancing" data-url="https://blog.dailydoseofds.com/p/kv-cache-aware-load-balancing-clearly" id="s-kv-aware-load-balancing">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://blog.dailydoseofds.com/p/kv-cache-aware-load-balancing-clearly" rel="noopener" target="_blank">KV-aware routing beats least-busy load balancing</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">Craft</span>
+<span class="tag">Web</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Daily Dose of DS explains why the least-loaded model replica is not always fastest for agent traffic: another replica may already hold most of the prompt&#x27;s KV cache. A KV-aware router scores both reusable prefix blocks and existing workload, tracks block hashes that include prior context, and avoids overloading the worker with the biggest cache match. The cited SGLang v0.4 shared-prefix benchmark raised cache hits from 20% to 75% and throughput from 82,665 to 158,596 tokens/s, about 1.9x.</p>
+<div class="why">
+<b>Why it matters:</b> For agents, stable instructions and tool definitions should sit before changing user or tool content so later calls can reuse prefill. If you serve replicas, compare least-connections, prefix-cache routing and cache-aware routing on the same traffic, and measure tail time-to-first-token as well as throughput. That 1.9x result came from a workload built around long shared prefixes, so do not assume it transfers to unrelated prompts.</div>
+<div class="meta">
+<a class="srclink" href="https://blog.dailydoseofds.com/p/kv-cache-aware-load-balancing-clearly" rel="noopener" target="_blank">Daily Dose of DS →</a>
+</div>
+</div>
+</details>
+</section>
+<section class="day" id="thu">
+<div class="day-head">
+<h2>Thursday</h2>
+<span>Nov 26</span>
+</div>
+<details class="card t-research" data-tagcls="t-research" data-title="DeepMind gives Antigravity mass-spec chemistry skills" data-url="https://deepmind.google/blog/interpreting-mass-spectra-with-google-antigravity/" id="s-antigravity-mass-spec-skills">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://deepmind.google/blog/interpreting-mass-spectra-with-google-antigravity/" rel="noopener" target="_blank">DeepMind gives Antigravity mass-spec chemistry skills</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">Research</span>
+<span class="tag">Web</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Google DeepMind released Mass Spec Skills for Google Antigravity. The agent chains tools such as matchms, SIRIUS, MAGMa, MetFrag, PubChem and RDKit, then lays out the chemical evidence for review. On 100 catalogued compounds, Gemini models scored under 4% without internet or skills and around 97% with the skills; lightweight Gemini 3.8 Flash matched the frontier models. The skills are available today, but the result is library identification: mirror-image molecules, some isomers and genuinely new molecules still need more evidence.</p>
+<div class="why">
+<b>Why it matters:</b> This is the useful agent pattern: keep precise science in deterministic tools, use the model to select and chain them, and return an auditable report instead of a naked answer. It also shows why tested domain skills can beat a larger model improvising API calls. For your own agents, evaluate the tool-wrapped path separately from model-only and internet-only baselines.</div>
+<div class="meta">
+<a class="srclink" href="https://deepmind.google/blog/interpreting-mass-spectra-with-google-antigravity/" rel="noopener" target="_blank">Google DeepMind →</a>
+</div>
+</div>
+</details>
+<details class="card t-models" data-tagcls="t-models" data-title="PrismML packs a 27B agent model into 5.9GB" data-url="https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-gguf" id="s-bonsai-25-27b">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-gguf" rel="noopener" target="_blank">PrismML packs a 27B agent model into 5.9GB</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">Models</span>
+<span class="tag">Web</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">PrismML released Ternary Bonsai 2.5 27B, a Qwen3.8-27B derivative whose language weights are ternary at 1.76 bits per weight. The model card reports a 5.93GB GGUF, 262K context, optional vision and native tool calling. PrismML&#x27;s own benchmark table puts agentic tool calling at 77.2 versus 77.7 for the FP16 base and agentic coding at 54.2 versus 60.5, about 90% of full precision; the numbers are vendor-reported. Weights are Apache 2.0, with GGUF and MLX variants.</p>
+<div class="why">
+<b>Why it matters:</b> This is aimed at private, local agents rather than chat demos. If you try it, note the runtime traps: Q2_0 needs llama.cpp b11556 or newer, the tighter packs need PrismML&#x27;s fork, pass --min-p 0, and xhigh reasoning is the default. MTP draft heads speed decode on NVIDIA but slow prompt processing, so benchmark both on your workload.</div>
+<div class="meta">
+<a class="srclink" href="https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-gguf" rel="noopener" target="_blank">Hugging Face →</a>
+<a class="srclink" href="https://prismml.com/news/bonsai-2-5-27b" rel="noopener" target="_blank">PrismML →</a>
+</div>
+</div>
+</details>
+<details class="card t-craft" data-tagcls="t-craft" data-title="Anthropic shadow-tested its Rust API against production" data-url="https://www.anthropic.com/research/migrating-api-to-rust" id="s-anthropic-rust-api-verification">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://www.anthropic.com/research/migrating-api-to-rust" rel="noopener" target="_blank">Anthropic shadow-tested its Rust API against production</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">From production</span>
+<span class="tag">Web</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Anthropic migrated the Messages API from Python to Rust while traffic was up roughly 1,800x since early 2024. The new API uses about 70% less CPU per request and cuts median time to first token by about 20%. The interesting part is verification: ported tests passed about 98% while only a quarter of inputs initially matched production, so Anthropic ran the model once, replayed that output to Rust, checkpointed every processing stage, and grouped privacy-safe diff fingerprints for agent repair loops.</p>
+<div class="why">
+<b>Why it matters:</b> Generation was not the bottleneck; trust was. The transferable pattern is to make the old production system an oracle, keep requests billable only once, and record where a diff happened without reading customer text. Human review still gates fixes because a verifier can reward a shortcut that matches output without solving the real problem.</div>
+<div class="meta">
+<a class="srclink" href="https://www.anthropic.com/research/migrating-api-to-rust" rel="noopener" target="_blank">Anthropic →</a>
+</div>
+</div>
+</details>
+<details class="card t-agents" data-tagcls="t-agents" data-title="Docker Sandboxes give coding agents their own daemon" data-url="https://thenuancedperspective.substack.com/p/running-ai-agents-safely-with-docker" id="s-docker-agent-sandboxes">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://thenuancedperspective.substack.com/p/running-ai-agents-safely-with-docker" rel="noopener" target="_blank">Docker Sandboxes give coding agents their own daemon</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">Craft</span>
+<span class="tag">Web</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">A new Docker Sandboxes walkthrough explains the practical isolation levels for coding agents: host permissions, containers, then a microVM. The key demo shows why mounting the host Docker socket is dangerous: a container can ask the host daemon to start another container with sensitive folders mounted. Docker Sandboxes instead give the agent a private daemon, controlled mounts, network policies, CPU and memory limits, and authentication outside the sandbox.</p>
+<div class="why">
+<b>Why it matters:</b> Before giving Claude Code, Codex or another agent more freedom, define exactly which folders are writable, which are read-only, which network destinations are allowed and which ports get exposed. Read-only still means the agent can read the file, so do not mount secrets at all. Never give an agent container the host Docker socket unless you accept host-level risk.</div>
+<div class="meta">
+<a class="srclink" href="https://thenuancedperspective.substack.com/p/running-ai-agents-safely-with-docker" rel="noopener" target="_blank">The Nuanced Perspective →</a>
+<a class="srclink" href="https://github.com/RamiKrispin/docker-sandboxes/" rel="noopener" target="_blank">Demos →</a>
+</div>
+</div>
+</details>
+<details class="card t-inference" data-tagcls="t-inference" data-title="Magnitude streams MoE experts from SSD to RAM" data-url="https://github.com/magnitudedev/magnitude" id="s-magnitude-expert-streaming">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://github.com/magnitudedev/magnitude" rel="noopener" target="_blank">Magnitude streams MoE experts from SSD to RAM</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">From production</span>
+<span class="tag">Web</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Magnitude is an open-source local inference engine for sparse MoE models. It keeps shared layers and the most reused experts in GPU or unified memory, moves the next tier to RAM, and streams colder experts from NVMe SSD with prediction and prefetch. The project supports Apple Silicon, NVIDIA, AMD, Intel and CPU-only machines, exposes an OpenAI-compatible API and connects to coding agents. It is Apache 2.0 and says streaming weights is read-only, so it does not add flash wear.</p>
+<div class="why">
+<b>Why it matters:</b> This changes the local-serving question from “does the whole model fit in VRAM?” to “how well does the engine predict and cache experts?” Do not confuse active parameters with memory footprint: the full model still has to live somewhere, and VRAM must fit the active expert path. Benchmark TTFT, steady-state tokens/s, concurrency and NVMe speed before trusting demo numbers.</div>
+<div class="meta">
+<a class="srclink" href="https://github.com/magnitudedev/magnitude" rel="noopener" target="_blank">GitHub →</a>
+</div>
+</div>
+</details>
+</section>
+<section class="day" id="fri">
+<div class="day-head">
+<h2>Friday</h2>
+<span>Nov 27</span>
+</div>
+<details class="card t-agents" data-tagcls="t-agents" data-title="Microsoft opens Decision-1.1 for typed app routing" data-url="https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/introducing-microsoft-decision-1-1-build-faster-more-efficient-ai-applications-w/4573877" id="s-microsoft-decision-11-ga">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/introducing-microsoft-decision-1-1-build-faster-more-efficient-ai-applications-w/4573877" rel="noopener" target="_blank">Microsoft opens Decision-1.1 for typed app routing</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">Agents</span>
+<span class="tag">OpenRouter</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Microsoft made Microsoft-Decision-1.1 generally available on November 17 in Foundry, OpenRouter and Vercel. It accepts text, JSON or images plus typed questions, then returns a yes probability, one selected option, or an ordered score rather than generated prose. Microsoft says it is based on Gemma 4 26B A4, reports 78.8% average accuracy across 102 held-out benchmarks, and prices Global Standard input at $0.042 per million tokens with output tokens included; those are vendor claims.</p>
+<div class="why">
+<b>Why it matters:</b> This is the hyperscaler entry into the Jev and Laya decision-model lane, and OpenRouter makes it easy to test. Use it for routing, gates, grading, tool selection and escalation when the evidence is already in the prompt. Do not treat the probabilities as calibrated truth: choose thresholds on your own labeled examples and send uncertain cases to a person or a stronger model.</div>
+<div class="meta">
+<a class="srclink" href="https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/introducing-microsoft-decision-1-1-build-faster-more-efficient-ai-applications-w/4573877" rel="noopener" target="_blank">Microsoft →</a>
+<a class="srclink" href="https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/use-foundry-models-microsoft-decision" rel="noopener" target="_blank">Docs →</a>
+</div>
+</div>
+</details>
+<details class="card t-agents" data-tagcls="t-agents" data-title="Spring AI gives decision models a typed API" data-url="https://spring.io/blog/2026/11/26/spring-ai-decision-models-guardrails-judges/" id="s-spring-ai-decision-model-api">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://spring.io/blog/2026/11/26/spring-ai-decision-models-guardrails-judges/" rel="noopener" target="_blank">Spring AI gives decision models a typed API</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">Craft</span>
+<span class="tag">Jev</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Spring AI 2.1 adds a DecisionModel API with three question types: YesNo, Choice and Score. One call can ask several questions about the same input and returns typed answers plus probabilities. Providers include Ollama&#x27;s local d1-omni:600m, OpenAI Decisions, and any System One server such as TypeSafe Jev, Laya, llmman or Ollama. In Spring&#x27;s live demo, the local model answered three questions in a median 29ms, while hosted Jev took about 150ms including network time.</p>
+<div class="why">
+<b>Why it matters:</b> This turns decision models from a custom side API into ordinary application control flow. The examples cover a guardrail advisor and a typed DecisionJudge, and the important design point is the threshold: automate only very confident decisions, route the middle band to review, and never assume probabilities transfer across models or differently worded questions.</div>
+<div class="meta">
+<a class="srclink" href="https://spring.io/blog/2026/11/26/spring-ai-decision-models-guardrails-judges/" rel="noopener" target="_blank">Spring →</a>
+<a class="srclink" href="https://github.com/spring-projects/spring-ai/releases/tag/v2.1.0" rel="noopener" target="_blank">Release →</a>
+</div>
+</div>
+</details>
+<details class="card t-agents" data-tagcls="t-agents" data-title="Antigravity Orchestrator splits planning from execution" data-url="https://antigravity.google/blog/gemini-4-hydrogen-in-google-antigravity/" id="s-antigravity-orchestrator-handoff">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://antigravity.google/blog/gemini-4-hydrogen-in-google-antigravity/" rel="noopener" target="_blank">Antigravity Orchestrator splits planning from execution</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">Agents</span>
+<span class="tag">Nov 12</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Google&#x27;s Antigravity Orchestrator pairs a frontier planner with Gemini 4 Hydrogen as the executor inside one coding session. Carbon, or Neon after the November 18 update, explores and repairs the plan; Hydrogen edits code, updates packages and runs tests, handing control back when it hits friction. Google says the Carbon-Hydrogen pair reached near-Carbon task success on Terminal-Bench 4.1 while using 24% less quota and finishing 19% faster. Those are vendor-reported averages.</p>
+<div class="why">
+<b>Why it matters:</b> A static model router guesses the whole task from the first prompt. Orchestrator instead treats difficulty as stage-specific, which is the same practical pattern behind decision-model routing: spend frontier tokens on planning and recovery, use a cheaper executor for routine steps, and make the handoff explicit. Validate the repair loop and quota savings on your own repositories before adopting it.</div>
+<div class="meta">
+<a class="srclink" href="https://antigravity.google/blog/gemini-4-hydrogen-in-google-antigravity/" rel="noopener" target="_blank">Hydrogen →</a>
+<a class="srclink" href="https://antigravity.google/blog/gemini-4-neon-in-google-antigravity/" rel="noopener" target="_blank">Neon →</a>
+</div>
+</div>
+</details>
+<details class="card t-inference" data-tagcls="t-inference" data-title="LMCache moves KV cache work out of the engine" data-url="https://github.com/lmcache/lmcache" id="s-lmcache-disaggregated-kv">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://github.com/lmcache/lmcache" rel="noopener" target="_blank">LMCache moves KV cache work out of the engine</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">Inference</span>
+<span class="tag">Apache 2.0</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Today&#x27;s Daily Dose deep dive revisits LMCache, an Apache 2.0 KV-cache management layer for production inference. LMCache runs cache movement outside the serving engine and tiers reusable KV state across GPU memory, CPU RAM, local SSD and remote backends such as Redis, Valkey, S3-compatible storage, NIXL and GDS. It is vendor-neutral, integrates with mainstream serving engines, and exposes Kubernetes and cache-level observability. The newsletter reports up to 14x faster TTFT in an H200 Qwen3-235B test; that number was not independently verified here.</p>
+<div class="why">
+<b>Why it matters:</b> Exact prefix caching breaks when document order changes or two cached documents are combined. LMCache&#x27;s useful idea is architectural: move cache I/O off the inference critical path, share reusable state across engines, and degrade to ordinary inference if the cache process fails. Measure TTFT, hit rate, tail latency and recovery on your own prompts rather than trusting the headline speedup.</div>
+<div class="meta">
+<a class="srclink" href="https://github.com/lmcache/lmcache" rel="noopener" target="_blank">GitHub →</a>
+<a class="srclink" href="https://lmcache.ai/blog" rel="noopener" target="_blank">Blog →</a>
+</div>
+</div>
+</details>
+<details class="card t-inference" data-tagcls="t-inference" data-title="llama.cpp reaches 1.0 with a server hardening pass" data-url="https://github.com/ggml-org/llama.cpp/releases/tag/v1.0.0" id="s-llamacpp-1-release">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://github.com/ggml-org/llama.cpp/releases/tag/v1.0.0" rel="noopener" target="_blank">llama.cpp reaches 1.0 with a server hardening pass</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">Open</span>
+<span class="tag">Nov 13</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">llama.cpp v1.0.0 removes the deprecated public API, promotes the NextN speculative API, adds OCP FP8 KV caches, and introduces a host-memory MoE expert cache with a configurable CPU share. It also adds new text, vision and TTS architectures, an OpenAI-compatible speech endpoint, a redesigned web UI, and ggml 1.0. The server gets practical hardening for SSRF, CORS, DNS rebinding and MCP tool cancellation.</p>
+<div class="why">
+<b>Why it matters:</b> This is a stability milestone for the local-model stack that tools such as Bonsai and many coding agents build on. The MoE cache is not a memory shortcut: the full model still has to live somewhere, so test how much stays in GPU, RAM and CPU before sizing a machine. Review the removed API calls and new server opt-ins before upgrading an exposed agent.</div>
+<div class="meta">
+<a class="srclink" href="https://github.com/ggml-org/llama.cpp/releases/tag/v1.0.0" rel="noopener" target="_blank">Release →</a>
+<a class="srclink" href="https://huggingface.co/blog/ggml-org/llama-cpp-v1" rel="noopener" target="_blank">Blog →</a>
+</div>
+</div>
+</details>
+</section>
+<section class="day" id="sat">
+<div class="day-head">
+<h2>Saturday</h2>
+<span>Nov 28</span>
+</div>
+<details class="card t-agents" data-tagcls="t-agents" data-title="AWS open-sources five calibrated Decider v2 models" data-url="https://strandsagents.com/blog/introducing-strands-decider-v2/" id="s-aws-strands-decider-v2">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://strandsagents.com/blog/introducing-strands-decider-v2/" rel="noopener" target="_blank">AWS open-sources five calibrated Decider v2 models</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">Decision</span>
+<span class="tag">Apache 2.0</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">The AWS Strands team released five Decider v2 models, from Gemma 4 E2B to 31B, with Apache 2.0 weights and an open-source serving repo. A Decider reads a state, question and fixed options, then returns option probabilities in one forward pass. v2 replaces the pointer head with direct option-token scoring, uses prefix-bidirectional attention over the shared state, trains on 17.48M decision examples, and ships calibration temperatures. AWS reports 82.1 average on six text benchmarks for the 31B model and expected calibration error of 0.027, down from 0.062.</p>
+<div class="why">
+<b>Why it matters:</b> This is directly in the Jev, Laya and Microsoft Decision lane, but with open weights and local serving. Use it for high-volume routing, tool gates, groundedness checks and escalation. AWS says a Decider router reached 94% of Sonnet task success at 44% of the cost; treat that as workload-specific, then measure accuracy, ECE, p95 latency and cost on your own agent traces.</div>
+<div class="meta">
+<a class="srclink" href="https://strandsagents.com/blog/introducing-strands-decider-v2/" rel="noopener" target="_blank">Strands →</a>
+</div>
+</div>
+</details>
+<details class="card t-craft" data-tagcls="t-craft" data-title="Scenario tests agents by simulating users and judges" data-url="https://scenario.langwatch.ai/" id="s-langwatch-scenario-agent-tests">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://scenario.langwatch.ai/" rel="noopener" target="_blank">Scenario tests agents by simulating users and judges</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">Craft</span>
+<span class="tag">Web</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Today&#x27;s Daily Dose walkthrough uses LangWatch Scenario to test a CrewAI travel planner. The pipeline has three roles: the agent under test, a user simulator, and a judge. Scenario runs the simulated conversation inside pytest and evaluates it against natural-language criteria; in the demo, the judge failed the run because the planner did not ask for a missing location. Scenario itself is framework-agnostic, works with Python, TypeScript and Go, and requires only a call() adapter for your agent.</p>
+<div class="why">
+<b>Why it matters:</b> Unit tests prove tools run, and single-output evals score one component, but neither catches a multi-turn agent that forgets to clarify, loops, or uses the wrong tool sequence. Add scenario tests before changing prompts or tools, combine LLM judgment with deterministic checks where possible, and keep the judge criteria versioned beside the test.</div>
+<div class="meta">
+<a class="srclink" href="https://scenario.langwatch.ai/" rel="noopener" target="_blank">Scenario docs →</a>
+</div>
+</div>
+</details>
+<details class="card t-tools" data-tagcls="t-tools" data-title="NVIDIA opens 18.88M document-training examples" data-url="https://huggingface.co/blog/nvidia/building-on-nemotron-35-parse-open-data-fine-tunin" id="s-nemotron-parse-open-data">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://huggingface.co/blog/nvidia/building-on-nemotron-35-parse-open-data-fine-tunin" rel="noopener" target="_blank">NVIDIA opens 18.88M document-training examples</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">RAG</span>
+<span class="tag">Web</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">NVIDIA released three Nemotron 3.5 Parse training datasets: 9.98M synthetic charts, 1M tables and 7.9M multilingual OCR pages, with images, annotations and generation notes. The companion recipe covers supervised fine-tuning followed by GRPO with verifiable rewards, plus a DFlash2 speculator. NVIDIA reports development score gains from 66.24 to 71.38, loop-flagged pages down from 126 to 29, and 7.62x faster concurrency-one parsing on one H200; those are vendor measurements.</p>
+<div class="why">
+<b>Why it matters:</b> Many RAG failures start before retrieval: tables lose structure, chart values are guessed, and headings disappear. This release gives you data and a recipe to specialize a parser for your own document shapes. Evaluate structural accuracy, numeric extraction, pages per second and downstream answer quality on representative PDFs before replacing your current OCR or parser.</div>
+<div class="meta">
+<a class="srclink" href="https://huggingface.co/blog/nvidia/building-on-nemotron-35-parse-open-data-fine-tunin" rel="noopener" target="_blank">NVIDIA on HF →</a>
+</div>
+</div>
+</details>
+<details class="card t-open" data-tagcls="t-open" data-title="GigaChat 4 releases a 708B MIT-licensed MoE" data-url="https://huggingface.co/ai-sage/GigaChat4-708B-A41B" id="s-gigachat-4-open-moe">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://huggingface.co/ai-sage/GigaChat4-708B-A41B" rel="noopener" target="_blank">GigaChat 4 releases a 708B MIT-licensed MoE</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">Open</span>
+<span class="tag">MIT</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Sber&#x27;s ai-sage team released GigaChat 4 708B-A41B under the MIT license, with FP8, BF16 and GGUF variants plus base checkpoints. The model combines 48 Gated DeltaNet layers with 16 sparse-attention MLA layers, supports a one-million-token context, and puts Instant and Reasoning modes in one instruction-tuned checkpoint. The technical report claims 71.26% on Terminal-Bench 2.0 in Reasoning mode, but its own table trails Mistral 4 Large, GLM-5.3 and DeepSeek 4.1 on Terminal-Bench 2.1 and DeepSWE.</p>
+<div class="why">
+<b>Why it matters:</b> This is a serious open-weight long-context release, not an automatic coding-model upgrade. Remember that 41B active parameters are compute per token, not memory footprint: all 708B weights still have to be stored and served. If you evaluate it, test long-document retrieval, tool use, reasoning latency, FP8 quality and the serving cost of the full checkpoint.</div>
+<div class="meta">
+<a class="srclink" href="https://huggingface.co/ai-sage/GigaChat4-708B-A41B" rel="noopener" target="_blank">Model card →</a>
+<a class="srclink" href="https://giga.chat/blog/en/posts/gigachat-4-tech-report" rel="noopener" target="_blank">Tech report →</a>
+</div>
+</div>
+</details>
+<details class="card t-safety" data-tagcls="t-safety" data-title="1Password traces a backend breach to a GitHub account" data-url="https://1password.com/blog/update-on-nov-2026-security-incident" id="s-1password-github-cicd-incident">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://1password.com/blog/update-on-nov-2026-security-incident" rel="noopener" target="_blank">1Password traces a backend breach to a GitHub account</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">Security</span>
+<span class="tag">From production</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">1Password says an attacker used an employee&#x27;s corporate GitHub account to read private source code, push malicious code into backend services, and copy account records for a subset of customers. Vault contents, account passwords and Secret Keys were not affected. The exposed records included names, sign-in emails, account metadata, and tokens in certain invitation or recovery links; the attacker also reached CI/CD systems containing infrastructure credentials. 1Password revoked access, rotated credentials, rebuilt affected services and lengthened recovery codes.</p>
+<div class="why">
+<b>Why it matters:</b> Agent-connected development pipelines make GitHub identity, CI permissions and deployment credentials part of the production attack surface. Audit who and what can push code, require deployment approvals, prefer short-lived scoped credentials, separate agent identities from human ones, and make sure repository access alone cannot silently change production.</div>
+<div class="meta">
+<a class="srclink" href="https://1password.com/blog/update-on-nov-2026-security-incident" rel="noopener" target="_blank">1Password →</a>
+</div>
+</div>
+</details>
+</section>
+<section class="day" id="sun">
+<div class="day-head">
+<h2>Sunday</h2>
+<span>Nov 29</span>
+</div>
+<details class="card t-agents" data-tagcls="t-agents" data-title="Liquid d1.3-ultra takes the decision-model lead" data-url="https://artificialanalysis.ai/decision-models/d1-3-ultra" id="s-liquid-d13-ultra">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://artificialanalysis.ai/decision-models/d1-3-ultra" rel="noopener" target="_blank">Liquid d1.3-ultra takes the decision-model lead</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">Decision models</span>
+<span class="tag">Web</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Liquid AI announced d1.3-ultra as a recursively improved decision model: it ranks options, returns top-k decisions, extracts numbers and dates from images and audio, and identifies time spans in audio. Artificial Analysis now ranks it first of 27 on its Decision Index at 76, at 191 ms per decision and $133 per million tasks.</p>
+<div class="why">
+<b>Why it matters:</b> The launch is not fully reflected in Liquid's public docs, which still list d1.2-ultra as latest. Treat audio and policy-following claims as vendor results, and wait for the promised open-source version before planning local use.</div>
+<div class="meta">
+<a class="srclink" href="https://artificialanalysis.ai/decision-models/d1-3-ultra" rel="noopener" target="_blank">Artificial Analysis →</a>
+<a class="srclink" href="https://nitter.gq/liquidai/status/2126374995399975380" rel="noopener" target="_blank">Liquid post →</a>
+<a class="srclink" href="https://docs.liquid.ai/api/models" rel="noopener" target="_blank">Liquid docs →</a>
+</div>
+</div>
+</details>
+<details class="card t-research" data-tagcls="t-research" data-title="Google's Cogentic agent posts six autonomous math papers" data-url="https://github.com/google-research/google-research/blob/master/cogentic_research_papers/README.md" id="s-google-cogentic-six-papers">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://github.com/google-research/google-research/blob/master/cogentic_research_papers/README.md" rel="noopener" target="_blank">Google's Cogentic agent posts six autonomous math papers</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">Research</span>
+<span class="tag">Agents</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Google Research added six Cogentic-written papers covering integer factorization, discrete logarithms, approximate Nash equilibria, log-rank communication complexity, deterministic factoring and graph reconstruction. Each says Gemini 4 worked with no human interaction after the initial prompt.</p>
+<div class="why">
+<b>Why it matters:</b> The lead claim is a zero-error Las Vegas factoring algorithm in expected time L_N[1/3,105], not a polynomial algorithm or an RSA break. The promised Lean 4 formalizations are not public, and none of the papers is peer reviewed, so treat every theorem as a strong unverified claim. The reusable engineering pattern is still useful: parallel provers, adversarial verifiers, a verified ledger and hundreds to thousands of model calls.</div>
+<div class="meta">
+<a class="srclink" href="https://github.com/google-research/google-research/blob/master/cogentic_research_papers/README.md" rel="noopener" target="_blank">Google Research →</a>
+<a class="srclink" href="https://github.com/google-research/google-research/tree/master/cogentic_research_papers/integer_factorization" rel="noopener" target="_blank">Factoring note →</a>
+<a class="srclink" href="https://arxiv.org/abs/2609.40324v2" rel="noopener" target="_blank">Cogentic paper →</a>
+</div>
+</div>
+</details>
+<details class="card t-craft" data-tagcls="t-craft" data-title="Two M6 Macs split a 27B coding model for 2x inference" data-url="https://huggingface.co/blog/anemll/two-mac-m6-tp2-thunderbolt-rdma" id="s-two-mac-tp2-inference">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://huggingface.co/blog/anemll/two-mac-m6-tp2-thunderbolt-rdma" rel="noopener" target="_blank">Two M6 Macs split a 27B coding model for 2x inference</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">Craft</span>
+<span class="tag">Inference</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">ANEMLL ran Qwen3.5-Coder-27B Q8_0 across two M6 Mac minis with tensor parallelism over one Thunderbolt 4 cable. Each Mac uses roughly 13-16 GiB at 96K context; the pair reaches 77-82 tok/s versus 35-45 on one Mac and up to 117.6 tok/s on HumanEval's tiny generations.</p>
+<div class="why">
+<b>Why it matters:</b> The engineering lesson is precise: all layers use RDMA collectives, helper processes keep idle Thunderbolt traffic away from Apple Neural Engine work, and draft-model decode hides residual sync cost. The caveat is serious too: the experimental RDMA driver requires lowering macOS security, and the two-Mac code and benchmark playbook were not yet public when the article ran.</div>
+<div class="meta">
+<a class="srclink" href="https://huggingface.co/blog/anemll/two-mac-m6-tp2-thunderbolt-rdma" rel="noopener" target="_blank">HF article →</a>
+</div>
+</div>
+</details>
+<details class="card t-open" data-tagcls="t-open" data-title="Robbyant opens a robot navigator with reusable 3D memory" data-url="https://github.com/Robbyant/lingbot-navi/" id="s-lingbot-navi-spatial-memory">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://github.com/Robbyant/lingbot-navi/" rel="noopener" target="_blank">Robbyant opens a robot navigator with reusable 3D memory</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">Open</span>
+<span class="tag">Robots</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Ant Group's Robbyant released LingBot-Navi, an Apache 2.0 vision-language navigation model based on Qwen3.5-4B. A spatial-memory layer anchors visual features to reconstructed surfaces, then a Navigation Transformer decides high-level moves and a local planner executes them.</p>
+<div class="why">
+<b>Why it matters:</b> The release includes inference code, weights and a 511-scene dataset with 2.77 TB of RGB-D frames, 3D reconstructions and 510 task sequences. Weights and code are Apache 2.0, while the dataset is CC BY-NC-SA 4.0. Reference success is still modest, 48.75% on the paper's 36-episode set, so the reusable idea is the memory architecture more than the score.</div>
+<div class="meta">
+<a class="srclink" href="https://github.com/Robbyant/lingbot-navi/" rel="noopener" target="_blank">GitHub →</a>
+<a class="srclink" href="https://huggingface.co/robbyant/lingbot-navi" rel="noopener" target="_blank">Weights →</a>
+</div>
+</div>
+</details>
+<details class="card t-safety" data-tagcls="t-safety" data-title="SAP investigates stolen tokens and modified GitHub source" data-url="https://www.bleepingcomputer.com/news/security/sap-confirms-security-incident-after-suspicious-github-activity/" id="s-sap-github-token-incident">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://www.bleepingcomputer.com/news/security/sap-confirms-security-incident-after-suspicious-github-activity/" rel="noopener" target="_blank">SAP investigates stolen tokens and modified GitHub source</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">Security</span>
+<span class="tag">From production</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">SAP confirmed a security incident after suspicious GitHub activity. Reports say attackers used stolen employee authentication tokens to copy and modify SAP source code; SAP says it has no evidence that customer business data or personally identifiable information was accessed.</p>
+<div class="why">
+<b>Why it matters:</b> Key details remain undisclosed, including the affected environment and whether repositories, software updates or infrastructure were changed. Reports of AI assistance are also unconfirmed. The production lesson is direct: employee tokens, repository reads and code provenance are part of the production perimeter, especially when agents can turn stolen source into targeted changes quickly.</div>
+<div class="meta">
+<a class="srclink" href="https://www.bleepingcomputer.com/news/security/sap-confirms-security-incident-after-suspicious-github-activity/" rel="noopener" target="_blank">BleepingComputer →</a>
+</div>
+</div>
+</details>
+</section>
+<section class="day" hidden="" id="saved-view"><div class="day-head"><h2>Saved</h2><span class="date">your reading list, on this device</span><span class="line"></span></div><div id="saved-list"></div><div class="archive-empty" id="saved-empty">Nothing saved yet - tap the bookmark on any story and it lands here.</div></section>
+<section class="archive" id="archive"><h2>Archive</h2>
+<div class="archive-item">
+<a href="archive/2026-W47.html">Nov 16 - 22, 2026</a>
+<span>35 stories · decision models and looped coding models</span>
+</div><div class="archive-item"><a href="archive/2026-W46.html">Nov 9 - 15, 2026</a><span>34 stories · model launches and decision-model tooling</span></div><div class="archive-item"><a href="archive/2026-W45.html">Nov 2 - 8, 2026</a><span>21 stories · open models and agent research</span></div><div class="archive-item"><a href="archive/2026-W44.html">Oct 26 - Nov 1, 2026</a><span>27 stories · proactive agents and the when-to-act problem</span></div><div class="archive-item"><a href="archive/2026-W43.html">Oct 19 - 25, 2026</a><span>34 stories · decision models go mainstream</span></div><div class="archive-item"><a href="archive/2026-W42.html">Oct 12 - 18, 2026</a><span>33 stories · agent infrastructure and inference systems</span></div><div class="archive-item"><a href="archive/2026-W41.html">Oct 5 - 11, 2026</a><span>29 stories</span></div><div class="archive-item"><a href="archive/2026-W40.html">Sep 28 - Oct 4, 2026</a><span>28 stories · state checks and ML craft</span></div><div class="archive-item"><a href="archive/2026-W39.html">Sep 21 – Sep 27, 2026</a><span>26 stories · agent safety and production</span></div><div class="archive-item"><a href="archive/2026-W38.html">Sep 14 – Sep 20, 2026</a><span>28 stories · agent security in production</span></div><div class="archive-item"><a href="archive/2026-W37.html">Sep 7 – Sep 13, 2026</a><span>29 stories · agents under supervision</span></div><div class="archive-item"><a href="archive/2026-W36.html">Aug 31 – Sep 6, 2026</a><span>19 stories · GPT-6 Astra week</span></div></section>
+</main></div>
+<footer>Curated from Daily Dose of DS, ML Pills, Decoding AI, The Batch, Berkeley RDI, alphaXiv, Towards Data Science<br/>plus a daily sweep of the major labs, AI press, and engineering blogs.<br/>Updated every evening. Resets every Monday.</footer>
+</div>
+<script>
+(function () {
+  var KEY = 'ai-digest-saved';
+  function getSaves() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function putSaves(s) { localStorage.setItem(KEY, JSON.stringify(s)); }
+
+  function paint() {
+    var saves = getSaves();
+    document.querySelectorAll('.bm').forEach(function (b) {
+      var host = b.closest('[data-url]');
+      if (host) b.classList.toggle('saved', !!saves[host.getAttribute('data-url')]);
+    });
+    var list = document.getElementById('saved-list');
+    var empty = document.getElementById('saved-empty');
+    if (!list) return;
+    list.innerHTML = '';
+    var urls = Object.keys(saves).sort(function (a, b) { return saves[b].addedAt - saves[a].addedAt; });
+    empty.style.display = urls.length ? 'none' : '';
+    urls.forEach(function (u) {
+      var s = saves[u];
+      var d = document.createElement('div');
+      d.className = 'sv-item ' + (s.tagcls || '');
+      d.setAttribute('data-url', u);
+      var when = new Date(s.addedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+      d.innerHTML = '<a href="' + u + '" target="_blank" rel="noopener"></a>' +
+        '<span class="sv-date">' + when + '</span>' +
+        '<button class="bm saved" aria-label="Remove from saved"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"/></svg></button>';
+      d.querySelector('a').textContent = s.title;
+      list.appendChild(d);
+    });
+  }
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.bm');
+    if (b) {
+      e.preventDefault(); e.stopPropagation();
+      var host = b.closest('[data-url]');
+      var u = host.getAttribute('data-url');
+      var saves = getSaves();
+      if (saves[u]) delete saves[u];
+      else saves[u] = { title: host.getAttribute('data-title'), url: u, tagcls: host.getAttribute('data-tagcls'), addedAt: Date.now() };
+      putSaves(saves); paint();
+      return;
+    }
+    var navSaved = e.target.closest('#nav-saved');
+    if (navSaved) {
+      e.preventDefault();
+      document.getElementById('saved-view').hidden = false;
+      document.querySelectorAll('main .day:not(#saved-view), main .pick').forEach(function (el) { el.style.display = 'none'; });
+      navSaved.classList.add('active');
+      paint();
+      return;
+    }
+    var dayPill = e.target.closest('nav.daynav a[href^="#"]:not(#nav-saved)');
+    if (dayPill) {
+      document.getElementById('saved-view').hidden = true;
+      document.querySelectorAll('main .day:not(#saved-view), main .pick').forEach(function (el) { el.style.display = ''; });
+      var ns = document.getElementById('nav-saved');
+      if (ns) ns.classList.remove('active');
+    }
+  });
+
+  paint();
+})();
+</script>
+</body>
+</html>
