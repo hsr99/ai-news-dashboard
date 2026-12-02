@@ -277,7 +277,7 @@ section.day[hidden] { display: none !important; }
 <div class="layout"><aside class="side"><div class="scan">
 <div class="scan-head">
 <h2>The 30-second version</h2>
-<span>10 stories, zero scrolling</span>
+<span>15 stories, zero scrolling</span>
 </div>
 <div class="scan-day">
 <div class="sd">Mon 30</div>
@@ -345,11 +345,44 @@ section.day[hidden] { display: none !important; }
 </a>
 </div>
 </div>
+<div class="scan-day">
+<div class="sd">Wed 2</div>
+<div class="scan-line t-agents">
+<span class="bullet"></span>
+<a href="#s-scale-jev-system1-judges">
+<b>Scale tests when System-1 judges can replace LLM judges.</b> <span class="rest">Five decision models statistically tied GPT-5.6 without reasoning; one reference answer brought 11 models to 90.3-93.4% on JudgeBench.</span>
+</a>
+</div>
+<div class="scan-line t-agents">
+<span class="bullet"></span>
+<a href="#s-openai-dots-plus-global">
+<b>OpenAI brings Dots to ChatGPT Plus worldwide.</b> <span class="rest">The proactive assistant is now global on Plus, expanded to Europe, default-on for Enterprise, and able to work across approved apps, messages and checkout.</span>
+</a>
+</div>
+<div class="scan-line t-models">
+<span class="bullet"></span>
+<a href="#s-amazon-ergo-open-weight">
+<b>Amazon releases Ergo, a 1.1T open-weight agent model.</b> <span class="rest">The 55B-active MoE has a 1M-token context, Bedrock and vLLM support, and Amazon-reported coding-agent scores near Kimi K3.1 Pro.</span>
+</a>
+</div>
+<div class="scan-line t-open">
+<span class="bullet"></span>
+<a href="#s-ai2-dr-tulu2">
+<b>Ai2's DR Tulu 2 trains a 4B research agent offline.</b> <span class="rest">Simulated search cut training search costs from $4,548 to $17.52 and led open deep-research agents on 9 of 10 reported benchmarks.</span>
+</a>
+</div>
+<div class="scan-line t-craft">
+<span class="bullet"></span>
+<a href="#s-enterprise-rag-advent-pipeline">
+<b>A 24-day RAG calendar starts with keyword search.</b> <span class="rest">The enterprise pipeline guide covers intent, parsing, hybrid retrieval, deterministic calculation, validated generation and controlled agents.</span>
+</a>
+</div>
+</div>
 
 </div>
 </div></aside>
 <main class="main"><div class="pick">
-<div class="pick-inner" data-tagcls="t-agents" data-title="T-Decision-1 opens five Jev-compatible decision models" data-url="https://huggingface.co/blog/t-tech/t-decision-1">
+<div class="pick-inner" data-tagcls="t-agents" data-title="Scale tests when System-1 judges can replace LLM judges" data-url="https://labs.scale.com/blog/to-jev-or-not-to-jev">
 <button aria-label="Save for later" class="bm bm-pick" title="Save for later" type="button">
 <svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
 <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
@@ -357,14 +390,15 @@ section.day[hidden] { display: none !important; }
 </button>
 <span class="pick-label">Pick of the week</span>
 <h3>
-<a href="https://huggingface.co/blog/t-tech/t-decision-1" rel="noopener" target="_blank">T-Decision-1 opens five Jev-compatible decision models</a>
+<a href="https://labs.scale.com/blog/to-jev-or-not-to-jev" rel="noopener" target="_blank">Scale tests when System-1 judges can replace LLM judges</a>
 </h3>
-<p class="takeaway">T-Tech released five Apache-2.0 decision models (0.8B to 27B) that implement TypeSafe&#x27;s Jev interface for Choice, Noul and Score answers. The 27B model scores 74.30 on T-Tech&#x27;s Russian decision index and 80.06 on English, while 9B reaches 71.60 and 78.10; adapters read scores from SGLang, vLLM or llama.cpp and return probabilities without text generation.</p>
-<p class="takeaway">This is directly in the decision-model lane: existing Jev request code can keep working while the backend becomes open-weight and self-hostable. The 9B model handled 18.92 valid requests/s on one H100 versus 5.94 for 27B, and quantization changes were small in the reported tests. Treat the leaderboard as vendor-run: English top scores are effectively tied with Karpo and Perplexity Decider, and the Russian index is new, so validate on your own policies before routing traffic.</p>
+<p class="takeaway">Scale AI evaluated 14 typed decision models against four generative judges across 11 judge benchmarks. Five models, including Jev 1.14, were statistically indistinguishable from GPT-5.6 without reasoning on all five pairwise and best-of-4 suites; with one generated reference answer, 11 reached 90.3-93.4% on JudgeBench, and reference-guided best-of-16 selection cost about one-sixteenth as much as GPT-5.6 with reasoning.</p>
+<p class="takeaway">The practical recipe is to choose the decision model first, average both presentation orders, add a reference when correctness matters, and escalate low-confidence items. Keep a reasoning judge for long inputs and hard correctness checks: Scale&#x27;s study is vendor-run, pilot-size tests can miss 4-6 point gaps, and prompt-injection resistance ranged from 0% to 49% across models.</p>
 <div class="meta">
 <span class="tag t-agents">Agents</span>
-<span class="tag t-agents">Open</span>
-<a class="srclink" href="https://huggingface.co/blog/t-tech/t-decision-1" rel="noopener" target="_blank">Hugging Face →</a>
+<span class="tag t-agents">Web</span>
+<a class="srclink" href="https://labs.scale.com/blog/to-jev-or-not-to-jev" rel="noopener" target="_blank">Scale Labs →</a>
+<a class="srclink" href="https://arxiv.org/abs/2611.00505" rel="noopener" target="_blank">Paper →</a>
 </div>
 </div>
 </div>
@@ -673,7 +707,143 @@ section.day[hidden] { display: none !important; }
 <h2>Wednesday</h2>
 <span>Dec 2</span>
 </div>
-
+<details class="card t-agents" data-tagcls="t-agents" data-title="Scale tests when System-1 judges can replace LLM judges" data-url="https://labs.scale.com/blog/to-jev-or-not-to-jev" id="s-scale-jev-system1-judges">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://labs.scale.com/blog/to-jev-or-not-to-jev" rel="noopener" target="_blank">Scale tests when System-1 judges can replace LLM judges</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">Agents</span>
+<span class="tag">Web</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Scale AI evaluated 14 typed decision models against Claude Haiku 5.5, GPT-5.6 and Claude Opus 5.5 on 11 judge benchmarks. Five System-1 models were statistically indistinguishable from GPT-5.6 without reasoning on all five pairwise and best-of-4 suites; with one generated reference answer, 11 models reached 90.3-93.4% on JudgeBench, and Jev-based best-of-16 selection cost about $0.0051 per prompt versus $0.0827 for GPT-5.6 with reasoning.</p>
+<div class="why">
+<b>Why it matters:</b> This is the clearest routing guide yet for the decision-model lane: pick the model first, use pairwise Choice with both orders, add a per-prompt reference for correctness, and escalate low-confidence calls to a reasoning judge. Keep frontier reasoning for long contexts and hard verification. The study is Scale-run, pilot-size tests can miss roughly 4-6 point gaps, and grader-directed text reversed 0-49% of correct verdicts depending on the model.</div>
+<div class="meta">
+<a class="srclink" href="https://labs.scale.com/blog/to-jev-or-not-to-jev" rel="noopener" target="_blank">Scale Labs →</a>
+<a class="srclink" href="https://arxiv.org/abs/2611.00505" rel="noopener" target="_blank">Paper →</a>
+</div>
+</div>
+</details>
+<details class="card t-agents" data-tagcls="t-agents" data-title="OpenAI brings Dots to ChatGPT Plus worldwide" data-url="https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/" id="s-openai-dots-plus-global">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/" rel="noopener" target="_blank">OpenAI brings Dots to ChatGPT Plus worldwide</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">Agents</span>
+<span class="tag">Web</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">OpenAI expanded Dots from the September preview to ChatGPT Plus worldwide, including the EEA, UK and Switzerland, and made them default-on for Enterprise. The updated assistant can use approved email, calendar, files and plugins, work across Slack, iMessage, RCS and a cloud computer, show an activity view, use a saved password manager with approval, and check out through ChatGPT Wallet after user review.</p>
+<div class="why">
+<b>Why it matters:</b> Always-on agents are now a mainstream paid ChatGPT surface, not only a lab demo. For work use, permission design is the product: default-on Enterprise, background-task visibility, per-purchase approval and connector scope need review before giving it work email or calendar access. OpenAI&#x27;s reliability and safety claims are vendor-reported.</div>
+<div class="meta">
+<a class="srclink" href="https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/" rel="noopener" target="_blank">OpenAI →</a>
+</div>
+</div>
+</details>
+<details class="card t-models" data-tagcls="t-models" data-title="Amazon releases Ergo, a 1.1T open-weight agent model" data-url="https://www.aboutamazon.com/amazon-ergo" id="s-amazon-ergo-open-weight">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://www.aboutamazon.com/amazon-ergo" rel="noopener" target="_blank">Amazon releases Ergo, a 1.1T open-weight agent model</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">Models</span>
+<span class="tag">Web</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Amazon released Ergo, a 1.1T sparse MoE with 55B active parameters and a 1M-token context, as open weights for software engineering and agentic workflows. Amazon reports 74.2 on DeepSWE, 70.0 on AutomationBench-AA and $1.41 plus 14.3 minutes per internal AI-SWE task; Bedrock, SageMaker fine-tuning, SGLang and day-0 vLLM support are available.</p>
+<div class="why">
+<b>Why it matters:</b> This is Amazon&#x27;s first open-weight foundation model and gives teams another self-hostable agent backend, but the serving and license lines matter. The MXFP4 checkpoint is still 626 GB and the smallest validated recipe is an 8xH200 node; 55B active parameters does not make it a small-memory model. Ergo&#x27;s custom license permits broad commercial use but requires a separate Amazon agreement for model-as-a-service providers above $20M revenue, and Amazon&#x27;s benchmark wins are its own unless marked independent.</div>
+<div class="meta">
+<a class="srclink" href="https://www.aboutamazon.com/amazon-ergo" rel="noopener" target="_blank">Amazon →</a>
+<a class="srclink" href="https://vllm.ai/blog/2026-12-01-amazon-ergo" rel="noopener" target="_blank">vLLM recipe →</a>
+</div>
+</div>
+</details>
+<details class="card t-open" data-tagcls="t-open" data-title="Ai2's DR Tulu 2 trains a 4B research agent offline" data-url="https://huggingface.co/blog/allenai/dr-tulu2" id="s-ai2-dr-tulu2">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://huggingface.co/blog/allenai/dr-tulu2" rel="noopener" target="_blank">Ai2&#x27;s DR Tulu 2 trains a 4B research agent offline</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">Open</span>
+<span class="tag">Web</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Ai2 released DR-Tulu2-4B, an open deep-research agent trained with RL in simulated search environments rather than live web APIs. It leads open deep-research agents on 9 of 10 Ai2-run benchmarks; the DR-Anything setup cut search API cost from $4,548 to $17.52 and average search wait from 186 seconds to 0.8 seconds while transferring to live-web tasks.</p>
+<div class="why">
+<b>Why it matters:</b> The reusable pattern is domain-specialized research-agent training: collect your own corpus, synthesize questions and rubrics, serve local BM25 search, and train long trajectories up to 128K tokens and 150 tool calls. Weights, environments and training code are open, but the benchmark results and no-sim-to-real-gap claim are Ai2-reported.</div>
+<div class="meta">
+<a class="srclink" href="https://huggingface.co/blog/allenai/dr-tulu2" rel="noopener" target="_blank">Hugging Face →</a>
+</div>
+</div>
+</details>
+<details class="card t-craft" data-tagcls="t-craft" data-title="A 24-day RAG calendar starts with keyword search" data-url="https://towardsdatascience.com/enterprise-rag-advent-calendar-24-days-to-shape-a-perfect-pipeline/" id="s-enterprise-rag-advent-pipeline">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://towardsdatascience.com/enterprise-rag-advent-calendar-24-days-to-shape-a-perfect-pipeline/" rel="noopener" target="_blank">A 24-day RAG calendar starts with keyword search</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">Craft</span>
+<span class="tag">From production</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">The opening entry of TDS&#x27;s 24-part enterprise RAG series argues that exact keyword and regex retrieval still belongs beside embeddings, especially for clauses, IDs and code-like language. It frames the pipeline as intent parsing, document normalization, retrieval, calculation and validated generation, with agents added only where deterministic workflow and typed LLM calls cannot express the business process.</p>
+<div class="why">
+<b>Why it matters:</b> This is a useful production checklist for RAG work: use hybrid retrieval because synonyms break keyword search, keep calculations deterministic, and make each business rule an explicit design decision instead of handing the whole flow to an agent. It is a practitioner guide, not a benchmark.</div>
+<div class="meta">
+<a class="srclink" href="https://towardsdatascience.com/enterprise-rag-advent-calendar-24-days-to-shape-a-perfect-pipeline/" rel="noopener" target="_blank">Towards Data Science →</a>
+</div>
+</div>
+</details>
 </section>
 <section class="day" id="thu">
 <div class="day-head">
