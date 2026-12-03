@@ -277,7 +277,7 @@ section.day[hidden] { display: none !important; }
 <div class="layout"><aside class="side"><div class="scan">
 <div class="scan-head">
 <h2>The 30-second version</h2>
-<span>15 stories, zero scrolling</span>
+<span>20 stories, zero scrolling</span>
 </div>
 <div class="scan-day">
 <div class="sd">Mon 30</div>
@@ -375,6 +375,39 @@ section.day[hidden] { display: none !important; }
 <span class="bullet"></span>
 <a href="#s-enterprise-rag-advent-pipeline">
 <b>A 24-day RAG calendar starts with keyword search.</b> <span class="rest">The enterprise pipeline guide covers intent, parsing, hybrid retrieval, deterministic calculation, validated generation and controlled agents.</span>
+</a>
+</div>
+</div>
+<div class="scan-day">
+<div class="sd">Thu 3</div>
+<div class="scan-line t-models">
+<span class="bullet"></span>
+<a href="#s-google-gemini4-live-translate">
+<b>Gemini 4 Live cuts voice-agent latency to 0.39s.</b> <span class="rest">Google&#x27;s new live audio models add adjustable thinking, proactive video, 2,000+ voices and translation across 70+ languages.</span>
+</a>
+</div>
+<div class="scan-line t-agents">
+<span class="bullet"></span>
+<a href="#s-alibaba-hiroute-stable-decision">
+<b>Model Studio ships a stable decision model for HiRoute.</b> <span class="rest">The 268K-context model matched Jev 1.14 at 96.15% on HiRoute&#x27;s engineering routing checkpoints and beat OpenAI Decisions&#x27; 89.42%.</span>
+</a>
+</div>
+<div class="scan-line t-open">
+<span class="bullet"></span>
+<a href="#s-ai2-molmoweb2-web-agents">
+<b>Ai2 opens MolmoWeb 2 visual web agents.</b> <span class="rest">Weights, data and the RL recipe ship in 4B-27B sizes; the 27B completes 46.0% of Odysseys tasks and refuses 95.5% of harmful requests.</span>
+</a>
+</div>
+<div class="scan-line t-craft">
+<span class="bullet"></span>
+<a href="#s-anthropic-logic-bugs-oracles">
+<b>Claude Code finds logic bugs without a bug oracle.</b> <span class="rest">A simple agentic review rediscovered 11 of 21 historical bugs, while Anthropic&#x27;s fuzzing and symbolic-execution methods found none in the same setting.</span>
+</a>
+</div>
+<div class="scan-line t-craft">
+<span class="bullet"></span>
+<a href="#s-aqueduct-verified-optimization">
+<b>Aqueduct makes agents prove their speedups in Lean.</b> <span class="rest">Berkeley and AWS report 156 verified faster rewrites out of 189 Verina functions, with a 1.85x geometric-mean speedup.</span>
 </a>
 </div>
 </div>
@@ -850,7 +883,144 @@ section.day[hidden] { display: none !important; }
 <h2>Thursday</h2>
 <span>Dec 3</span>
 </div>
-
+<details class="card t-models" data-tagcls="t-models" data-title="Gemini 4 Live cuts voice-agent latency to 0.39s" data-url="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/" id="s-google-gemini4-live-translate">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/" rel="noopener" target="_blank">Gemini 4 Live cuts voice-agent latency to 0.39s</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">Models</span>
+<span class="tag">Web</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Google introduced Gemini 4 Live and Gemini 4 Live Translate for real-time voice agents and speech translation. Gemini 4 Live cuts time to first audio by more than 3x to 0.39 seconds, adds adjustable thinking levels for harder tool-using turns, and scores 79.6% on Tau Voice v2; Live Translate starts in under two seconds across 70+ languages. Developers also get proactive video, custom voice replication and more than 2,000 preset voices in AI Studio and the Gemini Live API.</p>
+<div class="why">
+<b>Why it matters:</b> This is directly useful for production voice agents: the model can acknowledge the user quickly, reason through multi-step tool calls in parallel, and react to a live camera or screen without a prompt. The benchmark numbers are Google-reported, enterprise rollout is still coming, and custom voice replication is limited to Tier 3 API projects with consent checks.</div>
+<div class="meta">
+<a class="srclink" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/" rel="noopener" target="_blank">Google →</a>
+<a class="srclink" href="https://deepmind.google/models/model-cards/gemini-4-audio/" rel="noopener" target="_blank">Model card →</a>
+</div>
+</div>
+</details>
+<details class="card t-agents" data-tagcls="t-agents" data-title="Model Studio ships a stable decision model for HiRoute" data-url="https://www.alibabacloud.com/blog/model-studio-releases-its-official-decision-model-and-hiroute-beats-openai-decisions-in-testing_603845" id="s-alibaba-hiroute-stable-decision">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://www.alibabacloud.com/blog/model-studio-releases-its-official-decision-model-and-hiroute-beats-openai-decisions-in-testing_603845" rel="noopener" target="_blank">Model Studio ships a stable decision model for HiRoute</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">Agents</span>
+<span class="tag">Web</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Alibaba Cloud Model Studio released a stable `decision-model` endpoint, and HiRoute added it as a workspace decision connection. In HiRoute&#x27;s public engineering-panel replay, the stable model reached 96.15% group-selection accuracy versus 79.81% for the preview and 89.42% for OpenAI Decisions, matching Jev 1.14; its input window rises from 65,536 to 268,288 tokens.</p>
+<div class="why">
+<b>Why it matters:</b> This is squarely in the decision-model lane: HiRoute asks the model typed questions about task difficulty, prior-stage quality and unresolved problems, then routes work between regular and primary models. The result is promising but narrow and vendor-run: it covers 86 determinate engineering records, uses archived Jev and OpenAI responses rather than fresh side-by-side calls, and should be replayed on your own routing policies before adoption.</div>
+<div class="meta">
+<a class="srclink" href="https://www.alibabacloud.com/blog/model-studio-releases-its-official-decision-model-and-hiroute-beats-openai-decisions-in-testing_603845" rel="noopener" target="_blank">Alibaba Cloud →</a>
+<a class="srclink" href="https://github.com/higress-group/HiRoute" rel="noopener" target="_blank">HiRoute →</a>
+</div>
+</div>
+</details>
+<details class="card t-open" data-tagcls="t-open" data-title="Ai2 opens MolmoWeb 2 visual web agents" data-url="https://huggingface.co/blog/allenai/molmoweb2" id="s-ai2-molmoweb2-web-agents">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://huggingface.co/blog/allenai/molmoweb2" rel="noopener" target="_blank">Ai2 opens MolmoWeb 2 visual web agents</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">Open</span>
+<span class="tag">Agents</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Ai2 released MolmoWeb 2, a family of visual web agents in 4B, 8B and 27B sizes, with model weights, training data, technical report, data-generation pipeline, training code and evaluation harness. After supervised training, the agents improved through reinforcement learning on live websites; the 27B model perfectly completes 46.0% of Odysseys browsing tasks and refuses 95.5% of harmful requests on WebTailBench-Refusals.</p>
+<div class="why">
+<b>Why it matters:</b> This gives engineers an open starting point for browser agents instead of only proprietary recipes. The useful pieces are the live-site RL setup, safety training and released eval harness, not just the benchmark: Ai2 reports the 46.0% Odysseys score ahead of Claude Opus 4.6&#x27;s 44.5%, but scores come from the project&#x27;s own evaluation and real websites still need permissioning, rate limits and task-level review.</div>
+<div class="meta">
+<a class="srclink" href="https://huggingface.co/blog/allenai/molmoweb2" rel="noopener" target="_blank">Hugging Face →</a>
+</div>
+</div>
+</details>
+<details class="card t-craft" data-tagcls="t-craft" data-title="Claude Code finds logic bugs without a bug oracle" data-url="https://www.anthropic.com/research/finding-logic-bugs" id="s-anthropic-logic-bugs-oracles">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://www.anthropic.com/research/finding-logic-bugs" rel="noopener" target="_blank">Claude Code finds logic bugs without a bug oracle</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">Craft</span>
+<span class="tag">From production</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Anthropic evaluated LLM techniques for finding logic bugs, which violate program-specific invariants without tripping sanitizers or crashes. On a benchmark of 21 patched bugs from SQLite, zstd, brotli and image-png, a standard Claude Code agentic review rediscovered 11 without hints; Anthropic&#x27;s more complex fuzzing and symbolic-execution methods rediscovered none in the same setting, and the work also found previously unknown bugs in Caliptra, macOS, eBPF and the Rust compiler.</p>
+<div class="why">
+<b>Why it matters:</b> The production lesson is refreshingly cheap: start with an ordinary coding agent doing skeptical code review before building specialized bug-finding infrastructure. Ask it to infer invariants, propose violating inputs and prove a behavior change against the patched code. The benchmark is only 21 bugs and results are model- and harness-specific, so this is a strong first pass, not a replacement for tests, review or formal checks.</div>
+<div class="meta">
+<a class="srclink" href="https://www.anthropic.com/research/finding-logic-bugs" rel="noopener" target="_blank">Anthropic →</a>
+</div>
+</div>
+</details>
+<details class="card t-craft" data-tagcls="t-craft" data-title="Aqueduct makes agents prove their speedups in Lean" data-url="https://rdi.berkeley.edu/blog/aqueduct/" id="s-aqueduct-verified-optimization">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://rdi.berkeley.edu/blog/aqueduct/" rel="noopener" target="_blank">Aqueduct makes agents prove their speedups in Lean</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">Craft</span>
+<span class="tag">Research</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Berkeley RDI and AWS introduced agentic verified optimization: an agent must make an existing function faster and prove in Lean 4 that the rewrite returns the same result on every input. On 189 Verina functions, Codex with GPT-5.6 Sol produced 156 faster proved rewrites with a 1.85x geometric-mean speedup; their Aqueduct framework ports C, C++, Go and Rust programs into Lean and produced 92 proved rewrites across 17 applications.</p>
+<div class="why">
+<b>Why it matters:</b> This is a practical guardrail for coding agents: use the existing implementation as the specification and accept a speedup only when a proof checker validates equivalence, so weak tests cannot be gamed. The honest caveat is scope. Aqueduct&#x27;s function-level 1.86x gains became only 1.12x application-level gains, optimized Lean ports remain slower than native originals, and equality proofs cover the Lean port rather than the original C/C++/Go/Rust program.</div>
+<div class="meta">
+<a class="srclink" href="https://rdi.berkeley.edu/blog/aqueduct/" rel="noopener" target="_blank">Berkeley RDI →</a>
+<a class="srclink" href="https://arxiv.org/abs/2610.30188" rel="noopener" target="_blank">Paper →</a>
+</div>
+</div>
+</details>
 </section>
 <section class="day" id="fri">
 <div class="day-head">
