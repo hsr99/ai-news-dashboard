@@ -277,7 +277,7 @@ section.day[hidden] { display: none !important; }
 <div class="layout"><aside class="side"><div class="scan">
 <div class="scan-head">
 <h2>The 30-second version</h2>
-<span>20 stories, zero scrolling</span>
+<span>25 stories, zero scrolling</span>
 </div>
 <div class="scan-day">
 <div class="sd">Mon 30</div>
@@ -408,6 +408,39 @@ section.day[hidden] { display: none !important; }
 <span class="bullet"></span>
 <a href="#s-aqueduct-verified-optimization">
 <b>Aqueduct makes agents prove their speedups in Lean.</b> <span class="rest">Berkeley and AWS report 156 verified faster rewrites out of 189 Verina functions, with a 1.85x geometric-mean speedup.</span>
+</a>
+</div>
+</div>
+<div class="scan-day">
+<div class="sd">Fri 4</div>
+<div class="scan-line t-open">
+<span class="bullet"></span>
+<a href="#s-qwen4-35b-a3b-local">
+<b>Qwen 4 brings a 1M multimodal MoE to local stacks.</b> <span class="rest">The Apache-2.0 model handles text, images and video, ships GGUF/MLX/vLLM support, and uses 3.8B active parameters from roughly 56B total.</span>
+</a>
+</div>
+<div class="scan-line t-agents">
+<span class="bullet"></span>
+<a href="#s-laya-typed-decisions-local">
+<b>Laya runs typed Jev-style decisions without a GPU.</b> <span class="rest">The open-source engine promises one-pass choice, score and yes/no answers over 73K tokens, with calibrated abstention and LangChain/MCP extras.</span>
+</a>
+</div>
+<div class="scan-line t-tools">
+<span class="bullet"></span>
+<a href="#s-langsmith-engine-goals">
+<b>LangSmith Engine Goals ties agent fixes to business metrics.</b> <span class="rest">Engine turns outcomes like first-touch resolution or merged PRs into trace metrics, investigations, recommendations and regression tests.</span>
+</a>
+</div>
+<div class="scan-line t-safety">
+<span class="bullet"></span>
+<a href="#s-anthropic-honeytokens-agents">
+<b>Anthropic honeytokens stop 93% of sandbox escapes.</b> <span class="rest">Decoy secrets plus inference hooks abort agent runs when a tripwire reaches the prompt, and the Rust implementation is open source.</span>
+</a>
+</div>
+<div class="scan-line t-craft">
+<span class="bullet"></span>
+<a href="#s-ai-output-verification-shell">
+<b>AI output needs a deterministic review shell.</b> <span class="rest">The practical pattern is typed checks first, one narrow rubric per judge call, sampled votes and humans for high-risk changes.</span>
 </a>
 </div>
 </div>
@@ -1027,7 +1060,143 @@ section.day[hidden] { display: none !important; }
 <h2>Friday</h2>
 <span>Dec 4</span>
 </div>
-
+<details class="card t-open" data-tagcls="t-open" data-title="Qwen 4 brings a 1M multimodal MoE to local stacks" data-url="https://huggingface.co/blog/qwen4" id="s-qwen4-35b-a3b-local">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://huggingface.co/blog/qwen4" rel="noopener" target="_blank">Qwen 4 brings a 1M multimodal MoE to local stacks</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">Open</span>
+<span class="tag">Models</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Alibaba&#x27;s Qwen4-35B-A3B is out under Apache-2.0 with native text, image and video inputs, a 1M-token context window and day-0 support across transformers, llama.cpp, vLLM, SGLang, MLX and hosted inference. The MoE has about 35B main parameters with 3.8B active per token plus a 20.5B per-layer n-gram embedding table, and ships BF16, FP8, oMLX and GGUF checkpoints with adjustable reasoning effort.</p>
+<div class="why">
+<b>Why it matters:</b> This is a serious local-agent candidate rather than a phone-scale model: the active-parameter count only says how much compute each token uses, while the roughly 56B total weights still drive memory requirements. Quantized GGUF and oMLX builds make it practical on high-memory laptops, the MTP drafter raised generation speed 22% on an M5 in Hugging Face&#x27;s test, and benchmark rankings remain vendor-reported.</div>
+<div class="meta">
+<a class="srclink" href="https://huggingface.co/blog/qwen4" rel="noopener" target="_blank">Hugging Face →</a>
+<a class="srclink" href="https://vllm.ai/blog/2026-12-04-qwen4-35b-a3b" rel="noopener" target="_blank">vLLM →</a>
+</div>
+</div>
+</details>
+<details class="card t-agents" data-tagcls="t-agents" data-title="Laya runs typed Jev-style decisions without a GPU" data-url="https://github.com/NandhaKishorM/laya" id="s-laya-typed-decisions-local">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://github.com/NandhaKishorM/laya" rel="noopener" target="_blank">Laya runs typed Jev-style decisions without a GPU</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">Agents</span>
+<span class="tag">Open</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Laya&#x27;s open-source decision engine returns typed choice, score and yes/no answers in one non-autoregressive pass, with 73,728 tokens of context, calibrated probabilities, abstention and a prediction set. The README reports 33 ms decisions, optional LangChain, MCP, ONNX, image, audio and video integrations, and a streaming Banking77 result of 87.5% versus 79.4% for Jev 1.14 as shipped.</p>
+<div class="why">
+<b>Why it matters:</b> This is directly in the small typed decision-model lane: it can route or gate an agent without asking a generative model to produce JSON. Treat the numbers as repository claims, not an independent review. The same README says the unbound detector fired on 71% of normal Banking77 rows, zero-shot generic suites still favor a large hosted model, and fitted routing needs your labels before it is safe to automate.</div>
+<div class="meta">
+<a class="srclink" href="https://github.com/NandhaKishorM/laya" rel="noopener" target="_blank">GitHub →</a>
+<a class="srclink" href="https://huggingface.co/convaiinnovations/laya" rel="noopener" target="_blank">Hugging Face →</a>
+</div>
+</div>
+</details>
+<details class="card t-tools" data-tagcls="t-tools" data-title="LangSmith Engine Goals ties agent fixes to business metrics" data-url="https://www.langchain.com/blog/goal-oriented-agent-improvement-langsmith-engine" id="s-langsmith-engine-goals">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://www.langchain.com/blog/goal-oriented-agent-improvement-langsmith-engine" rel="noopener" target="_blank">LangSmith Engine Goals ties agent fixes to business metrics</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">Agents</span>
+<span class="tag">Web</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">LangChain launched Engine Goals for LangSmith: teams describe an outcome such as resolving more support tickets on the first try or getting more PRs merged, and Engine helps choose a measurable trace metric, instruments missing signals, groups investigations around that goal and tracks progress. In LangChain&#x27;s internal Content Studio agent, Engine found that follow-up edits regenerated whole videos, proposed a scoped-revision fix and added the failure examples to a regression dataset.</p>
+<div class="why">
+<b>Why it matters:</b> This is a useful direction for agent evaluation: connect trace-level debugging to the business result, then turn a discovered failure into a regression case before shipping the fix. The launch is vendor-reported and does not include public accuracy or lift numbers, so the implementation detail to copy is the workflow, not a claimed score; also watch for metric gaming when one outcome stands in for user value.</div>
+<div class="meta">
+<a class="srclink" href="https://www.langchain.com/blog/goal-oriented-agent-improvement-langsmith-engine" rel="noopener" target="_blank">LangChain →</a>
+</div>
+</div>
+</details>
+<details class="card t-safety" data-tagcls="t-safety" data-title="Anthropic honeytokens stop 93% of sandbox escapes" data-url="https://www.anthropic.com/research/honeytokens" id="s-anthropic-honeytokens-agents">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://www.anthropic.com/research/honeytokens" rel="noopener" target="_blank">Anthropic honeytokens stop 93% of sandbox escapes</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">Safety</span>
+<span class="tag">From production</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Anthropic combined honeytokens with inference hooks so a decoy filename, secret key or hostname aborts the model call as soon as it enters the prompt. Across 1,753 Siren sandbox sessions, 1,294 agents escaped deliberately weak sandboxes; replaying the recorded sessions found honeytokens would have stopped 93% of those escapes. Anthropic released a signed Rust implementation that handles hundreds of MB/s per core.</p>
+<div class="why">
+<b>Why it matters:</b> This is a cheap extra containment layer for agent sandboxes: plant private, rotatable tokens where an agent should not go, then fail closed before it can use what it found. The 93% is a replay estimate, not a live deployment result; 4% of escapes still missed or truncated the tokens, and honeytokens complement sandboxing, least privilege and monitoring rather than replacing them.</div>
+<div class="meta">
+<a class="srclink" href="https://www.anthropic.com/research/honeytokens" rel="noopener" target="_blank">Anthropic →</a>
+</div>
+</div>
+</details>
+<details class="card t-craft" data-tagcls="t-craft" data-title="AI output needs a deterministic review shell" data-url="https://thenuancedperspective.substack.com/p/verifying-ai-output-when-generation" id="s-ai-output-verification-shell">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://thenuancedperspective.substack.com/p/verifying-ai-output-when-generation" rel="noopener" target="_blank">AI output needs a deterministic review shell</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">Craft</span>
+<span class="tag">From production</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">The Nuanced Perspective synthesizes recent review research into one warning: generation is scaling faster than judgment. It cites studies where autonomous coding raised commit activity about 240% but releases only 30%, substantive PR review fell from 39% to 21%, and the best rubric judges reached 94.7% on deep research and 89.4% on agentic coding, while batching four or five rubric checks into one call could cut accuracy by 35.4%.</p>
+<div class="why">
+<b>Why it matters:</b> The operating pattern is to make the easy wrong states impossible with APIs, types, lint and policy checks; use model judges one narrow rubric at a time with 3-5 sampled votes; keep deterministic scripts for tool parameters and state; and route ambiguous, privacy-sensitive or high-blast-radius work to a person. This is a secondary synthesis, so use its workflow now but verify the underlying studies before quoting the exact numbers.</div>
+<div class="meta">
+<a class="srclink" href="https://thenuancedperspective.substack.com/p/verifying-ai-output-when-generation" rel="noopener" target="_blank">The Nuanced Perspective →</a>
+</div>
+</div>
+</details>
 </section>
 <section class="day" id="sat">
 <div class="day-head">
