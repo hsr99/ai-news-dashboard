@@ -277,7 +277,7 @@ section.day[hidden] { display: none !important; }
 <div class="layout"><aside class="side"><div class="scan">
 <div class="scan-head">
 <h2>The 30-second version</h2>
-<span>25 stories, zero scrolling</span>
+<span>30 stories, zero scrolling</span>
 </div>
 <div class="scan-day">
 <div class="sd">Mon 30</div>
@@ -441,6 +441,39 @@ section.day[hidden] { display: none !important; }
 <span class="bullet"></span>
 <a href="#s-ai-output-verification-shell">
 <b>AI output needs a deterministic review shell.</b> <span class="rest">The practical pattern is typed checks first, one narrow rubric per judge call, sampled votes and humans for high-risk changes.</span>
+</a>
+</div>
+</div>
+<div class="scan-day">
+<div class="sd">Sat 5</div>
+<div class="scan-line t-models">
+<span class="bullet"></span>
+<a href="#s-minimax-m4-kimi-cost">
+<b>MiniMax M4 matches Kimi at half the task cost.</b> <span class="rest">The 2.74T-parameter multimodal MoE is API-only for now, ties Kimi K3.1 Pro at 47 on Artificial Analysis, and costs $1.74 versus $3.68 per index task.</span>
+</a>
+</div>
+<div class="scan-line t-agents">
+<span class="bullet"></span>
+<a href="#s-strands-stash-agent-context">
+<b>Strands Stash gives agents a filesystem for context.</b> <span class="rest">AWS's open-source workspace saves memory, knowledge-base and MCP results as files, then gives the model bounded previews and paths instead of stuffing everything into context.</span>
+</a>
+</div>
+<div class="scan-line t-mlops">
+<span class="bullet"></span>
+<a href="#s-nvidia-nim-tuning-throughput">
+<b>NVIDIA's tuned NIM profiles double open-model throughput.</b> <span class="rest">Across 37 models, NVIDIA reports a 1.39x geometric-mean throughput gain, with KV-cache, batching, CUDA graph and speculative-decoding settings tuned under fixed latency limits.</span>
+</a>
+</div>
+<div class="scan-line t-craft">
+<span class="bullet"></span>
+<a href="#s-qwen-qlora-rtx4090-blender">
+<b>A 27B QLoRA fit on one RTX 4090.</b> <span class="rest">Gradient checkpointing and loss chunking trained a 4-bit Qwen adapter overnight in 24 GiB, doubling error-free Blender scripts from 42 to 85 out of 100.</span>
+</a>
+</div>
+<div class="scan-line t-craft">
+<span class="bullet"></span>
+<a href="#s-kv-cache-preemption-pauses">
+<b>KV cache pressure shows up as mid-stream pauses.</b> <span class="rest">Queueing delays first tokens, while preemption can pause a live answer and force recomputation; measure both delays separately under realistic concurrency.</span>
 </a>
 </div>
 </div>
@@ -1203,7 +1236,143 @@ section.day[hidden] { display: none !important; }
 <h2>Saturday</h2>
 <span>Dec 5</span>
 </div>
-
+<details class="card t-models" data-tagcls="t-models" data-title="MiniMax M4 matches Kimi at half the task cost" data-url="https://www.minimax.io/blog/m4" id="s-minimax-m4-kimi-cost">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://www.minimax.io/blog/m4" rel="noopener" target="_blank">MiniMax M4 matches Kimi at half the task cost</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">Models</span>
+<span class="tag">Web</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">MiniMax released M4 as a natively multimodal MoE with 2.74T total parameters, 66B active per token and a 1M-token context window. Its MSA2 attention and MFlashKV systems cut per-token KV cache needs 4x and offload most cache to SSD; Artificial Analysis ties M4 with Kimi K3.1 Pro at 47 points, while The Decoder reports $1.74 versus $3.68 per index task. M4 is available through MiniMax&#x27;s API, M Plan and Code, with weights promised after security review and no license disclosed yet.</p>
+<div class="why">
+<b>Why it matters:</b> This is a major model launch, but not a local model launch yet: the 66B active count is compute per token, while all 2.74T weights still determine the eventual serving footprint. Treat MiniMax&#x27;s throughput, benchmark and cyber-capability claims as vendor-reported until the weights, license and independent evaluations land; the near-term use is API cost/performance comparison.</div>
+<div class="meta">
+<a class="srclink" href="https://www.minimax.io/blog/m4" rel="noopener" target="_blank">MiniMax →</a>
+<a class="srclink" href="https://the-decoder.com/minimax-m4-ties-kimi-k3-1-pro-as-the-top-open-chinese-ai-model-while-cutting-task-costs-by-more-than-half/" rel="noopener" target="_blank">The Decoder →</a>
+</div>
+</div>
+</details>
+<details class="card t-agents" data-tagcls="t-agents" data-title="Strands Stash gives agents a filesystem for context" data-url="https://strandsagents.com/blog/introducing-strands-stash/" id="s-strands-stash-agent-context">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://strandsagents.com/blog/introducing-strands-stash/" rel="noopener" target="_blank">Strands Stash gives agents a filesystem for context</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">Agents</span>
+<span class="tag">Web</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">AWS&#x27;s Strands team open-sourced Stash under Apache-2.0 as a stateful workspace for agent context. A daemon mounts memory, knowledge bases, MCP tools and local notes as files; a large result returns a bounded preview plus a path, so the agent can use ls, grep, cat or jq to pull only the rows it needs. The 0.1 release works with Claude Code, Codex, Kiro and Strands Agents on Linux, Apple-silicon macOS, containers and AgentCore Runtime.</p>
+<div class="why">
+<b>Why it matters:</b> This is a practical progressive-disclosure pattern for context engineering: keep working state outside the prompt, preserve it through compaction, and avoid resending whole tool results on every turn. AWS explicitly says short tasks and prose-heavy work may not benefit, so test task success first, then cost, tokens, turns, latency and source calls; protect the mount because anyone who can read it can read the saved context.</div>
+<div class="meta">
+<a class="srclink" href="https://strandsagents.com/blog/introducing-strands-stash/" rel="noopener" target="_blank">Strands →</a>
+<a class="srclink" href="https://github.com/strands-agents/stash" rel="noopener" target="_blank">GitHub →</a>
+</div>
+</div>
+</details>
+<details class="card t-mlops" data-tagcls="t-mlops" data-title="NVIDIA&#x27;s tuned NIM profiles double open-model throughput" data-url="https://developer.nvidia.com/blog/how-nvidia-nim-tuning-delivers-2x-throughput-for-open-models/" id="s-nvidia-nim-tuning-throughput">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://developer.nvidia.com/blog/how-nvidia-nim-tuning-delivers-2x-throughput-for-open-models/" rel="noopener" target="_blank">NVIDIA&#x27;s tuned NIM profiles double open-model throughput</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">From production</span>
+<span class="tag">Web</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">NVIDIA used a measurement-gated agentic workflow to tune KV-cache precision, token budgets, CUDA graph captures, kernel backends and speculative decoding for 37 open models on B200, H200 and GB300 systems. Holding the checkpoint, precision, GPU topology and context length fixed, NVIDIA reports a 1.39x geometric-mean output-token throughput gain, with Gemma 4 26B reaching 2.01x on H200 and Llama 3.1 8B reaching 1.96x on GB300.</p>
+<div class="why">
+<b>Why it matters:</b> The useful lesson is the benchmark harness: compare the same model and hardware at the same concurrency, enforce mean ITL under 20 ms and TTFT under 10 seconds, discard operating points above 1% errors, then ship only configurations that beat both the default engine and the existing profile. These are NVIDIA results on NVIDIA serving stacks, so rerun the methodology on your own traffic before expecting the same gain.</div>
+<div class="meta">
+<a class="srclink" href="https://developer.nvidia.com/blog/how-nvidia-nim-tuning-delivers-2x-throughput-for-open-models/" rel="noopener" target="_blank">NVIDIA →</a>
+</div>
+</div>
+</details>
+<details class="card t-craft" data-tagcls="t-craft" data-title="A 27B QLoRA fit on one RTX 4090" data-url="https://towardsdatascience.com/qlora-fine-tuning-on-one-rtx-4090-doubled-qwens-working-blender-scripts/" id="s-qwen-qlora-rtx4090-blender">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://towardsdatascience.com/qlora-fine-tuning-on-one-rtx-4090-doubled-qwens-working-blender-scripts/" rel="noopener" target="_blank">A 27B QLoRA fit on one RTX 4090</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">Craft</span>
+<span class="tag">Models</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Shimin Zhang fine-tuned a 4-bit Qwen3.8-27B adapter on a 24 GiB RTX 4090 using QLoRA, gradient checkpointing and loss chunking. Training on 2,000 Claude-generated Blender 5.2 diorama scripts took about six hours; on a 100-example holdout, scripts that ran without errors rose from 42 to 85, and the adapter also transferred a low-poly style to new prompts.</p>
+<div class="why">
+<b>Why it matters:</b> This is a reproducible recipe for narrow local specialization when a prompt would be eaten by API docs or harness rules: budget inference memory first, generate task examples with a stronger model, train a small adapter, and keep a real holdout. Keep the adapter toggleable because LoRA can hurt unrelated tasks, and treat the result as one author&#x27;s task-specific experiment rather than a general capability gain.</div>
+<div class="meta">
+<a class="srclink" href="https://towardsdatascience.com/qlora-fine-tuning-on-one-rtx-4090-doubled-qwens-working-blender-scripts/" rel="noopener" target="_blank">Towards Data Science →</a>
+</div>
+</div>
+</details>
+<details class="card t-craft" data-tagcls="t-craft" data-title="KV cache pressure shows up as mid-stream pauses" data-url="https://blog.dailydoseofds.com/p/what-happens-when-an-llm-server-runs" id="s-kv-cache-preemption-pauses">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://blog.dailydoseofds.com/p/what-happens-when-an-llm-server-runs" rel="noopener" target="_blank">KV cache pressure shows up as mid-stream pauses</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">Craft</span>
+<span class="tag">From production</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Daily Dose of Data Science walks through what happens when an LLM server fills its KV cache: new requests queue and wait longer for first tokens, while a live request can be preempted so its cache is released. Recomputation rebuilds the prompt and generated-prefix KV before streaming resumes; prefix caching, CPU offloading and KV quantization can relieve pressure but add recomputation, transfer or quality tradeoffs.</p>
+<div class="why">
+<b>Why it matters:</b> For production debugging, split latency into time to first token and pauses after streaming starts instead of watching one total response-time metric. If mid-stream pauses coincide with preemption, lower concurrency and test realistic prompt and output lengths; the right limit is the one that keeps both delays inside the application&#x27;s SLO, not the highest throughput the server can briefly reach.</div>
+<div class="meta">
+<a class="srclink" href="https://blog.dailydoseofds.com/p/what-happens-when-an-llm-server-runs" rel="noopener" target="_blank">Daily Dose of DS →</a>
+</div>
+</div>
+</details>
 </section>
 <section class="day" id="sun">
 <div class="day-head">
