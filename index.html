@@ -277,7 +277,7 @@ section.day[hidden] { display: none !important; }
 <div class="layout"><aside class="side"><div class="scan">
 <div class="scan-head">
 <h2>The 30-second version</h2>
-<span>30 stories, zero scrolling</span>
+<span>35 stories, zero scrolling</span>
 </div>
 <div class="scan-day">
 <div class="sd">Mon 30</div>
@@ -474,6 +474,39 @@ section.day[hidden] { display: none !important; }
 <span class="bullet"></span>
 <a href="#s-kv-cache-preemption-pauses">
 <b>KV cache pressure shows up as mid-stream pauses.</b> <span class="rest">Queueing delays first tokens, while preemption can pause a live answer and force recomputation; measure both delays separately under realistic concurrency.</span>
+</a>
+</div>
+</div>
+<div class="scan-day">
+<div class="sd">Sun 6</div>
+<div class="scan-line t-safety">
+<span class="bullet"></span>
+<a href="#s-openai-anthropic-crypto-weaknesses">
+<b>OpenAI and Anthropic find cryptography weaknesses in unreleased models.</b> <span class="rest">Their joint statement says the mathematical weaknesses are not an immediate public threat, but both labs moved post-quantum migration into the first half of 2027 and restricted the discovery methods.</span>
+</a>
+</div>
+<div class="scan-line t-agents">
+<span class="bullet"></span>
+<a href="#s-magicx-intent1-real-time">
+<b>Intent-1 turns multi-turn assistant intake into one typed request.</b> <span class="rest">The Jev team&#x27;s new System-1 model updates as people type, suggests missing product-specific fields, and claims 50-200 ms updates with up to 80% token savings.</span>
+</a>
+</div>
+<div class="scan-line t-agents">
+<span class="bullet"></span>
+<a href="#s-medical-dm-jev-clinical">
+<b>Medical decision model beats Jev by 8.1 points.</b> <span class="rest">John Snow Labs reports 95.7% across 14,587 clinical questions versus 87.6% for Jev 1.14, with a 0.4B Nano variant for CPU deployment; the benchmark is vendor-run.</span>
+</a>
+</div>
+<div class="scan-line t-mlops">
+<span class="bullet"></span>
+<a href="#s-mone-vllm-kv-cache">
+<b>MoNE frees MoE weight memory for KV cache in vLLM.</b> <span class="rest">Nebius&#x27; merged vLLM path replaces 25% of GLM-5.2 experts, cuts model memory 22%, and reports 24.3% higher AgentX throughput with 0.6-1.3 point quality gaps.</span>
+</a>
+</div>
+<div class="scan-line t-craft">
+<span class="bullet"></span>
+<a href="#s-databricks-adaptive-admission-control">
+<b>Databricks makes admission control tenant-aware.</b> <span class="rest">Adaptive concurrency plus fair queues protected non-offending tenants at 99.79% availability and 52 ms p90 during one production overload, and expanded one service from about 100 to 750 permits under a traffic spike.</span>
 </a>
 </div>
 </div>
@@ -1379,7 +1412,147 @@ section.day[hidden] { display: none !important; }
 <h2>Sunday</h2>
 <span>Dec 6</span>
 </div>
-
+<details class="card t-safety" data-tagcls="t-safety" data-title="OpenAI and Anthropic find cryptography weaknesses in unreleased models" data-url="https://openai.com/index/joint-statement-recent-advances-cryptography/" id="s-openai-anthropic-crypto-weaknesses">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://openai.com/index/joint-statement-recent-advances-cryptography/" rel="noopener" target="_blank">OpenAI and Anthropic find cryptography weaknesses in unreleased models</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">Safety</span>
+<span class="tag">Web</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">OpenAI and Anthropic say researchers testing unreleased models separately found weaknesses in some cryptography that protects the internet. They say the weaknesses are in long-standing mathematics, do not affect NIST post-quantum standards and are not an immediate public threat; both companies reported them to the US government, accelerated their own post-quantum migrations to the first half of 2027, and restricted the methods and exact discovery timelines.</p>
+<div class="why">
+<b>Why it matters:</b> This is a concrete sign that frontier-model cyber capability is now affecting infrastructure planning, not just benchmark talk. For engineering teams, the action is boring but real: inventory RSA/elliptic-curve dependencies, track vendor post-quantum roadmaps, and do not treat the lack of an immediate break as permission to delay crypto migration work.
+</div>
+<div class="meta">
+<a class="srclink" href="https://openai.com/index/joint-statement-recent-advances-cryptography/" rel="noopener" target="_blank">OpenAI →</a>
+<a class="srclink" href="https://www.anthropic.com/news/joint-statement-cryptography" rel="noopener" target="_blank">Anthropic →</a>
+</div>
+</div>
+</details>
+<details class="card t-agents" data-tagcls="t-agents" data-title="Intent-1 turns multi-turn assistant intake into one typed request" data-url="https://magicx.ai/intent-1/blog/intent-1-launch" id="s-magicx-intent1-real-time">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://magicx.ai/intent-1/blog/intent-1-launch" rel="noopener" target="_blank">Intent-1 turns multi-turn assistant intake into one typed request</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">Agents</span>
+<span class="tag">Web</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">MagicX launched Intent-1 on December 3 as a System-1 companion to Jev. Instead of an assistant asking one clarifying question per turn, Intent-1 reads the request as it is typed or spoken, predicts the missing fields from the product&#x27;s actions and catalog, and helps the user supply them as one complete request; the launch post claims 50-200 ms updates and up to 80% token savings by removing repeated turns.</p>
+<div class="why">
+<b>Why it matters:</b> This is in the small typed-model lane Hridya tracks: split fast product-specific judgment from the frontier model that executes the final action. The architecture is worth testing for intake-heavy assistants, but the speed and token claims are vendor-reported and the launch gives no public benchmark, parameter count, price or independent evaluation.
+</div>
+<div class="meta">
+<a class="srclink" href="https://magicx.ai/intent-1/blog/intent-1-launch" rel="noopener" target="_blank">MagicX →</a>
+</div>
+</div>
+</details>
+<details class="card t-agents" data-tagcls="t-agents" data-title="Medical decision model beats Jev by 8.1 points" data-url="https://www.talby.com/p/a-medical-decision-model-outscored" id="s-medical-dm-jev-clinical">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://www.talby.com/p/a-medical-decision-model-outscored" rel="noopener" target="_blank">Medical decision model beats Jev by 8.1 points</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">Agents</span>
+<span class="tag">Web</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">David Talby reports John Snow Labs&#x27; Medical DM Small scored 95.7% on 14,587 questions over 9,526 clinical documents, ahead of Gemini 3.8 Flash at 90.3%, GPT-6 Luna at 88.2%, Jev 1.14 at 87.6% and Claude Haiku 5.5 at 84.9%. Medical DM Nano, at 0.4B parameters, scored 89.0%; the post claims 24-40 ms per note on one GPU and private deployment options.</p>
+<div class="why">
+<b>Why it matters:</b> This is directly in the Jev/decision-model space: domain-specific typed models can beat a general decision model where the output choices and evaluation set are stable. Treat all numbers as vendor-reported, but note the practical pattern for eval pipelines: use a small private decision model for high-volume fixed-choice checks, keep an LLM for open-ended reasoning, and measure calibration before letting scores gate human review.
+</div>
+<div class="meta">
+<a class="srclink" href="https://www.talby.com/p/a-medical-decision-model-outscored" rel="noopener" target="_blank">Talby →</a>
+</div>
+</div>
+</details>
+<details class="card t-mlops" data-tagcls="t-mlops" data-title="MoNE frees MoE weight memory for KV cache in vLLM" data-url="https://nebius.com/blog/posts/mone-expert-pruning-vllm" id="s-mone-vllm-kv-cache">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://nebius.com/blog/posts/mone-expert-pruning-vllm" rel="noopener" target="_blank">MoNE frees MoE weight memory for KV cache in vLLM</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">From production</span>
+<span class="tag">Web</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Nebius contributed Mixture of Novices and Experts support to vLLM: selected MoE experts are replaced with calibrated constant vectors while the router keeps its logical choices. On GLM-5.2-NVFP4, replacing 25% of experts cut model memory from 432.9 to 338.0 GiB, raised DP2×TP2 KV capacity from 309K to about 1.36M tokens per replica, and improved AgentX server output throughput by 24.3%; calibrated BFCL gaps were 0.61 to 1.29 points.</p>
+<div class="why">
+<b>Why it matters:</b> This is a useful serving tradeoff when long-context requests are limited by resident weights before compute. The lesson is not that active parameters shrink memory: all MoE experts still compete with KV cache. If trying MoNE, calibrate on representative agent traces and measure held-out quality, TTFT, inter-token latency and completed output together.
+</div>
+<div class="meta">
+<a class="srclink" href="https://nebius.com/blog/posts/mone-expert-pruning-vllm" rel="noopener" target="_blank">Nebius →</a>
+</div>
+</div>
+</details>
+<details class="card t-craft" data-tagcls="t-craft" data-title="Databricks makes admission control tenant-aware" data-url="https://www.databricks.com/blog/fair-and-adaptive-admission-control-multi-tenant-systems" id="s-databricks-adaptive-admission-control">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://www.databricks.com/blog/fair-and-adaptive-admission-control-multi-tenant-systems" rel="noopener" target="_blank">Databricks makes admission control tenant-aware</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">From production</span>
+<span class="tag">Web</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Databricks describes Adaptive Admission Control in its shared RPC layer: JVM scheduling delays tune a live concurrency limit, tenant-aware fair queues decide which requests wait or are shed, and request-scoped executors tie thread use to admitted work. In one production overload, non-offending tenants kept 99.79% availability and 52 ms p90 latency; in a healthy traffic spike, AAC expanded the limit from about 100 to 750 permits per pod.</p>
+<div class="why">
+<b>Why it matters:</b> Static rate limits are not enough for multi-tenant AI and data services because one customer can overload a shared replica while a fixed cap can also reject harmless bursts. The transferable design is a local health signal, tenant identity in the queue, workload priority, and short queue timeouts that tighten when the queue is not draining; the production before/after graphs make this more useful than a generic load-shedding post.
+</div>
+<div class="meta">
+<a class="srclink" href="https://www.databricks.com/blog/fair-and-adaptive-admission-control-multi-tenant-systems" rel="noopener" target="_blank">Databricks →</a>
+</div>
+</div>
+</details>
 </section>
 <section class="day" hidden="" id="saved-view"><div class="day-head"><h2>Saved</h2><span class="date">your reading list, on this device</span><span class="line"></span></div><div id="saved-list"></div><div class="archive-empty" id="saved-empty">Nothing saved yet - tap the bookmark on any story and it lands here.</div></section>
 <section class="archive" id="archive"><h2>Archive</h2>
