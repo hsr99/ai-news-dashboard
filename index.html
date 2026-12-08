@@ -277,7 +277,7 @@ section.day[hidden] { display: none !important; }
 <div class="layout"><aside class="side"><div class="scan">
 <div class="scan-head">
 <h2>The 30-second version</h2>
-<span>5 stories, zero scrolling</span>
+<span>10 stories, zero scrolling</span>
 </div>
 <div class="scan-day">
 <div class="sd">Mon 7</div>
@@ -309,6 +309,39 @@ section.day[hidden] { display: none !important; }
 <span class="bullet"></span>
 <a href="#s-ai-software-factory">
 <b>An AI software factory defines the whole delivery line.</b> <span class="rest">The recipe is isolated worktrees, explicit acceptance tests, independent inspection, merge gates and run records.</span>
+</a>
+</div>
+
+<div class="scan-day">
+<div class="sd">Tue 8</div>
+<div class="scan-line t-industry">
+<span class="bullet"></span>
+<a href="#s-interoperable-context">
+<b>OpenAI, Microsoft, Nvidia and Notion back portable agent context.</b> <span class="rest">Their joint letter commits to shared formats for knowledge bases, skills, plugins, instructions and artifacts across agents.</span>
+</a>
+</div>
+<div class="scan-line t-agents">
+<span class="bullet"></span>
+<a href="#s-cooperation-bench">
+<b>Cooperation Bench tests agents against moving workplace politics.</b> <span class="rest">The 75-task company simulation gives the best model a 39% pass^3 rate; 25 tasks and rubrics are open.</span>
+</a>
+</div>
+<div class="scan-line t-craft">
+<span class="bullet"></span>
+<a href="#s-anthropic-agent-playbook">
+<b>Anthropic&#x27;s agent playbook starts by ruling out an agent.</b> <span class="rest">Its five-phase production process sends deterministic work to plain code before checking value, readiness, evals and sign-off.</span>
+</a>
+</div>
+<div class="scan-line t-agents">
+<span class="bullet"></span>
+<a href="#s-google-longitudinal-health">
+<b>Google simulates weeks of user behavior to test health agents.</b> <span class="rest">A virtual clock, evolving simulated users, event scenarios and no-hindsight judging expose bugs that single-turn evals miss.</span>
+</a>
+</div>
+<div class="scan-line t-inference">
+<span class="bullet"></span>
+<a href="#s-constrained-decoding">
+<b>Constrained decoding enforces schemas during token selection.</b> <span class="rest">A grammar-driven mask changes after every token; compiled grammars can be reused, while each request keeps its own matcher.</span>
 </a>
 </div>
 
@@ -492,6 +525,142 @@ section.day[hidden] { display: none !important; }
 <span>Dec 8</span>
 </div>
 
+<details class="card t-industry" data-tagcls="t-industry" data-title="OpenAI, Microsoft, Nvidia and Notion back portable agent context" data-url="https://interoperable-context.org/en/letter" id="s-interoperable-context">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://interoperable-context.org/en/letter" rel="noopener" target="_blank">OpenAI, Microsoft, Nvidia and Notion back portable agent context</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">Industry</span>
+<span class="tag">Agents</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">OpenAI, Microsoft, Nvidia and Notion launched the Interoperable Context initiative, a joint commitment to common formats and protocols for knowledge bases, skills, plugins, instructions and documents that agents can reuse across products. The letter names MCP, AGENTS.md, Agent Skills and Agent Plugins as starting points, while leaving conversation history, memories, personalization and internal state outside the default sharing scope.</p>
+<div class="why">
+<b>Why it matters:</b> Portable context would cut the repeated setup cost of moving between coding, productivity and enterprise agents, and it gives buyers a concrete interoperability requirement to ask vendors for. This is still a pledge, not a shipped standard: there is no wire format, security model or conformance test yet, so judge it by the first real export, import and permission implementations.</div>
+<div class="meta">
+<a class="srclink" href="https://interoperable-context.org/en/letter" rel="noopener" target="_blank">Initiative →</a>
+<a class="srclink" href="https://www.theverge.com/ai-artificial-intelligence/1051371/nvidia-microsoft-openai-ai-agents-connect" rel="noopener" target="_blank">The Verge →</a>
+</div>
+</div>
+</details>
+<details class="card t-agents" data-tagcls="t-agents" data-title="Cooperation Bench tests agents against moving workplace politics" data-url="https://labs.scale.com/blog/cooperation-bench" id="s-cooperation-bench">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://labs.scale.com/blog/cooperation-bench" rel="noopener" target="_blank">Cooperation Bench tests agents against moving workplace politics</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">Agents</span>
+<span class="tag">Evals</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Scale&#x27;s Cooperation Bench runs 75 workplace tasks inside a simulated property-management company with 62 people, two months of history and 11 live tools, including Gmail, Slack, Calendar, Linear and QuickBooks. Facts and requirements change mid-task, coworkers answer only through workplace channels, and a rubric judge inspects the final system state; across 22 models, GPT-6.2 Astra leads at 39% pass^3, Claude Fable 5.2 follows at 36%, and every other model is at 23% or below.</p>
+<div class="why">
+<b>Why it matters:</b> This measures the production failure mode static tool-use tests miss: finding the right person, respecting authority, waiting for approval and resisting pressure while the world changes. The benchmark is vendor-run and only 25 tasks are public, so do not treat the ordering as definitive; the useful artifact is the task design plus open rubrics, environments and trajectory replays for testing your own agent.</div>
+<div class="meta">
+<a class="srclink" href="https://labs.scale.com/blog/cooperation-bench" rel="noopener" target="_blank">Scale Labs →</a>
+</div>
+</div>
+</details>
+<details class="card t-craft" data-tagcls="t-craft" data-title="Anthropic&#x27;s agent playbook starts by ruling out an agent" data-url="https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents" id="s-anthropic-agent-playbook">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents" rel="noopener" target="_blank">Anthropic&#x27;s agent playbook starts by ruling out an agent</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">Craft</span>
+<span class="tag">Agents</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Anthropic&#x27;s forward-deployed engineers published a five-phase, 13-step route from agent idea to production: prioritize the use case, discover and design, build and evaluate, go live, then sustain it with a named owner. The first gate asks whether deterministic code, an existing product, an ML model, an optimization solver or one API call would do the job; later gates cover process knowledge, live-data access, MCP and runtime design, acceptance criteria, evals from production snapshots, shadow mode and sign-off.</p>
+<div class="why">
+<b>Why it matters:</b> This is a concrete antidote to agent-shaped overengineering: write down the trigger, inputs, done state, risk tiers and human checkpoints before building orchestration. The guide reflects Anthropic&#x27;s enterprise deployment lens and naturally points toward Claude, MCP and managed runtimes, but the prioritization checklist and readiness inventory transfer to any agent stack.</div>
+<div class="meta">
+<a class="srclink" href="https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents" rel="noopener" target="_blank">Anthropic →</a>
+</div>
+</div>
+</details>
+<details class="card t-agents" data-tagcls="t-agents" data-title="Google simulates weeks of user behavior to test health agents" data-url="https://developers.googleblog.com/evaluating-personal-ai-agents-with-longitudinal-simulation/" id="s-google-longitudinal-health">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://developers.googleblog.com/evaluating-personal-ai-agents-with-longitudinal-simulation/" rel="noopener" target="_blank">Google simulates weeks of user behavior to test health agents</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">Agents</span>
+<span class="tag">Evals</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Google&#x27;s Health Coach team runs the production agent in an isolated simulation where a virtual clock jumps between events, synthetic users evolve physically and mentally over weeks, and scheduled life events stress specific scenarios. The team snapshots each step for replay, then grades the run against plain-English product guides with a code-blind judge that can inspect logs only up to the simulated time and must cite the message or tool call behind each finding.</p>
+<div class="why">
+<b>Why it matters:</b> Long-running agents fail in ways one-turn evals cannot see: stale memory, missed commitments, badly timed notifications and promises that never reach storage. The setup is synthetic and health-specific, and simulated users can still contradict themselves, but the reusable pattern is strong: test the real production path, model time and hidden user state, keep replayable snapshots and enforce a no-hindsight judge.</div>
+<div class="meta">
+<a class="srclink" href="https://developers.googleblog.com/evaluating-personal-ai-agents-with-longitudinal-simulation/" rel="noopener" target="_blank">Google Developers →</a>
+</div>
+</div>
+</details>
+<details class="card t-inference" data-tagcls="t-inference" data-title="Constrained decoding enforces schemas during token selection" data-url="https://blog.dailydoseofds.com/p/how-constrained-decoding-works" id="s-constrained-decoding">
+<summary>
+<span class="chev">›</span>
+<div class="sum-main">
+<h3>
+<a href="https://blog.dailydoseofds.com/p/how-constrained-decoding-works" rel="noopener" target="_blank">Constrained decoding enforces schemas during token selection</a>
+</h3>
+<div class="meta in-summary">
+<span class="tag">Inference</span>
+<span class="tag">Craft</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Daily Dose of DS explains how structured-output engines constrain sampling rather than merely validating after the fact: the model still scores tokens, while a grammar-aware component masks forbidden logits and rescales the rest. The allowed set changes after every generated token, and implementations such as XGrammar can share a compiled grammar across requests while keeping a separate matcher for each prefix; mask calculation can also overlap GPU inference.</p>
+<div class="why">
+<b>Why it matters:</b> If your API consumes model output, pushing schema checks into decoding removes a whole class of retries and parse failures, but it also adds cache, tokenization and latency decisions you should load-test separately for repeated and unseen schemas. The crucial limit remains semantic: a response can be valid JSON and still wrong, so keep completion, refusal, uncertainty and application-level validation in the contract.</div>
+<div class="meta">
+<a class="srclink" href="https://blog.dailydoseofds.com/p/how-constrained-decoding-works" rel="noopener" target="_blank">Daily Dose of DS →</a>
+</div>
+</div>
+</details>
 </section>
 <section class="day" id="wed">
 <div class="day-head">
