@@ -277,7 +277,7 @@ section.day[hidden] { display: none !important; }
 <div class="layout"><aside class="side"><div class="scan">
 <div class="scan-head">
 <h2>The 30-second version</h2>
-<span>10 stories, zero scrolling</span>
+<span>15 stories, zero scrolling</span>
 </div>
 <div class="scan-day">
 <div class="sd">Mon 7</div>
@@ -345,10 +345,44 @@ section.day[hidden] { display: none !important; }
 </a>
 </div>
 
+<div class="scan-day">
+<div class="sd">Wed 9</div>
+<div class="scan-line t-research">
+<span class="bullet"></span>
+<a href="#s-decision-judges-lenient">
+<b>Decision models are fast judges, but too lenient.</b> <span class="rest">Jev rejected only 63.4% of wrong answers in a hard no-reference test, while reference answers pushed all judges above 90%.</span>
+</a>
+</div>
+<div class="scan-line t-industry">
+<span class="bullet"></span>
+<a href="#s-google-gemini-agent-global">
+<b>Google&#x27;s Gemini agent goes global and adds minis.</b> <span class="rest">It now spans Workspace and Gmail&#x27;s AI Inbox, connects to enterprise tools and previews multi-model choice.</span>
+</a>
+</div>
+<div class="scan-line t-models">
+<span class="bullet"></span>
+<a href="#s-nano-banana-3">
+<b>Nano Banana 3 turns image generation into layered editing.</b> <span class="rest">It isolates objects, exports transparent or SVG layers, and ships through the paid Gemini API.</span>
+</a>
+</div>
+<div class="scan-line t-safety">
+<span class="bullet"></span>
+<a href="#s-anthropic-wag">
+<b>Anthropic backs per-agent OAuth credentials with WAG.</b> <span class="rest">The open IETF draft gives each agent short-lived, scoped credentials instead of shared keys.</span>
+</a>
+</div>
+<div class="scan-line t-craft">
+<span class="bullet"></span>
+<a href="#s-uber-skill-evals">
+<b>Uber blind-tests agent skills before promoting them.</b> <span class="rest">A warehouse skill won 87% of blind comparisons and cut tool errors by 6x in Uber&#x27;s internal test.</span>
+</a>
+</div>
+
+</div>
 </div>
 </div></aside>
 <main class="main"><div class="pick">
-<div class="pick-inner" data-tagcls="t-mlops" data-title="vLLM sleep now leaves only 3 MiB on the GPU" data-url="https://vllm.ai/blog/2026-12-07-sleep-whole-gpu">
+<div class="pick-inner" data-tagcls="t-research" data-title="Decision models are fast judges, but too lenient" data-url="https://arxiv.org/abs/2612.12159v1">
 <button aria-label="Save for later" class="bm bm-pick" title="Save for later" type="button">
 <svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
 <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
@@ -356,14 +390,14 @@ section.day[hidden] { display: none !important; }
 </button>
 <span class="pick-label">Pick of the week</span>
 <h3>
-<a href="https://vllm.ai/blog/2026-12-07-sleep-whole-gpu" rel="noopener" target="_blank">vLLM sleep now leaves only 3 MiB on the GPU</a>
+<a href="https://arxiv.org/abs/2612.12159v1" rel="noopener" target="_blank">Decision models are fast judges, but too lenient</a>
 </h3>
-<p class="takeaway">vLLM, NVIDIA and Alibaba Cloud cut one DeepSeek-V4.1-Flash DP4EP4 setup&#x27;s busiest sleeping GPU from 16,730 MiB to 3 MiB. The stack releases CUDA contexts, NCCL buffers and graph pools, then checkpoints each worker so the remaining driver state moves to host RAM; after the first cycle, sleep takes 3-6 seconds and wake takes 4-7 seconds, with gsm8k accuracy unchanged.</p>
-<p class="takeaway">For colocated RL this turns inference sleep into near-total training capacity: a 46B FSDP2 trainer could raise micro-batch size from 1 to 2 once vLLM dropped below 12.6 GiB, worth 6-7% throughput. Treat this as early infrastructure, not a flag you can blindly enable today: only part is merged, DP+EP and cross-node support still need open vLLM/NCCL patches, and some setups remain blocked on driver limits.</p>
+<p class="takeaway">A new Scale AI paper directly tests Jev, Kev-27B and the Decisions API as outcome judges across 802 items. On a 97-question subset that all closed models answered correctly, Jev rejected only 63.4% of incorrect responses and the Decisions API rejected 62.7%; gpt-6-luna with reasoning rejected 93.7%.</p>
+<p class="takeaway">The gap is not a simple accuracy story: Jev classified 93.6% of items overall against gpt-6-luna&#x27;s 95.9%, with 30x lower latency, and giving every judge the reference answer pushed their rejection rates above 90%. Threshold tuning did not close the no-reference gap. Use this as direct evidence to test rejection on known-wrong answers before replacing an LLM judge with a smaller typed decision model.</p>
 <div class="meta">
-<span class="tag t-mlops">MLOps</span>
-<span class="tag t-mlops">Performance</span>
-<a class="srclink" href="https://vllm.ai/blog/2026-12-07-sleep-whole-gpu" rel="noopener" target="_blank">vLLM →</a>
+<span class="tag t-research">Research</span>
+<span class="tag t-research">Decision models</span>
+<a class="srclink" href="https://arxiv.org/abs/2612.12159v1" rel="noopener" target="_blank">arXiv →</a>
 </div>
 </div>
 </div>
@@ -668,6 +702,106 @@ section.day[hidden] { display: none !important; }
 <span>Dec 9</span>
 </div>
 
+<details class="card t-research" data-tagcls="t-research" data-title="Decision models are fast judges, but too lenient" data-url="https://arxiv.org/abs/2612.12159v1" id="s-decision-judges-lenient">
+<summary>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+<div class="card-body">
+<h3><a href="https://arxiv.org/abs/2612.12159v1" rel="noopener" target="_blank">Decision models are fast judges, but too lenient</a></h3>
+<p>Scale AI&#x27;s paper evaluates Jev, the Decisions API and Kev-27B on 802 items. On 97 questions every closed model answered correctly, Jev rejected 63.4% of incorrect responses and the Decisions API rejected 62.7%; gpt-6-luna with reasoning rejected 93.7%. Adding a reference answer pushed every judge above 90%.</p>
+<div class="why"><b>Why it matters:</b> this is unusually direct evidence for typed decision-model judging. Overall classification accuracy can hide false accepts, so test rejection on known-wrong answers, set the operating threshold and provide the reference before trusting a small judge. It is still a Scale paper, not independent replication.</div>
+<div class="meta">
+<span class="tag t-research">Research</span>
+<span class="tag t-research">Evals</span>
+<a class="srclink" href="https://arxiv.org/abs/2612.12159v1" rel="noopener" target="_blank">arXiv →</a>
+</div>
+</div>
+</summary>
+</details>
+
+<details class="card t-industry" data-tagcls="t-industry" data-title="Google&#x27;s Gemini agent goes global and adds minis" data-url="https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/" id="s-google-gemini-agent-global">
+<summary>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+<div class="card-body">
+<h3><a href="https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/" rel="noopener" target="_blank">Google&#x27;s Gemini agent goes global and adds minis</a></h3>
+<p>The enterprise agent is expanding on the web and mobile, with Gmail&#x27;s AI Inbox, Workspace, Jira, Microsoft 365, Salesforce, ServiceNow and Slack integrations; Databricks and Snowflake connectors are in preview. Preview minis get their own identities and accounts, while admins can choose Claude Opus 5.5 or Sonnet 5.5 today and OpenAI models next week.</p>
+<div class="why"><b>Why it matters:</b> Google is pitching a shared enterprise control plane rather than a Google-only assistant. Treat its 4x accuracy, 33% latency and 75% token-use claims as vendor results, then evaluate permissions, audit trails and model routing before putting it over private data.</div>
+<div class="meta">
+<span class="tag t-industry">Industry</span>
+<span class="tag t-agents">Agents</span>
+<a class="srclink" href="https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/" rel="noopener" target="_blank">Google →</a>
+</div>
+</div>
+</summary>
+</details>
+
+<details class="card t-models" data-tagcls="t-models" data-title="Nano Banana 3 turns image generation into layered editing" data-url="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/" id="s-nano-banana-3">
+<summary>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+<div class="card-body">
+<h3><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/" rel="noopener" target="_blank">Nano Banana 3 turns image generation into layered editing</a></h3>
+<p>Google&#x27;s new image model isolates objects, decomposes flat images into layers, makes transparent backgrounds, preserves characters across turns and follows hex or font instructions. The API model is <code>gemini-nano-banana-3</code>; it supports 1K or 2K generation, 4K and 8K upsampling, and editable SVG with live text.</p>
+<div class="why"><b>Why it matters:</b> the product shift is from one flat image to an editable asset pipeline. SynthID and C2PA are built in, but quality, editing fidelity and paid-tier cost still need hands-on testing.</div>
+<div class="meta">
+<span class="tag t-models">Models</span>
+<span class="tag t-tools">API</span>
+<a class="srclink" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/" rel="noopener" target="_blank">Google →</a>
+<a class="srclink" href="https://cloud.google.com/blog/topics/developers-practitioners/devs-guide-to-nano-banana-3" rel="noopener" target="_blank">Dev guide →</a>
+</div>
+</div>
+</summary>
+</details>
+
+<details class="card t-safety" data-tagcls="t-safety" data-title="Anthropic backs per-agent OAuth credentials with WAG" data-url="https://claude.com/resources/articles/workload-authorization-grant" id="s-anthropic-wag">
+<summary>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+<div class="card-body">
+<h3><a href="https://claude.com/resources/articles/workload-authorization-grant" rel="noopener" target="_blank">Anthropic backs per-agent OAuth credentials with WAG</a></h3>
+<p>Workload Authorization Grant is an open OAuth-based IETF draft co-authored by Anthropic, Defakto, Okta, OpenAI and Ping. It gives each agent a short-lived, scoped credential instead of a shared key. Claude Tag supports it in public beta, Claude Managed Agents in private beta, Datadog and PostHog accept WAGs, and Okta is building support.</p>
+<div class="why"><b>Why it matters:</b> agent identity, audit and revocation need the same treatment as service-to-service auth. The standard is early, so check whether your identity provider and MCP tools actually accept the tokens before redesigning access around it.</div>
+<div class="meta">
+<span class="tag t-safety">Safety</span>
+<span class="tag t-tools">Identity</span>
+<a class="srclink" href="https://claude.com/resources/articles/workload-authorization-grant" rel="noopener" target="_blank">Anthropic →</a>
+</div>
+</div>
+</summary>
+</details>
+
+<details class="card t-craft" data-tagcls="t-craft" data-title="Uber blind-tests agent skills before promoting them" data-url="https://www.infoq.com/news/2026/12/uber-agent-skills/" id="s-uber-skill-evals">
+<summary>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+<div class="card-body">
+<h3><a href="https://www.infoq.com/news/2026/12/uber-agent-skills/" rel="noopener" target="_blank">Uber blind-tests agent skills before promoting them</a></h3>
+<p>Uber runs the same prompt with and without a candidate skill, asks a blind judge to compare outputs and ablates one instruction at a time. For its data-warehouse skill, the skill output won 87% of comparisons; without it, agents made 13% more tool calls, hit 6x more tool errors and took 31% longer.</p>
+<div class="why"><b>Why it matters:</b> the useful pattern is staged rollout: an always-on core, repository skills, personal drafts and a searchable catalog with telemetry. InfoQ&#x27;s report cites Uber Engineering; the numbers cover one internal skill, not a general benchmark.</div>
+<div class="meta">
+<span class="tag t-craft">Craft</span>
+<span class="tag t-agents">Skills</span>
+<a class="srclink" href="https://www.infoq.com/news/2026/12/uber-agent-skills/" rel="noopener" target="_blank">InfoQ →</a>
+</div>
+</div>
+</summary>
+</details>
 </section>
 <section class="day" id="thu">
 <div class="day-head">
