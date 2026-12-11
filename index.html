@@ -277,7 +277,7 @@ section.day[hidden] { display: none !important; }
 <div class="layout"><aside class="side"><div class="scan">
 <div class="scan-head">
 <h2>The 30-second version</h2>
-<span>20 stories, zero scrolling</span>
+<span>25 stories, zero scrolling</span>
 </div>
 <div class="scan-day">
 <div class="sd">Mon 7</div>
@@ -410,7 +410,40 @@ section.day[hidden] { display: none !important; }
 <b>Tencent opens omni-modal embeddings from 0.9B to 35B-A3B.</b> <span class="rest">One retrieval space for text, images, audio and video; the 35B-A3B model hits 65.4 on MMEB-v3 with weights released.</span>
 </a>
 </div>
+<div class="scan-day">
+<div class="sd">Fri 11</div>
+<div class="scan-line t-open">
+<span class="bullet"></span>
+<a href="#s-neudecide">
+<b>A 43 MB voice model turns speech straight into tool calls.</b> <span class="rest">Neuphonic&#x27;s Apache-2.0 NeuDecide skips transcription, picks from a JSON tool list on device, and beats cascades on SLURP.</span>
+</a>
+</div>
+<div class="scan-line t-safety">
+<span class="bullet"></span>
+<a href="#s-anthropic-risk-update">
+<b>Anthropic raises its automated-AI-R&amp;D risk rating to uncertain.</b> <span class="rest">Its newest internal model pushed the assessment up from low, and frontier pretraining is delayed to January.</span>
+</a>
+</div>
+<div class="scan-line t-models">
+<span class="bullet"></span>
+<a href="#s-gemini-transcribe">
+<b>Gemini Transcribe splits live and batch speech-to-text.</b> <span class="rest">2.6% streaming and 2.2% batch word error rate, 88-93 languages, up to 1,000 custom terms and 8-hour recordings.</span>
+</a>
+</div>
+<div class="scan-line t-agents">
+<span class="bullet"></span>
+<a href="#s-swarm-communication">
+<b>A swarm only pays when the agents hold different facts.</b> <span class="rest">Fact forwarding scored 95.9% on HiddenBench against 36.9% for a plain message board and 94.2% for one agent given everything.</span>
+</a>
+</div>
+<div class="scan-line t-agents">
+<span class="bullet"></span>
+<a href="#s-claude-duet">
+<b>Claude Duet leaves research preview with no waitlist.</b> <span class="rest">The proactive agent ships on Pro, Max, Ultra and Team plans outside the EEA, UK and Switzerland, and acts without asking on scheduled tasks.</span>
+</a>
+</div>
 
+</div>
 </div>
 </div>
 </div>
@@ -1000,6 +1033,130 @@ section.day[hidden] { display: none !important; }
 <span>Dec 11</span>
 </div>
 
+<details class="card t-open" data-tagcls="t-open" data-title="A 43 MB voice model turns speech straight into tool calls" data-url="https://github.com/neuphonic/neudecide" id="s-neudecide">
+<summary>
+<span class="chev">&#8250;</span>
+<div class="sum-main">
+<h3><a href="https://github.com/neuphonic/neudecide" rel="noopener" target="_blank">A 43 MB voice model turns speech straight into tool calls</a></h3>
+<div class="meta in-summary">
+<span class="tag t-open">Open</span>
+<span class="tag t-research">Decision models</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Neuphonic released NeuDecide under Apache-2.0: a 55.5M-parameter model that takes up to 30 seconds of audio plus a tool list as JSON schemas and returns the function call, with no transcript in between. Three ONNX graphs total 43 MB and run single-threaded: 46 ms per call on a MacBook Pro M3, 82 ms on a Galaxy S24+, 206 ms on a Raspberry Pi 5, with peak RAM around 150-175 MB. On SLURP with 10 tools it reports 75.5% tool accuracy and 37.5% exact match, against 48.7% and 6.9% for Voxtral Mini 3B and 25.2% and 1.9% for a Parakeet 660M to FunctionGemma cascade.</p>
+<div class="why"><b>Why it matters:</b> this is the typed decision-model idea moved to audio: the decision is the output, so it runs in 43 MB where an ASR-plus-LLM chain needs gigabytes. The limits are documented and real - English only, 30 seconds of audio, roughly 10 tools at most, no calibrated confidence so it will fire on noise and needs a voice-activity gate or a no-action tool in front, and free-form arguments still lose to transcript cascades. It fits as the fast bounded layer in front of a bigger model.</div>
+<div class="meta">
+<a class="srclink" href="https://github.com/neuphonic/neudecide" rel="noopener" target="_blank">GitHub →</a>
+</div>
+</div>
+</details>
+
+<details class="card t-safety" data-tagcls="t-safety" data-title="Anthropic raises its automated-AI-R&amp;D risk rating to uncertain" data-url="https://www.anthropic.com/news/risk-report-updates" id="s-anthropic-risk-update">
+<summary>
+<span class="chev">&#8250;</span>
+<div class="sum-main">
+<h3><a href="https://www.anthropic.com/news/risk-report-updates" rel="noopener" target="_blank">Anthropic raises its automated-AI-R&amp;D risk rating to uncertain</a></h3>
+<div class="meta in-summary">
+<span class="tag t-safety">Safety</span>
+<span class="tag t-research">Research</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Anthropic updated two assessments from its August Risk Report. Catastrophic risk from misalignment stays low but has increased from very low, based on capability rather than any specific incident. Automated AI R&amp;D moves from low to uncertain: the company says it can no longer confidently call the risk low, though medium or high would overstate it, and cites security plus the view that no frontier developer can currently stop a well-resourced actor from stealing weights. It also reports models starting to produce improvements start-to-finish that are good enough to use in production.</p>
+<div class="why"><b>Why it matters:</b> a frontier lab raised its own risk rating in public, with the mitigations attached: pretraining for the next frontier model delayed to January, a 14-day waiting period being trialled before new frontier models are used for capabilities research, risk assessments moved ahead of pretraining and external deployment, restricted compute clusters for model weights, and cleanup of RL environments and pretraining data. Treat it as a pacing signal and as a template for how labs describe internal risk, while noting it is self-reported and partly subjective by Anthropic&#x27;s own account.</div>
+<div class="meta">
+<a class="srclink" href="https://www.anthropic.com/news/risk-report-updates" rel="noopener" target="_blank">Anthropic →</a>
+</div>
+</div>
+</details>
+
+<details class="card t-models" data-tagcls="t-models" data-title="Gemini Transcribe splits live and batch speech-to-text" data-url="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/" id="s-gemini-transcribe">
+<summary>
+<span class="chev">&#8250;</span>
+<div class="sum-main">
+<h3><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/" rel="noopener" target="_blank">Gemini Transcribe splits live and batch speech-to-text</a></h3>
+<div class="meta in-summary">
+<span class="tag t-models">Models</span>
+<span class="tag t-tools">Speech</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Google launched two speech-to-text models. Gemini Transcribe Live 1 streams across 88 languages for voice agents and 8 kHz phone calls; Gemini Transcribe 1 handles pre-recorded audio up to eight hours with word-level timestamps, up to eight speakers on clips under 15 minutes, and 93 languages. Google reports 2.6% streaming word error rate on Artificial Analysis and 2.2% batch, down from 2.6%, plus custom vocabulary biasing for up to 1,000 terms. Both are available in AI Studio and the Gemini API, and Pipecat, Agora, LiveKit and Stream are integrating Live 1.</p>
+<div class="why"><b>Why it matters:</b> transcription is close to a commodity line item, so the operational details matter more than the leaderboard: entity accuracy on account codes and drug names through custom vocabulary, automatic language tags that skip manual selection, speaker separation, and roughly 30% faster batch processing. The benchmark numbers are Google&#x27;s own; check the per-hour price against the ASR you already run before moving a pipeline.</div>
+<div class="meta">
+<a class="srclink" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/" rel="noopener" target="_blank">Google →</a>
+</div>
+</div>
+</details>
+
+<details class="card t-agents" data-tagcls="t-agents" data-title="A swarm only pays when the agents hold different facts" data-url="https://huggingface.co/blog/training-swarms-part-2" id="s-swarm-communication">
+<summary>
+<span class="chev">&#8250;</span>
+<div class="sum-main">
+<h3><a href="https://huggingface.co/blog/training-swarms-part-2" rel="noopener" target="_blank">A swarm only pays when the agents hold different facts</a></h3>
+<div class="meta in-summary">
+<span class="tag t-agents">Agents</span>
+<span class="tag t-craft">Craft</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">A Hugging Face walkthrough of the equal-budget evaluation ladder for multi-agent systems, built on HiddenBench and He et al. With clues split across agents, a plain message board scored 36.9%, below the token-matched vote; a facts-only board reached 88.1%, fact forwarding 95.9%, and shared context plus forwarding 97.2%, against 94.2% for a single agent handed all the facts at the same budget. When every agent could see the same information, debate, blackboards and a coordinator all scored at or below the token-matched vote across six benchmarks.</p>
+<div class="why"><b>Why it matters:</b> the rule of thumb becomes measurable: communication buys accuracy when agents hold different evidence, and mostly buys nothing when they already share the same context, where a vote at matched cost is the honest baseline. The protocol detail matters too - a board that accepted only evidence and rejected recommendations kept one agent&#x27;s wrong lead out of the other three contexts. Run the ladder (beat one attempt, beat the vote, beat pass@n at matched budget) before shipping a swarm.</div>
+<div class="meta">
+<a class="srclink" href="https://huggingface.co/blog/training-swarms-part-2" rel="noopener" target="_blank">Hugging Face →</a>
+</div>
+</div>
+</details>
+
+<details class="card t-agents" data-tagcls="t-agents" data-title="Claude Duet leaves research preview with no waitlist" data-url="https://claude.com/changelog/claude-duet-out-of-research-preview" id="s-claude-duet">
+<summary>
+<span class="chev">&#8250;</span>
+<div class="sum-main">
+<h3><a href="https://claude.com/changelog/claude-duet-out-of-research-preview" rel="noopener" target="_blank">Claude Duet leaves research preview with no waitlist</a></h3>
+<div class="meta in-summary">
+<span class="tag t-agents">Agents</span>
+<span class="tag t-industry">Industry</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Claude Duet, Anthropic&#x27;s proactive agent that reads connected email and calendar and picks up tasks unprompted, is out of research preview on iOS, Android, Mac and the web for Pro, Max, Ultra and Team subscribers, excluding the EEA, the UK and Switzerland. Team plans turn it on December 17 unless an owner enables it sooner or keeps it off. Anthropic says it now finishes more work, interrupts less often and shows more of what it is doing; it asks before important actions like sending email or making a purchase, but not always, for example on tasks you scheduled.</p>
+<div class="why"><b>Why it matters:</b> this is the clearest mainstream example of an agent holding standing permission over your inbox and calendar, and the interesting part is the exception: scheduled work runs without a confirmation step. If you build or buy proactive agents, that is the boundary to design deliberately - what may run unattended, what must ask first, and what the audit trail shows afterwards.</div>
+<div class="meta">
+<a class="srclink" href="https://claude.com/changelog/claude-duet-out-of-research-preview" rel="noopener" target="_blank">Anthropic →</a>
+</div>
+</div>
+</details>
 </section>
 <section class="day" id="sat">
 <div class="day-head">
