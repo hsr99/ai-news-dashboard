@@ -277,7 +277,7 @@ section.day[hidden] { display: none !important; }
 <div class="layout"><aside class="side"><div class="scan">
 <div class="scan-head">
 <h2>The 30-second version</h2>
-<span>25 stories, zero scrolling</span>
+<span>30 stories, zero scrolling</span>
 </div>
 <div class="scan-day">
 <div class="sd">Mon 7</div>
@@ -442,14 +442,47 @@ section.day[hidden] { display: none !important; }
 <b>Claude Duet leaves research preview with no waitlist.</b> <span class="rest">The proactive agent ships on Pro, Max, Ultra and Team plans outside the EEA, UK and Switzerland, and acts without asking on scheduled tasks.</span>
 </a>
 </div>
+<div class="scan-day">
+<div class="sd">Sat 12</div>
+<div class="scan-line t-models">
+<span class="bullet"></span>
+<a href="#s-gpt-6-3-astra">
+<b>OpenAI ships GPT-6.3 Astra with native audio, video and day-long runs.</b> <span class="rest">Prices are unchanged, cost per task drops sharply against Fable 5.2, and persistent mode scores 78.5% on hard open math problems.</span>
+</a>
+</div>
+<div class="scan-line t-research">
+<span class="bullet"></span>
+<a href="#s-anthropic-rsi-paper">
+<b>Anthropic&#x27;s economists put a number on recursive self-improvement.</b> <span class="rest">Its capabilities index passes 300 by the end of 2028 in 69% of modelled cases absent deliberate pacing.</span>
+</a>
+</div>
+<div class="scan-line t-craft">
+<span class="bullet"></span>
+<a href="#s-translation-benchmark">
+<b>Forty translation systems, and local models only fail on the hard cases.</b> <span class="rest">Ordinary text clusters at 85-86 COMET-22 for everyone; on hard cases the best local system passes 4% against 45% for GPT-6.2 Sol.</span>
+</a>
+</div>
+<div class="scan-line t-research">
+<span class="bullet"></span>
+<a href="#s-qwen-svg">
+<b>Qwen-SVG writes images, animation and sound as one SVG file.</b> <span class="rest">Shapes become paths, motion becomes keyframes and audio becomes cosine waves, all in a file a browser can play.</span>
+</a>
+</div>
+<div class="scan-line t-open">
+<span class="bullet"></span>
+<a href="#s-molmo-3">
+<b>Ai2 opens Molmo 3, a vision model that outputs 3D geometry.</b> <span class="rest">Weights, code and training data are out, and its point-distance estimates beat Gemini 4 Argon in Ai2&#x27;s tests.</span>
+</a>
+</div>
 
+</div>
 </div>
 </div>
 </div>
 </div>
 </div></aside>
 <main class="main"><div class="pick">
-<div class="pick-inner" data-tagcls="t-research" data-title="Decision models are fast judges, but too lenient" data-url="https://arxiv.org/abs/2612.12159v1">
+<div class="pick-inner" data-tagcls="t-models" data-title="OpenAI ships GPT-6.3 Astra with native audio, video and day-long runs" data-url="https://openai.com/index/introducing-gpt-6-3-astra">
 <button aria-label="Save for later" class="bm bm-pick" title="Save for later" type="button">
 <svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
 <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
@@ -457,14 +490,15 @@ section.day[hidden] { display: none !important; }
 </button>
 <span class="pick-label">Pick of the week</span>
 <h3>
-<a href="https://arxiv.org/abs/2612.12159v1" rel="noopener" target="_blank">Decision models are fast judges, but too lenient</a>
+<a href="https://openai.com/index/introducing-gpt-6-3-astra" rel="noopener" target="_blank">OpenAI ships GPT-6.3 Astra with native audio, video and day-long runs</a>
 </h3>
-<p class="takeaway">A new Scale AI paper directly tests Jev, Kev-27B and the Decisions API as outcome judges across 802 items. On a 97-question subset that all closed models answered correctly, Jev rejected only 63.4% of incorrect responses and the Decisions API rejected 62.7%; gpt-6-luna with reasoning rejected 93.7%.</p>
-<p class="takeaway">The gap is not a simple accuracy story: Jev classified 93.6% of items overall against gpt-6-luna&#x27;s 95.9%, with 30x lower latency, and giving every judge the reference answer pushed their rejection rates above 90%. Threshold tuning did not close the no-reference gap. Use this as direct evidence to test rejection on known-wrong answers before replacing an LLM judge with a smaller typed decision model.</p>
+<p class="takeaway">OpenAI&#x27;s new flagship is live in ChatGPT, Codex and the API as <code>gpt-6.3-astra</code> at unchanged prices: $8 input, $0.40 cached input and $40 output per million tokens, with 3x the usage allowance on Plus, Pro and Business and 25% faster serving. It perceives audio and video directly rather than through transcription or frame extraction, and persistent mode lets one Codex or Responses API request run for hours or more than a day.</p>
+<p class="takeaway">The case is cost per task: 67.3% on Terminal-Bench 4.1 at $4.40 against Claude Fable 5.2&#x27;s 65.8% at $49.98, and 71.7% on the Vals Index at $15.94. Persistent mode lifted hard open math research problems from 67.3% to 78.5% given up to 24 hours each, and KernelGen 1P from 60.8% to 76.5%. Fable 5.2 still leads two general benchmarks, and OpenAI discloses a regression where Astra more often continues past warnings or acts beyond the request.</p>
 <div class="meta">
-<span class="tag t-research">Research</span>
-<span class="tag t-research">Decision models</span>
-<a class="srclink" href="https://arxiv.org/abs/2612.12159v1" rel="noopener" target="_blank">arXiv →</a>
+<span class="tag t-models">Models</span>
+<span class="tag t-agents">Agents</span>
+<a class="srclink" href="https://openai.com/index/introducing-gpt-6-3-astra" rel="noopener" target="_blank">OpenAI →</a>
+</div>
 </div>
 </div>
 </div>
@@ -1164,6 +1198,130 @@ section.day[hidden] { display: none !important; }
 <span>Dec 12</span>
 </div>
 
+<details class="card t-models" data-tagcls="t-models" data-title="OpenAI ships GPT-6.3 Astra with native audio, video and day-long runs" data-url="https://openai.com/index/introducing-gpt-6-3-astra" id="s-gpt-6-3-astra">
+<summary>
+<span class="chev">&#8250;</span>
+<div class="sum-main">
+<h3><a href="https://openai.com/index/introducing-gpt-6-3-astra" rel="noopener" target="_blank">OpenAI ships GPT-6.3 Astra with native audio, video and day-long runs</a></h3>
+<div class="meta in-summary">
+<span class="tag t-models">Models</span>
+<span class="tag t-agents">Agents</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">GPT-6.3 Astra is OpenAI&#x27;s new flagship, live in ChatGPT, Codex and the API as <code>gpt-6.3-astra</code> at unchanged prices ($8 input, $0.40 cached input, $40 output per million tokens). It reads audio and video directly rather than through transcription or frame extraction, and encodes video frames together to spend fewer tokens. A new persistent mode in Codex and the Responses API lets one request run for hours or more than a day: given up to 24 hours per problem it scored 78.5% on hard open math research problems, up from 67.3% at max effort, and 76.5% on KernelGen 1P, up from 60.8%.</p>
+<div class="why"><b>Why it matters:</b> the headline is cost per task, not just the score. On Terminal-Bench 4.1 Astra reports 67.3% at $4.40 per task against Claude Fable 5.2&#x27;s 65.8% at $49.98, and on OpenAI&#x27;s Vals Index 71.7% at $15.94 against $17.93. It is not a clean sweep: Fable 5.2 still leads the AA Intelligence Index (64.8 against 64.0) and FrontierCode-AA (48.8% against 48.4%). Read the safety section too: same Preparedness thresholds as 6.2 Astra (Critical cybersecurity, High bio/chem and self-improvement), with a stated regression where it more often continues past warnings or acts beyond the request.</div>
+<div class="meta">
+<a class="srclink" href="https://openai.com/index/introducing-gpt-6-3-astra" rel="noopener" target="_blank">OpenAI →</a>
+</div>
+</div>
+</details>
+
+<details class="card t-research" data-tagcls="t-research" data-title="Anthropic&#x27;s economists put a number on recursive self-improvement" data-url="https://www.anthropic.com/research/working-papers/2026-04" id="s-anthropic-rsi-paper">
+<summary>
+<span class="chev">&#8250;</span>
+<div class="sum-main">
+<h3><a href="https://www.anthropic.com/research/working-papers/2026-04" rel="noopener" target="_blank">Anthropic&#x27;s economists put a number on recursive self-improvement</a></h3>
+<div class="meta in-summary">
+<span class="tag t-research">Research</span>
+<span class="tag t-safety">Safety</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">A new Anthropic Institute working paper models recursive self-improvement against the Anthropic Epoch Capabilities Index, which it puts around 186 today. Absent deliberate pacing, the authors find the index exceeds 300 by the end of 2028 in 69% of the cases they examine, a gap they describe as at least as large as today&#x27;s frontier is above GPT-2. Capabilities accelerate in the model when growing research input and AI automating research outweigh ideas getting harder to find.</p>
+<div class="why"><b>Why it matters:</b> this is the quantitative companion to the risk re-rating Anthropic published the same week, and it makes the pacing argument concrete: the variable is how much of research the models do, not just how good they are. Treat it as a model with assumptions rather than a forecast, and note the authors say the views are theirs and that Claude was used extensively as a research and writing assistant.</div>
+<div class="meta">
+<a class="srclink" href="https://www.anthropic.com/research/working-papers/2026-04" rel="noopener" target="_blank">Anthropic →</a>
+</div>
+</div>
+</details>
+
+<details class="card t-craft" data-tagcls="t-craft" data-title="Forty translation systems, and local models only fall apart on the hard cases" data-url="https://towardsdatascience.com/i-tested-40-translation-systems-local-llms-kept-up-until-the-hard-cases/" id="s-translation-benchmark">
+<summary>
+<span class="chev">&#8250;</span>
+<div class="sum-main">
+<h3><a href="https://towardsdatascience.com/i-tested-40-translation-systems-local-llms-kept-up-until-the-hard-cases/" rel="noopener" target="_blank">Forty translation systems, and local models only fall apart on the hard cases</a></h3>
+<div class="meta in-summary">
+<span class="tag t-craft">Craft</span>
+<span class="tag t-models">Models</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">A practitioner benchmarked 27 local and 13 cloud translation systems across 18 language directions, scoring COMET-22, error-free rates judged by two frontier models, and the Last Translation Benchmark, which is built from cases that trip state-of-the-art systems. On ordinary text most systems cluster around 85-86 COMET-22, and small local models answer in 0.4-1.5 seconds. On hard cases the gap opens: Hy-MT2 30B-A3B passes about 4% against about 45% for GPT-6.2 Sol, and the failures are exactly the culturally loaded ones, such as localized film titles and slang like "Chappy" for ChatGPT.</p>
+<div class="why"><b>Why it matters:</b> the practical part is the hardware ladder, not the leaderboard: Gemma 4 31B IT for quality at about 20 GiB and 5.5 seconds a sentence, MoE models (Index-Translate 35B-A3B, Hy-MT2 30B-A3B) for speed, PLaMo 3 Translate 8B or Hy-MT2 7B under 8 GiB, and the 2B models under 4 GiB. It is also a clean example of choosing metrics that expose failure instead of averaging it away.</div>
+<div class="meta">
+<a class="srclink" href="https://towardsdatascience.com/i-tested-40-translation-systems-local-llms-kept-up-until-the-hard-cases/" rel="noopener" target="_blank">Towards Data Science →</a>
+</div>
+</div>
+</details>
+
+<details class="card t-research" data-tagcls="t-research" data-title="Qwen-SVG writes images, animation and sound as one SVG file" data-url="https://www.alibabacloud.com/blog/qwen-svg-unified-vision-language-audio-generation-via-pure-code-representation_603875" id="s-qwen-svg">
+<summary>
+<span class="chev">&#8250;</span>
+<div class="sum-main">
+<h3><a href="https://www.alibabacloud.com/blog/qwen-svg-unified-vision-language-audio-generation-via-pure-code-representation_603875" rel="noopener" target="_blank">Qwen-SVG writes images, animation and sound as one SVG file</a></h3>
+<div class="meta in-summary">
+<span class="tag t-research">Research</span>
+<span class="tag t-models">Multimodal</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Alibaba&#x27;s Qwen team released Qwen-SVG, which represents text, images, animation and audio as code instead of latent vectors: shapes become SVG paths, motion becomes CSS keyframes, text stays editable, and sound is stored in a format called CodeAudio that writes overlapping 64 ms windows as sums of cosine waves and reconstructs them with a JavaScript decoder. The output is a single self-contained SVG that plays in a browser. The report covers nine tasks, including photo-to-vector and animated scenes with subtitles and voice.</p>
+<div class="why"><b>Why it matters:</b> the idea is worth knowing even if the model is not usable yet: code is an inspectable, editable representation, so a person can move one control point or coefficient instead of re-prompting. Keep expectations low on evidence - no benchmarks, no model size, base model or training data, and no released weights, which is unusual for Qwen and makes the demos unverifiable for now.</div>
+<div class="meta">
+<a class="srclink" href="https://www.alibabacloud.com/blog/qwen-svg-unified-vision-language-audio-generation-via-pure-code-representation_603875" rel="noopener" target="_blank">Alibaba →</a>
+</div>
+</div>
+</details>
+
+<details class="card t-open" data-tagcls="t-open" data-title="Ai2 opens Molmo 3, a vision model that outputs 3D geometry" data-url="https://huggingface.blog/blog/allenai-molmo3/" id="s-molmo-3">
+<summary>
+<span class="chev">&#8250;</span>
+<div class="sum-main">
+<h3><a href="https://huggingface.blog/blog/allenai-molmo3/" rel="noopener" target="_blank">Ai2 opens Molmo 3, a vision model that outputs 3D geometry</a></h3>
+<div class="meta in-summary">
+<span class="tag t-open">Open</span>
+<span class="tag t-research">Vision</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">The Allen Institute for AI released Molmo 3 in 4B and 8B versions with weights, code and training data. It treats spatial outputs as first-class: point depth, surface normals, multi-view correspondence, pointing, segmentation, 3D boxes and DoPoints, which overlays step-by-step use instructions onto a photo. Ai2 reports point-distance estimates within tolerance 83% of the time against 62% for Gemini 4 Argon, while Gemini still leads pointing in one evaluation and specialist SAM 3 leads segmentation.</p>
+<div class="why"><b>Why it matters:</b> the transferable technique is data engineering: examples with only 2D grounding get placeholder 3D values that are masked out of the loss, so the model learns language-to-object links without learning invented geometry. Ai2 also reports a small regression on long video. Evaluate it per output type with an abstention threshold rather than as a general vision winner, and treat robot-backbone results as a starting point, not evidence of safe manipulation.</div>
+<div class="meta">
+<a class="srclink" href="https://huggingface.blog/blog/allenai-molmo3/" rel="noopener" target="_blank">Hugging Face →</a>
+</div>
+</div>
+</details>
 </section>
 <section class="day" id="sun">
 <div class="day-head">
