@@ -277,7 +277,7 @@ section.day[hidden] { display: none !important; }
 <div class="layout"><aside class="side"><div class="scan">
 <div class="scan-head">
 <h2>The 30-second version</h2>
-<span>5 stories, zero scrolling</span>
+<span>10 stories, zero scrolling</span>
 </div>
 <div class="scan-day">
 <div class="sd">Mon 14</div>
@@ -312,9 +312,43 @@ section.day[hidden] { display: none !important; }
 </a>
 </div>
 </div>
+<div class="scan-day">
+<div class="sd">Tue 15</div>
+<div class="scan-line t-agents">
+<span class="bullet"></span>
+<a href="#s-skydive">
+<b>OpenAI&#x27;s Skydive drives your Mac by voice at computer-use speed.</b> <span class="rest">Speak a task and watch it click through your apps, over 10x faster than the old computer use, though it is macOS only.</span>
+</a>
+</div>
+<div class="scan-line t-craft">
+<span class="bullet"></span>
+<a href="#s-context-mode">
+<b>Context Mode keeps tool output out of your coding agent&#x27;s window.</b> <span class="rest">A free local plugin for 11 agents sandboxes the reads and fetches, indexes them in SQLite, and returns 99.4% fewer bytes.</span>
+</a>
+</div>
+<div class="scan-line t-safety">
+<span class="bullet"></span>
+<a href="#s-security-audit-skill">
+<b>Cloudflare&#x27;s security-audit skill turns a coding agent into an auditor.</b> <span class="rest">A priced, container-first audit workflow: 1-2.5 hours and $17-51 for a medium repository, with findings as leads not proof.</span>
+</a>
+</div>
+<div class="scan-line t-research">
+<span class="bullet"></span>
+<a href="#s-anthropic-agent-teams">
+<b>Anthropic runs 43,000 agents at once, and team size buys speed.</b> <span class="rest">Bigger agent teams reach a performance level many times faster for a little more compute, and smaller teams catch up given time.</span>
+</a>
+</div>
+<div class="scan-line t-mlops">
+<span class="bullet"></span>
+<a href="#s-ontopic-evaluator">
+<b>A scope evaluator catches the off-topic answer your judge loves.</b> <span class="rest">A cookie recipe scored 0.83 on Helpfulness while a correct policy answer scored 0.67; a scope judge scored them 0 and 1.</span>
+</a>
+</div>
+</div>
+
 </aside>
 <main class="main"><div class="pick">
-<div class="pick-inner" data-tagcls="t-open" data-title="DeepSeek&#x27;s V4.1-Flash-1214 jumps hard on agentic benchmarks" data-url="https://developers.cloudflare.com/changelog/post/2026-12-14-deepseek-v4.1-flash-1214-workers-ai/">
+<div class="pick-inner" data-tagcls="t-craft" data-title="Context Mode keeps tool output out of your coding agent&#x27;s window" data-url="https://github.com/mksglu/context-mode">
 <button aria-label="Save for later" class="bm bm-pick" title="Save for later" type="button">
 <svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
 <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
@@ -322,14 +356,14 @@ section.day[hidden] { display: none !important; }
 </button>
 <span class="pick-label">Pick of the week</span>
 <h3>
-<a href="https://developers.cloudflare.com/changelog/post/2026-12-14-deepseek-v4.1-flash-1214-workers-ai/" rel="noopener" target="_blank">DeepSeek&#x27;s V4.1-Flash-1214 jumps hard on agentic benchmarks</a>
+<a href="https://github.com/mksglu/context-mode" rel="noopener" target="_blank">Context Mode keeps tool output out of your coding agent&#x27;s window</a>
 </h3>
-<p class="takeaway">DeepSeek shipped V4.1-Flash-1214 today with MIT-licensed open weights, live on web, app and API under the same model names and price. It is a 552B-parameter multimodal MoE activating 8B parameters per token in prefill and 16B in decode, with a 1,048,576-token context, image input, reasoning effort settings and parallel tool calls that shorten end-to-end agent runs.</p>
-<p class="takeaway">The one-checkpoint jump is large: Terminal-Bench 4.1 61.1 against 39.2, Terminal-Bench Science 0.1 46.5 against 11.3, OSWorld V2.1 83.3 against 74.9, SWE-sweep 13.1 against 4.9 and THU-ResearchMath 65.7 against 42.7, at the same $0.30 input and $1.20 output per million tokens. Two things to hold: the deltas come from provider writeups rather than an independent run, and the 1017 model ID gets aliased to 1214 on December 28, so a pinned name will change under you.</p>
+<p class="takeaway">A free, local plugin for 11 coding agents that runs the agent&#x27;s file reads, commands and page fetches inside a sandbox, keeps the full output in a per-project SQLite index, and gives back only the slice the agent asks for. On the 36 benchmark rows with 10 KB or more of raw output the median reply is 99.4% smaller than the raw output.</p>
+<p class="takeaway">This is the kind of tool that pays off on the second day: long sessions stop losing your earlier instructions to a single log dump, and the data stays on your machine. Adoption is verifiable rather than claimed, with 40,887 stars, 100 contributors, near-daily releases, 30 outside-filed issues and 310,378 npm downloads last month. Hold one thing: the license is Elastic 2.0, source-available rather than OSI open source, and the vendor sells a hosted Gateway alongside it.</p>
 <div class="meta">
-<span class="tag t-open">Open</span>
-<span class="tag t-models">Models</span>
-<a class="srclink" href="https://developers.cloudflare.com/changelog/post/2026-12-14-deepseek-v4.1-flash-1214-workers-ai/" rel="noopener" target="_blank">Cloudflare →</a>
+<span class="tag t-craft">Tools</span>
+<span class="tag t-agents">Agents</span>
+<a class="srclink" href="https://github.com/mksglu/context-mode" rel="noopener" target="_blank">GitHub →</a>
 </div>
 </div>
 </div>
@@ -481,6 +515,137 @@ section.day[hidden] { display: none !important; }
 <h2>Tuesday</h2>
 <span>Dec 15</span>
 </div>
+<details class="card t-agents" data-tagcls="t-agents" data-title="OpenAI&#x27;s Skydive drives your Mac by voice at computer-use speed" data-url="https://openai.com/index/meet-skydive/" id="s-skydive">
+<summary>
+<span class="chev">&#8250;</span>
+<div class="sum-main">
+<h3><a href="https://openai.com/index/meet-skydive/" rel="noopener" target="_blank">OpenAI&#x27;s Skydive drives your Mac by voice at computer-use speed</a></h3>
+<div class="meta in-summary">
+<span class="tag t-agents">Agents</span>
+<span class="tag t-craft">Tools</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">OpenAI shipped Skydive on Dec 14 inside the ChatGPT desktop app for macOS: you say or type what you want, and it sees your screen, then clicks, types and navigates your apps while you watch and redirect. It also draws and annotates on an overlay above your windows. OpenAI claims over 10x the speed of its earlier computer use; The Verge reports 17x and about two minutes against eleven for an OSWorld 2.1 task.</p>
+<div class="why"><b>Why it matters:</b> computer use stops being a demo once it runs near your own speed: you can hand over a multi-app chore and correct it mid-flight instead of writing a script. Three limits worth knowing before you rely on it. It is macOS only for now, the rollout covers Pro users outside the EEA, UK and Switzerland plus Business Premium worldwide, so it works in India but not on a European Pro account, and it is a fast hand rather than a trusted one on anything that spends money or changes account settings.</div>
+<div class="meta">
+<a class="srclink" href="https://openai.com/index/meet-skydive/" rel="noopener" target="_blank">OpenAI →</a>
+<a class="srclink" href="https://www.theverge.com/ai-artificial-intelligence/1055846/openai-skydive-chatgpt-computer-use" rel="noopener" target="_blank">The Verge →</a>
+<a class="srclink" href="https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/" rel="noopener" target="_blank">TechCrunch →</a>
+</div>
+</div>
+</details>
+
+<details class="card t-craft" data-tagcls="t-craft" data-title="Context Mode keeps tool output out of your coding agent&#x27;s window" data-url="https://github.com/mksglu/context-mode" id="s-context-mode">
+<summary>
+<span class="chev">&#8250;</span>
+<div class="sum-main">
+<h3><a href="https://github.com/mksglu/context-mode" rel="noopener" target="_blank">Context Mode keeps tool output out of your coding agent&#x27;s window</a></h3>
+<div class="meta in-summary">
+<span class="tag t-craft">Tools</span>
+<span class="tag t-agents">Agents</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Context Mode is a free, local plugin for 11 coding agents, including Claude Code, Codex, Gemini CLI and Copilot CLI. It runs the agent&#x27;s file reads, shell commands and page fetches in a local sandbox, keeps the full output in a per-project SQLite index, and hands back only the slice the agent asks for. On the 36 benchmark rows with 10 KB or more of raw output, the median reply is 99.4% smaller than the raw output.</p>
+<div class="why"><b>Why it matters:</b> context bloat is the quiet tax on long agent sessions: one big log or page dump pushes earlier instructions out of the window, and the agent starts forgetting what you asked. This keeps the data on disk and searchable instead of in the prompt. The adoption is real rather than launch hype: 40,887 stars, 100 contributors, releases almost daily (v2.2.20 on Dec 13), 30 open issues filed by outside users with setup failures, and 310,378 npm downloads last month. Caveat: the license is Elastic 2.0, so source-available rather than OSI open source, and the same company sells a hosted Gateway on top.</div>
+<div class="meta">
+<a class="srclink" href="https://github.com/mksglu/context-mode" rel="noopener" target="_blank">GitHub →</a>
+<a class="srclink" href="https://contextmode.ai" rel="noopener" target="_blank">contextmode.ai →</a>
+<a class="srclink" href="https://www.npmjs.com/package/context-mode" rel="noopener" target="_blank">npm →</a>
+</div>
+</div>
+</details>
+
+<details class="card t-safety" data-tagcls="t-safety" data-title="Cloudflare&#x27;s security-audit skill turns a coding agent into an auditor" data-url="https://github.com/cloudflare/security-audit-skill" id="s-security-audit-skill">
+<summary>
+<span class="chev">&#8250;</span>
+<div class="sum-main">
+<h3><a href="https://github.com/cloudflare/security-audit-skill" rel="noopener" target="_blank">Cloudflare&#x27;s security-audit skill turns a coding agent into an auditor</a></h3>
+<div class="meta in-summary">
+<span class="tag t-safety">Safety</span>
+<span class="tag t-agents">Agents</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Cloudflare open-sourced the coding-agent skill that seeded its vulnerability-discovery harness. It audits a whole repository, reviews each change in CI against that audit, and can run a six-phase workflow of isolated agents that reproduce findings in a sandbox. A full audit of a medium repository takes about 1-2.5 hours and $17-51 at medium effort; a small one takes 20-40 minutes.</p>
+<div class="why"><b>Why it matters:</b> it is a concrete, priced workflow for something most teams do badly, and the instructions are the valuable part: run the agent in a disposable container with the repository mounted read-only, keep the agent outside the repo so it does not load the repo&#x27;s own agent settings, and treat findings as strong leads from reading code rather than proof, because the default audit runs nothing. Two runs find different defects, so important code gets audited twice. Adoption: 87,874 stars, 23 contributors, 25 open issues filed by outside users.</div>
+<div class="meta">
+<a class="srclink" href="https://github.com/cloudflare/security-audit-skill" rel="noopener" target="_blank">GitHub →</a>
+<a class="srclink" href="https://blog.cloudflare.com/build-your-own-vulnerability-harness" rel="noopener" target="_blank">Cloudflare blog →</a>
+</div>
+</div>
+</details>
+
+<details class="card t-research" data-tagcls="t-research" data-title="Anthropic runs 43,000 agents at once, and team size buys speed" data-url="https://www.anthropic.com/institute/scaling-agents" id="s-anthropic-agent-teams">
+<summary>
+<span class="chev">&#8250;</span>
+<div class="sum-main">
+<h3><a href="https://www.anthropic.com/institute/scaling-agents" rel="noopener" target="_blank">Anthropic runs 43,000 agents at once, and team size buys speed</a></h3>
+<div class="meta in-summary">
+<span class="tag t-research">From production</span>
+<span class="tag t-agents">Agents</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Anthropic&#x27;s institute published eight months of internal numbers: about 43,000 agents running at any one time in October against roughly 5,300 employees, 72% of agents working in teams of 10 or more (1% in March), and work that would take a person a workweek or more growing from 4% to about 70% of agent output. A 1,000-agent team formalised a proof of Fermat&#x27;s Last Theorem in 30 hours.</p>
+<div class="why"><b>Why it matters:</b> the useful finding is what team size actually buys: larger teams reach a given level of performance many times faster for only a little more compute, and smaller teams can catch up given enough time. So scale for latency, not for a capability you could not reach otherwise. The same numbers say most agent work is now long-running and loosely specified, which is where durable state, context discipline and a real review gate start to matter more than model choice.</div>
+<div class="meta">
+<a class="srclink" href="https://www.anthropic.com/institute/scaling-agents" rel="noopener" target="_blank">Anthropic →</a>
+</div>
+</div>
+</details>
+
+<details class="card t-mlops" data-tagcls="t-mlops" data-title="A scope evaluator catches the off-topic answer your judge loves" data-url="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/omni-agents-evaluators.html" id="s-ontopic-evaluator">
+<summary>
+<span class="chev">&#8250;</span>
+<div class="sum-main">
+<h3><a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/omni-agents-evaluators.html" rel="noopener" target="_blank">A scope evaluator catches the off-topic answer your judge loves</a></h3>
+<div class="meta in-summary">
+<span class="tag t-mlops">Evals</span>
+<span class="tag t-craft">Craft</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Built-in helpfulness judges score how well an agent answered, not whether it should have answered. In a run of AWS&#x27;s sample support agent, a well-written cookie recipe scored 0.83 on Helpfulness while a correct return-policy answer scored 0.67. A custom evaluator that states the agent&#x27;s scope in plain language scored the same traces 0 and 1.</p>
+<div class="why"><b>Why it matters:</b> if you evaluate agents, one judge for quality plus one for scope catches a failure class that quality scores hide completely: the agent confidently answering something outside its job. AWS documents the mechanism as model-as-judge custom evaluators, and in their workshop the fix was one line in the system prompt naming the scope. The 0.83-versus-0 numbers come from the Daily Dose of DS write-up of that workshop, not from an independent run.</div>
+<div class="meta">
+<a class="srclink" href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/omni-agents-evaluators.html" rel="noopener" target="_blank">AWS docs →</a>
+<a class="srclink" href="https://catalog.workshops.aws/observability/en-US/cloudwatch-omni/agent-observability/guardrail-off-topic/reproduce-locally" rel="noopener" target="_blank">AWS workshop →</a>
+</div>
+</div>
+</details>
+
 </section>
 <section class="day" id="wed">
 <div class="day-head">
