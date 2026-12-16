@@ -277,7 +277,7 @@ section.day[hidden] { display: none !important; }
 <div class="layout"><aside class="side"><div class="scan">
 <div class="scan-head">
 <h2>The 30-second version</h2>
-<span>10 stories, zero scrolling</span>
+<span>14 stories, zero scrolling</span>
 </div>
 <div class="scan-day">
 <div class="sd">Mon 14</div>
@@ -652,6 +652,138 @@ section.day[hidden] { display: none !important; }
 <h2>Wednesday</h2>
 <span>Dec 16</span>
 </div>
+<details class="card t-mlops" data-tagcls="t-mlops" data-title="Qwen4-35B-A3B now runs on a 16 GB laptop, one file" data-url="https://huggingface.co/blog/litert-community/qwen4-16gb-24gb-litertlm" id="s-qwen4-litert">
+<summary>
+<span class="chev">&#8250;</span>
+<div class="sum-main">
+<h3><a href="https://huggingface.co/blog/litert-community/qwen4-16gb-24gb-litertlm" rel="noopener" target="_blank">Qwen4-35B-A3B now runs on a 16 GB laptop, one file</a></h3>
+<div class="meta in-summary">
+<span class="tag t-mlops">Local</span>
+<span class="tag t-open">Open</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Google&#x27;s LiteRT-LM team shipped two smaller single-file builds of Qwen4-35B-A3B. Q3 at about 3.4 bits (24.9 GiB on disk, 14.1 GiB on the GPU) holds a full 256K context inside 24 GB, and Q2 at about 2.4 bits (20.5 GiB on disk, 10.0 GiB on the GPU) runs on a 16 GB Mac mini with its 128K window filled. Each file carries the weights, a 768 px vision encoder, the tokenizer and the chat and tool templates, with no shards and no offload flags.</p>
+<div class="why"><b>Why it matters:</b> this is the point where a 35B-parameter mixture-of-experts model with vision stops needing a server: download one file, run it on the laptop, keep the prompt on your own machine. Q3 is not even a downgrade on coding, scoring 92.1% on HumanEval against 88.4% for the Day-0 build while using 16% less GPU memory, and all three still find a passkey buried in a roughly 1M-token document. The speed numbers come from the LiteRT-LM team on an RTX 4090 and a 16 GB RTX 5080 laptop, so treat 10,092 tok/s prefill as best case; it is single-token decoding, with Qwen4&#x27;s multi-token prediction still to come.</div>
+<div class="meta">
+<a class="srclink" href="https://huggingface.co/blog/litert-community/qwen4-16gb-24gb-litertlm" rel="noopener" target="_blank">Hugging Face →</a>
+<a class="srclink" href="https://huggingface.co/litert-community/Qwen4-35B-A3B" rel="noopener" target="_blank">Model files →</a>
+</div>
+</div>
+</details>
+
+<details class="card t-research" data-tagcls="t-research" data-title="IBM compiles a request into a program that checks itself" data-url="https://huggingface.co/blog/ibm-research/programmatic-inference" id="s-programmatic-inference">
+<summary>
+<span class="chev">&#8250;</span>
+<div class="sum-main">
+<h3><a href="https://huggingface.co/blog/ibm-research/programmatic-inference" rel="noopener" target="_blank">IBM compiles a request into a program that checks itself</a></h3>
+<div class="meta in-summary">
+<span class="tag t-research">Technique</span>
+<span class="tag t-craft">Craft</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">IBM Research&#x27;s Programmatic Inference has the model compile a request into a complete program instead of writing one answer: the decomposition, the dependencies, the control flow, verifiers derived from the instructions, and a repair loop that retries against those checks. It targets the case where a model gets the substance right and still misses a checkable requirement, such as a word limit or an item that had to be included.</p>
+<div class="why"><b>Why it matters:</b> it turns a fuzzy instruction into something you can audit: the trace shows which checks ran and what they returned, so a failure names the requirement that broke instead of leaving you with "the model was wrong". The paper&#x27;s own limitation is the one to remember: self-verification is only as complete as the checks the model wrote, and a requirement it never encoded passes with false confidence. Worth trying where your acceptance criteria are already written down, which is exactly where agent work usually breaks.</div>
+<div class="meta">
+<a class="srclink" href="https://huggingface.co/blog/ibm-research/programmatic-inference" rel="noopener" target="_blank">Hugging Face →</a>
+<a class="srclink" href="https://huggingface.co/papers/2612.08326" rel="noopener" target="_blank">Paper →</a>
+</div>
+</div>
+</details>
+
+<details class="card t-open" data-tagcls="t-open" data-title="Onyx self-hosts chat, RAG and agents over 40+ connectors" data-url="https://github.com/onyx-dot-app/onyx" id="s-onyx">
+<summary>
+<span class="chev">&#8250;</span>
+<div class="sum-main">
+<h3><a href="https://github.com/onyx-dot-app/onyx" rel="noopener" target="_blank">Onyx self-hosts chat, RAG and agents over 40+ connectors</a></h3>
+<div class="meta in-summary">
+<span class="tag t-open">Open</span>
+<span class="tag t-agents">Agents</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Onyx is an open-source, self-hostable AI chat platform that runs on any model, Claude, GPT, Gemini or open weights. It indexes your own sources across 40+ connectors including Slack, Drive, Confluence, Jira, GitHub and email, runs agents that chain tools, supports MCP, and ships a code interpreter, all deployable with Docker.</p>
+<div class="why"><b>Why it matters:</b> the difference from most chat front ends is the indexing: instead of querying each tool at runtime through a connector, Onyx builds its own searchable index, so one question reaches everything you have connected. Adoption is real: 33,828 stars, more than 100 contributors, releases landing daily (v5.2.5 on Dec 15, the Helm chart on Dec 16), and outside users filing detailed issues. The tradeoff is operational, because it is a platform you run and maintain with 685 open issues, so it earns its keep when you need a private assistant over your own corpus rather than as a weekend project.</div>
+<div class="meta">
+<a class="srclink" href="https://github.com/onyx-dot-app/onyx" rel="noopener" target="_blank">GitHub →</a>
+<a class="srclink" href="https://onyx.app" rel="noopener" target="_blank">onyx.app →</a>
+</div>
+</div>
+</details>
+
+<details class="card t-craft" data-tagcls="t-craft" data-title="HyperFrames turns HTML into video, and agents write the HTML" data-url="https://github.com/heygen-com/hyperframes" id="s-hyperframes">
+<summary>
+<span class="chev">&#8250;</span>
+<div class="sum-main">
+<h3><a href="https://github.com/heygen-com/hyperframes" rel="noopener" target="_blank">HyperFrames turns HTML into video, and agents write the HTML</a></h3>
+<div class="meta in-summary">
+<span class="tag t-craft">Tools</span>
+<span class="tag t-agents">Agents</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">HeyGen open-sourced HyperFrames, an Apache-2.0 framework that renders HTML, CSS, JavaScript, media and seekable animations into deterministic MP4 files. You drive it from Claude Code, Codex or Cursor through a skill, from its CLI, or in its Studio app, and then edit at the frame level by asking for a bigger title or a faster cut.</p>
+<div class="why"><b>Why it matters:</b> if you can write HTML you can produce a video without a timeline editor, and an agent can iterate on the markup the way it iterates on a page, which is a concrete path from a report or dashboard to a short explainer clip. The scale is not in doubt: 108,010 stars, 10,174 forks, more than 100 contributors, releases landing twice a day, Apache-2.0. The catch is that the hosted Studio is a paid product with credits, so check what runs locally before you depend on it.</div>
+<div class="meta">
+<a class="srclink" href="https://github.com/heygen-com/hyperframes" rel="noopener" target="_blank">GitHub →</a>
+<a class="srclink" href="https://hyperframes.studio" rel="noopener" target="_blank">hyperframes.studio →</a>
+</div>
+<div class="scan-day">
+<div class="sd">Wed 16</div>
+<div class="scan-line t-mlops">
+<span class="bullet"></span>
+<a href="#s-qwen4-litert">
+<b>Qwen4-35B-A3B now runs on a 16 GB laptop, one file.</b> <span class="rest">LiteRT-LM&#x27;s Q3 build holds 256K context in 24 GB and beats the Day-0 model on HumanEval with 16% less GPU memory.</span>
+</a>
+</div>
+<div class="scan-line t-research">
+<span class="bullet"></span>
+<a href="#s-programmatic-inference">
+<b>IBM compiles a request into a program that checks itself.</b> <span class="rest">Programmatic inference writes verifiers from the instructions and retries against them, so a failure names the requirement that broke.</span>
+</a>
+</div>
+<div class="scan-line t-open">
+<span class="bullet"></span>
+<a href="#s-onyx">
+<b>Onyx self-hosts chat, RAG and agents over 40+ connectors.</b> <span class="rest">An open-source platform that indexes Slack, Drive, Jira and email itself, with 33.8k stars and releases landing daily.</span>
+</a>
+</div>
+<div class="scan-line t-craft">
+<span class="bullet"></span>
+<a href="#s-hyperframes">
+<b>HyperFrames turns HTML into video, and agents write the HTML.</b> <span class="rest">An Apache-2.0 renderer that turns markup and CSS into deterministic MP4s, with a skill for Claude Code and Codex.</span>
+</a>
+</div>
+</div>
+
+</div>
+</details>
+
 </section>
 <section class="day" id="thu">
 <div class="day-head">
