@@ -277,7 +277,7 @@ section.day[hidden] { display: none !important; }
 <div class="layout"><aside class="side"><div class="scan">
 <div class="scan-head">
 <h2>The 30-second version</h2>
-<span>14 stories, zero scrolling</span>
+<span>17 stories, zero scrolling</span>
 </div>
 <div class="scan-day">
 <div class="sd">Mon 14</div>
@@ -372,6 +372,28 @@ section.day[hidden] { display: none !important; }
 </a>
 </div>
 </div>
+<div class="scan-day">
+<div class="sd">Thu 17</div>
+<div class="scan-line t-agents">
+<span class="bullet"></span>
+<a href="#s-codex-plugins">
+<b>Codex now has plugins and marketplaces, with OpenAI&#x27;s own examples.</b> <span class="rest">A manifest plus skills, MCP config and hooks, a marketplace file per repo, and real examples for Figma, Notion and app building.</span>
+</a>
+</div>
+<div class="scan-line t-open">
+<span class="bullet"></span>
+<a href="#s-omnigraph">
+<b>Omnigraph gives agent teams a shared graph with branches.</b> <span class="rest">Typed schema, per-agent branches and claim leases replace the one Markdown ledger where two runs kept grabbing the same ticket.</span>
+</a>
+</div>
+<div class="scan-line t-craft">
+<span class="bullet"></span>
+<a href="#s-inference-scaling">
+<b>Which inference-time tricks actually work, and which are net negative.</b> <span class="rest">Majority voting only fixes random errors, self-refinement broke more correct answers than it fixed, and longer thinking can hurt.</span>
+</a>
+</div>
+</div>
+
 
 </aside>
 <main class="main"><div class="pick">
@@ -791,6 +813,83 @@ section.day[hidden] { display: none !important; }
 <h2>Thursday</h2>
 <span>Dec 17</span>
 </div>
+<details class="card t-agents" data-tagcls="t-agents" data-title="Codex now has plugins and marketplaces, with OpenAI&#x27;s own examples" data-url="https://github.com/openai/plugins" id="s-codex-plugins">
+<summary>
+<span class="chev">&#8250;</span>
+<div class="sum-main">
+<h3><a href="https://github.com/openai/plugins" rel="noopener" target="_blank">Codex now has plugins and marketplaces, with OpenAI&#x27;s own examples</a></h3>
+<div class="meta in-summary">
+<span class="tag t-agents">Agents</span>
+<span class="tag t-craft">Tools</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">OpenAI published a repository of Codex plugin examples against a documented format. Each plugin carries a .codex-plugin/plugin.json manifest plus optional skills, an MCP config, agents, commands, hooks and assets, and a marketplace file at .agents/plugins/marketplace.json lists what is installable. The examples are real workflows: Figma, Notion, iOS and macOS app building, web apps, Expo, Netlify, Remotion and Google Slides.</p>
+<div class="why"><b>Why it matters:</b> a plugin turns a pile of prompts and scripts into something you install and share, and the marketplace file lets one repository distribute a whole set. The move worth making: package a recurring flow (newsletter sweep, story selection, page edit, commit, verify) as a plugin so any agent session runs it instead of re-deriving it each time. Adoption beyond OpenAI is already visible, with a community skills repo at 350,443 stars installed through codex plugin marketplace add and a separate community-plugins repository. The format also accepts Claude-compatible plugins and Agent Plugins 1.0 packages, so what you build is not locked to one agent.</div>
+<div class="meta">
+<a class="srclink" href="https://github.com/openai/plugins" rel="noopener" target="_blank">GitHub →</a>
+<a class="srclink" href="https://developers.openai.com/plugins/build/plugins" rel="noopener" target="_blank">OpenAI docs →</a>
+</div>
+</div>
+</details>
+
+<details class="card t-open" data-tagcls="t-open" data-title="Omnigraph gives agent teams a shared graph with branches" data-url="https://github.com/ModernRelay/omnigraph" id="s-omnigraph">
+<summary>
+<span class="chev">&#8250;</span>
+<div class="sum-main">
+<h3><a href="https://github.com/ModernRelay/omnigraph" rel="noopener" target="_blank">Omnigraph gives agent teams a shared graph with branches</a></h3>
+<div class="meta in-summary">
+<span class="tag t-open">Open</span>
+<span class="tag t-agents">Agents</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Omnigraph is an object-storage-native graph database built for long-horizon agents that share a typed world model. Schema files declare node and edge types with constraints the engine enforces on every write, agents work on git-style branches with three-way merge and time travel, and one query combines graph traversal, vector search, BM25 and rank fusion. A cluster.yaml declares graphs and policies, so cluster plan and cluster apply converge the deployment Terraform-style.</p>
+<div class="why"><b>Why it matters:</b> the practitioner story behind it is the useful part. A Claude Code factory already isolated each builder in its own git worktree, but the tickets, specs and run records sat in one Markdown ledger, so two runs could claim the same ticket, a crashed run left its ticket stuck in building, and nothing recorded which agent changed what. Moving that ledger into a graph with branches and claim leases fixed all three, which generalises: isolate the code, then give the coordination state a real store with ownership and history. Omnigraph itself is young, at 3,546 stars, 23 contributors, daily edge builds, and a cloud product still in private preview.</div>
+<div class="meta">
+<a class="srclink" href="https://github.com/ModernRelay/omnigraph" rel="noopener" target="_blank">GitHub →</a>
+<a class="srclink" href="https://omnigraph.dev" rel="noopener" target="_blank">omnigraph.dev →</a>
+</div>
+</div>
+</details>
+
+<details class="card t-craft" data-tagcls="t-craft" data-title="Which inference-time tricks actually work, and which are net negative" data-url="https://www.dailydoseofds.com/rl-course-part-1/" id="s-inference-scaling">
+<summary>
+<span class="chev">&#8250;</span>
+<div class="sum-main">
+<h3><a href="https://www.dailydoseofds.com/rl-course-part-1/" rel="noopener" target="_blank">Which inference-time tricks actually work, and which are net negative</a></h3>
+<div class="meta in-summary">
+<span class="tag t-craft">Craft</span>
+<span class="tag t-research">Technique</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">A Daily Dose of DS roundup sorts inference-time scaling into two mechanisms, parallel sampling and longer single trajectories, and then into the techniques built on them. The evidence it cites is specific: under a FLOPs-matched comparison test-time compute beat a 14x larger model where the smaller model already had non-trivial success rates, and R1-Zero reached 71.0% on AIME 2024 from 15.6% through RL alone, with no inference scaffolding.</p>
+<div class="why"><b>Why it matters:</b> the failure modes are the practical part. Majority voting fixes random mistakes and does nothing for consistent ones, so a model that misreads the problem the same way every time returns the wrong answer with more confidence. Self-refinement was net negative in the cited GSM8K run, where GPT-3.5 corrected 7.6% of wrong answers but broke 8.8% of correct ones. Longer thinking can hurt too, which Anthropic&#x27;s inverse-scaling tasks show. DeepSeek dropped MCTS and process reward models for R1 because step correctness was hard to define and the policy learned to exploit the scorer. Read it as a checklist before you add another retry loop. It is a newsletter roundup, so the primary sources are the papers it cites.</div>
+<div class="meta">
+<a class="srclink" href="https://www.dailydoseofds.com/rl-course-part-1/" rel="noopener" target="_blank">Daily Dose →</a>
+</div>
+</div>
+</details>
+
 </section>
 <section class="day" id="fri">
 <div class="day-head">
