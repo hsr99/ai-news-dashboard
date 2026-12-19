@@ -277,7 +277,7 @@ section.day[hidden] { display: none !important; }
 <div class="layout"><aside class="side"><div class="scan">
 <div class="scan-head">
 <h2>The 30-second version</h2>
-<span>20 stories, zero scrolling</span>
+<span>23 stories, zero scrolling</span>
 </div>
 <div class="scan-day">
 <div class="sd">Mon 14</div>
@@ -414,6 +414,28 @@ section.day[hidden] { display: none !important; }
 </a>
 </div>
 </div>
+<div class="scan-day">
+<div class="sd">Sat 19</div>
+<div class="scan-line t-models">
+<span class="bullet"></span>
+<a href="#s-nemotron-handoff">
+<b>A fine-tuned decision model cuts agent spend by timing the handoff.</b> <span class="rest">Nemotron 3.5 Decision learned when to hand a task to a cheaper model, cutting actor spend 44.2% at parity on Terminal-Bench.</span>
+</a>
+</div>
+<div class="scan-line t-agents">
+<span class="bullet"></span>
+<a href="#s-gemini-skills">
+<b>Google publishes skills so agents write correct Gemini API code.</b> <span class="rest">A skill file carries the current API and SDK practice into the session; Google measures 87% and 96% correct code with it.</span>
+</a>
+</div>
+<div class="scan-line t-mlops">
+<span class="bullet"></span>
+<a href="#s-latency-metrics">
+<b>Ten latency and throughput metrics, and which one you are actually feeling.</b> <span class="rest">TTFT, inter-token latency, p95 and goodput, with the tradeoffs between batching, throughput and queue time.</span>
+</a>
+</div>
+</div>
+
 
 
 
@@ -887,11 +909,11 @@ section.day[hidden] { display: none !important; }
 </div>
 </details>
 
-<details class="card t-craft" data-tagcls="t-craft" data-title="Which inference-time tricks actually work, and which are net negative" data-url="https://www.dailydoseofds.com/rl-course-part-1/" id="s-inference-scaling">
+<details class="card t-craft" data-tagcls="t-craft" data-title="Which inference-time tricks actually work, and which are net negative" data-url="https://blog.dailydoseofds.com/p/how-production-llms-reason-better-729" id="s-inference-scaling">
 <summary>
 <span class="chev">&#8250;</span>
 <div class="sum-main">
-<h3><a href="https://www.dailydoseofds.com/rl-course-part-1/" rel="noopener" target="_blank">Which inference-time tricks actually work, and which are net negative</a></h3>
+<h3><a href="https://blog.dailydoseofds.com/p/how-production-llms-reason-better-729" rel="noopener" target="_blank">Which inference-time tricks actually work, and which are net negative</a></h3>
 <div class="meta in-summary">
 <span class="tag t-craft">Craft</span>
 <span class="tag t-research">Technique</span>
@@ -907,7 +929,7 @@ section.day[hidden] { display: none !important; }
 <p class="takeaway">A Daily Dose of DS roundup sorts inference-time scaling into two mechanisms, parallel sampling and longer single trajectories, and then into the techniques built on them. The evidence it cites is specific: under a FLOPs-matched comparison test-time compute beat a 14x larger model where the smaller model already had non-trivial success rates, and R1-Zero reached 71.0% on AIME 2024 from 15.6% through RL alone, with no inference scaffolding.</p>
 <div class="why"><b>Why it matters:</b> the failure modes are the practical part. Majority voting fixes random mistakes and does nothing for consistent ones, so a model that misreads the problem the same way every time returns the wrong answer with more confidence. Self-refinement was net negative in the cited GSM8K run, where GPT-3.5 corrected 7.6% of wrong answers but broke 8.8% of correct ones. Longer thinking can hurt too, which Anthropic&#x27;s inverse-scaling tasks show. DeepSeek dropped MCTS and process reward models for R1 because step correctness was hard to define and the policy learned to exploit the scorer. Read it as a checklist before you add another retry loop. It is a newsletter roundup, so the primary sources are the papers it cites.</div>
 <div class="meta">
-<a class="srclink" href="https://www.dailydoseofds.com/rl-course-part-1/" rel="noopener" target="_blank">Daily Dose →</a>
+<a class="srclink" href="https://blog.dailydoseofds.com/p/how-production-llms-reason-better-729" rel="noopener" target="_blank">Daily Dose →</a>
 </div>
 </div>
 </details>
@@ -1003,6 +1025,83 @@ section.day[hidden] { display: none !important; }
 <h2>Saturday</h2>
 <span>Dec 19</span>
 </div>
+<details class="card t-models" data-tagcls="t-models" data-title="A fine-tuned decision model cuts agent spend by timing the handoff" data-url="https://huggingface.co/blog/nvidia/nemotron-decide-handoff" id="s-nemotron-handoff">
+<summary>
+<span class="chev">&#8250;</span>
+<div class="sum-main">
+<h3><a href="https://huggingface.co/blog/nvidia/nemotron-decide-handoff" rel="noopener" target="_blank">A fine-tuned decision model cuts agent spend by timing the handoff</a></h3>
+<div class="meta in-summary">
+<span class="tag t-models">Decision models</span>
+<span class="tag t-agents">Agents</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">NVIDIA fine-tuned Nemotron 3.5 Decision to answer one question after every tool turn: is this task ready to hand from the capable model to a cheaper one? The label came from a teacher model that reviewed 1,727 coding trajectories across 1,338 SWE-rebench tasks and marked the earliest turn a smaller model could take over, giving 52,260 training decisions. A LoRA fine-tune lifted agreement with the teacher from 76.00% to 86.95% accuracy and cut false READY calls from 21.9% to 14.4%.</p>
+<div class="why"><b>Why it matters:</b> the payoff is measured in money rather than vibes: on Terminal-Bench 2.1 the fine-tuned policy solved 78.65% at $28.79 per pass against 77.53% at $51.58 for the capable model alone, a 44.2% cut in actor spend at parity, and on DeepSWE 1.1 it cut spend 39.0% for 2.95 points of solve rate. This is the typed decision-model pattern she cares about, applied to routing: a small model scoring READY or NOT_READY in one forward pass over the history, with the READY threshold tuned per workload rather than treated as a calibrated probability. One caveat from the authors: the adapter was trained on an internal build of the model whose base weights differ from the public release.</div>
+<div class="meta">
+<a class="srclink" href="https://huggingface.co/blog/nvidia/nemotron-decide-handoff" rel="noopener" target="_blank">Hugging Face →</a>
+<a class="srclink" href="https://huggingface.co/nvidia" rel="noopener" target="_blank">NVIDIA on HF →</a>
+</div>
+</div>
+</details>
+
+<details class="card t-agents" data-tagcls="t-agents" data-title="Google publishes skills so agents write correct Gemini API code" data-url="https://github.com/google-gemini/gemini-skills" id="s-gemini-skills">
+<summary>
+<span class="chev">&#8250;</span>
+<div class="sum-main">
+<h3><a href="https://github.com/google-gemini/gemini-skills" rel="noopener" target="_blank">Google publishes skills so agents write correct Gemini API code</a></h3>
+<div class="meta in-summary">
+<span class="tag t-agents">Agents</span>
+<span class="tag t-craft">Tools</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Google open-sourced gemini-skills, a library of agent skills covering the Gemini API, its SDKs and the Interactions and Decisions APIs, including calibrated decisions, Nano Banana 3 image work, Lyria music, transcription and speech. Google reports that adding the skill raised an agent&#x27;s ability to generate correct API code to 87% with Gemini 3 Flash and 96% with Gemini 3.1 Pro.</p>
+<div class="why"><b>Why it matters:</b> the reasoning is the useful part: models are trained before libraries ship, so they do not know their own current API or the changes since. A skill is the cheap fix, a small context file that carries the current best practice into every session. For her that means one install for correct Gemini calls in whatever agent she uses, and the same pattern is worth copying for any API she touches often, including her own publish flow. Adoption so far: 6,892 stars, Apache-2.0, active this week. The 87% and 96% figures are Google&#x27;s own evaluation.</div>
+<div class="meta">
+<a class="srclink" href="https://github.com/google-gemini/gemini-skills" rel="noopener" target="_blank">GitHub →</a>
+<a class="srclink" href="https://developers.googleblog.com/closing-the-knowledge-gap-with-agent-skills/" rel="noopener" target="_blank">Google blog →</a>
+</div>
+</div>
+</details>
+
+<details class="card t-mlops" data-tagcls="t-mlops" data-title="Ten latency and throughput metrics, and which one you are actually feeling" data-url="https://blog.dailydoseofds.com/p/10-llm-latency-and-throughput-metrics" id="s-latency-metrics">
+<summary>
+<span class="chev">&#8250;</span>
+<div class="sum-main">
+<h3><a href="https://blog.dailydoseofds.com/p/10-llm-latency-and-throughput-metrics" rel="noopener" target="_blank">Ten latency and throughput metrics, and which one you are actually feeling</a></h3>
+<div class="meta in-summary">
+<span class="tag t-mlops">Serving</span>
+<span class="tag t-craft">Craft</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">A Daily Dose of DS visual explainer walks the ten numbers that decide whether an LLM service feels fast: queue time, prefill time, time to first token, inter-token latency, time per output token, end-to-end latency, p95 latency, output token throughput, request throughput, and goodput, which counts only requests that met their latency target.</p>
+<div class="why"><b>Why it matters:</b> most serving arguments are two people quoting different metrics: TTFT is what a chat user feels first, ITL is what makes streaming feel smooth, and p95 is where the complaints live while the mean looks fine. Goodput is the one worth adopting as a target, because throughput that misses the latency budget is not capacity you can sell. Use it as a checklist before tuning, and remember the pieces interact: bigger batches raise throughput and queue time together. The piece is a newsletter explainer rather than a benchmark.</div>
+<div class="meta">
+<a class="srclink" href="https://blog.dailydoseofds.com/p/10-llm-latency-and-throughput-metrics" rel="noopener" target="_blank">Daily Dose →</a>
+</div>
+</div>
+</details>
+
 </section>
 <section class="day" id="sun">
 <div class="day-head">
