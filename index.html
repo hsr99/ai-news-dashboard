@@ -277,7 +277,7 @@ section.day[hidden] { display: none !important; }
 <div class="layout"><aside class="side"><div class="scan">
 <div class="scan-head">
 <h2>The 30-second version</h2>
-<span>5 stories, zero scrolling</span>
+<span>10 stories, zero scrolling</span>
 </div>
 <div class="scan-day">
 <div class="sd">Mon 21</div>
@@ -312,6 +312,39 @@ section.day[hidden] { display: none !important; }
 </a>
 </div>
 </div>
+<div class="scan-day">
+<div class="sd">Tue 22</div>
+<div class="scan-line t-safety">
+<span class="bullet"></span>
+<a href="#s-deepmind-oversight">
+<b>DeepMind&#x27;s oversight agent inspects an agent&#x27;s actions before they run, cutting prompt injections by nearly 3x.</b> <span class="rest">Rule-based checks and Google security tools do the routine work, model reasoning is called selectively, and high-stakes actions pause for approval.</span>
+</a>
+</div>
+<div class="scan-line t-models">
+<span class="bullet"></span>
+<a href="#s-claude-56-3d">
+<b>Claude Opus 5.6 and Sonnet 5.6 ship a printable 3D artifact type and a safeguard that reroutes some requests.</b> <span class="rest">Describe an object and Claude builds an editable 3D model with a stress test; biology, cyber, crypto and pretraining questions may land on an earlier model.</span>
+</a>
+</div>
+<div class="scan-line t-tools">
+<span class="bullet"></span>
+<a href="#s-nvidia-noca">
+<b>NVIDIA&#x27;s NOCA runs computer-use agents on isolated target machines from one terminal.</b> <span class="rest">Apache-2.0 agent and CLI, sandboxed with OpenShell, about 3,800 installer downloads on v0.0.1 and OSWorld 1.0 at 88% with Claude Opus 5.5.</span>
+</a>
+</div>
+<div class="scan-line t-tools">
+<span class="bullet"></span>
+<a href="#s-harnessrouter">
+<b>HarnessRouter puts Codex, Claude Code and other agent harnesses behind one API, with an open protocol.</b> <span class="rest">An Apache-2.0 community edition in one Docker deploy with your own keys, 46 releases, and a Unified Harness Protocol with a Responses-API-shaped task surface.</span>
+</a>
+</div>
+<div class="scan-line t-craft">
+<span class="bullet"></span>
+<a href="#s-error-discovery">
+<b>Failure patterns come from annotating your own traces, not from asking a model to evaluate the app.</b> <span class="rest">Antaripa Saha and Shreya Shankar have a coding agent build a review app for your traces, then group your own annotations into failure modes.</span>
+</a>
+</div>
+</div>
 </div>
 
 
@@ -342,6 +375,7 @@ section.day[hidden] { display: none !important; }
 </div>
 <nav class="daynav">
 <a href="#mon">Mon 21</a>
+<a href="#tue">Tue 22</a>
 <a href="#saved" id="nav-saved">Saved</a>
 <a href="#archive">Archive</a>
 </nav> <section class="day" id="mon">
@@ -474,6 +508,141 @@ section.day[hidden] { display: none !important; }
 <div class="meta">
 <a class="srclink" href="https://openai.com/index/voyager/" rel="noopener" target="_blank">Voyager →</a>
 <a class="srclink" href="https://openai.com/index/gpt-ada-physics/" rel="noopener" target="_blank">GPT-Ada →</a>
+</div>
+</div>
+</details>
+
+</section>
+<section class="day" id="tue">
+<div class="day-head">
+<h2>Tuesday</h2>
+<span>Dec 22</span>
+</div>
+<details class="card t-safety" data-tagcls="t-safety" data-title="DeepMind puts a security agent in front of every agent action, and prompt injections fell nearly 3x" data-url="https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/" id="s-deepmind-oversight">
+<summary>
+<span class="chev">&#8250;</span>
+<div class="sum-main">
+<h3><a href="https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/" rel="noopener" target="_blank">DeepMind puts a security agent in front of every agent action, and prompt injections fell nearly 3x</a></h3>
+<div class="meta in-summary">
+<span class="tag t-safety">Safety</span>
+<span class="tag t-craft">Craft</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Google DeepMind shared an early assessment of a security oversight agent that governs what an autonomous agent does before it acts, instead of checking prompts and outputs afterwards. It pairs rule-based code and Google security tools such as Open Source Insights with selective model reasoning: routine work passes silently, detected threats are blocked automatically, and high-stakes moves such as sending data to an unfamiliar site or deleting unsaved work pause for approval or stop. In Gray Swan AI testing on Gemini 3.8 Flash it cut successful prompt injections by nearly 3x on top of existing safeguards, while nearly 99% of actions across Google&#x27;s live internal workflows passed uninterrupted. It already covers tens of millions of internal developer actions and is rolling out in Antigravity Auto mode and Gemini code execution.</p>
+<div class="why"><b>Why it matters:</b> The design is the takeaway: deterministic rules and known-bad lookups handle the cheap cases, a model is consulted only when an action is ambiguous, and the human-approval path is reserved for irreversible moves. That split is what lets it run on every action without a latency or cost explosion, and you can copy the shape into your own agent loop. The number to watch in your own system is the interruption rate, because approvals that fire on routine work train people to click through. The white paper is where to take thresholds from, and the near-99% pass rate is the figure to beat.</div>
+<div class="meta">
+<a class="srclink" href="https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/" rel="noopener" target="_blank">DeepMind →</a>
+<a class="srclink" href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/security-oversight-ai-agents/" rel="noopener" target="_blank">Google →</a>
+</div>
+</div>
+</details>
+
+<details class="card t-models" data-tagcls="t-models" data-title="Claude 5.6 adds a 3D artifact you can print, and reroutes some research requests to older models" data-url="https://www.anthropic.com/news/claude-opus-5-6" id="s-claude-56-3d">
+<summary>
+<span class="chev">&#8250;</span>
+<div class="sum-main">
+<h3><a href="https://www.anthropic.com/news/claude-opus-5-6" rel="noopener" target="_blank">Claude 5.6 adds a 3D artifact you can print, and reroutes some research requests to older models</a></h3>
+<div class="meta in-summary">
+<span class="tag t-models">Models</span>
+<span class="tag t-craft">Product</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Anthropic released Opus 5.6 and Sonnet 5.6 at unchanged prices, with the biggest gains in vision and spatial reasoning, alongside Claude 3D Builds, a beta artifact type on Pro, Max and Ultra where you describe an object, refine the model in conversation, run a stress test to see where it would bend, and export files for a 3D printer or cardboard. Sonnet 5.6 becomes the default on the Free plan, usage limits double on eligible paid plans until January 3, and both models carry new safeguards that redirect requests about biology, cybersecurity, cryptography and LLM pretraining to an earlier model in most cases.</p>
+<div class="why"><b>Why it matters:</b> Two things matter if you build on it. The 3D artifact is the first mainstream case of a chat model emitting editable geometry with a simulation step, which is a different output class from text or images. The safeguard redirect is the operational catch: a request can be answered by an older model, so on security or pretraining questions log which model actually responded before you judge the new one. Smallest test: send the same security-adjacent question twice through the API and check the model field in the response metadata.</div>
+<div class="meta">
+<a class="srclink" href="https://www.anthropic.com/news/claude-opus-5-6" rel="noopener" target="_blank">Anthropic →</a>
+<a class="srclink" href="https://claude.com/resources/articles/claude-3d-builds" rel="noopener" target="_blank">3D Builds →</a>
+</div>
+</div>
+</details>
+
+<details class="card t-tools" data-tagcls="t-tools" data-title="NVIDIA open-sources a computer-use agent CLI for isolated machines, and it is trending" data-url="https://github.com/NVIDIA/NOCA" id="s-nvidia-noca">
+<summary>
+<span class="chev">&#8250;</span>
+<div class="sum-main">
+<h3><a href="https://github.com/NVIDIA/NOCA" rel="noopener" target="_blank">NVIDIA open-sources a computer-use agent CLI for isolated machines, and it is trending</a></h3>
+<div class="meta in-summary">
+<span class="tag t-tools">Tools</span>
+<span class="tag t-open">Open</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">NOCA is NVIDIA&#x27;s open toolkit for running computer-use agents on isolated target machines: you script tasks from one terminal, vary the planning and execution models, and inspect tool approvals, recorded actions and outcomes. The agent sandbox is NVIDIA OpenShell, kept separate from the target machine, with runtime controls on filesystem and network access. It is Apache-2.0 with docs, a paper and benchmark results (OSWorld 1.0 88.1% and OSWorld 2.1 44.4% with Claude Opus 5.5, WebArena-Verified 76.4%), and its v0.0.1 release on Dec 16 shows about 3,800 downloads of the installer and roughly 1,900 of the Linux x86_64 controller tarball.</p>
+<div class="why"><b>Why it matters:</b> The useful part is the shape rather than the benchmark: an agent outside the machine, controllers acting through the target user&#x27;s session, and every action recorded for review. That is the harness you need to test computer-use agents without building the VM, sandbox and approval plumbing yourself. On evidence, stars alone would not settle it, but a versioned release with thousands of installer downloads points at real people running it. Smallest test: install the CLI, run one example task against a throwaway VM, and read the recorded actions.</div>
+<div class="meta">
+<a class="srclink" href="https://github.com/NVIDIA/NOCA" rel="noopener" target="_blank">NVIDIA/NOCA →</a>
+<a class="srclink" href="https://github.com/NVIDIA/NOCA/releases/tag/v0.0.1" rel="noopener" target="_blank">v0.0.1 →</a>
+</div>
+</div>
+</details>
+
+<details class="card t-tools" data-tagcls="t-tools" data-title="HarnessRouter puts Codex, Claude Code and other harnesses behind one API, with an open protocol" data-url="https://github.com/HarnessRouter/harnessrouter" id="s-harnessrouter">
+<summary>
+<span class="chev">&#8250;</span>
+<div class="sum-main">
+<h3><a href="https://github.com/HarnessRouter/harnessrouter" rel="noopener" target="_blank">HarnessRouter puts Codex, Claude Code and other harnesses behind one API, with an open protocol</a></h3>
+<div class="meta in-summary">
+<span class="tag t-tools">Tools</span>
+<span class="tag t-agents">Agents</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">HarnessRouter&#x27;s Community Edition is a self-hosted Apache-2.0 implementation that runs Codex, Claude Code, Hermes, PI and other agent harnesses behind one API with sessions, streaming, files, cancellation and error handling, using your own model provider keys. It also publishes the Unified Harness Protocol, a versioned contract for selecting a harness, running a task, streaming progress, continuing a session, exchanging files and cancelling work, with a task surface compatible with the relevant OpenAI Responses API surface. The repo is at v0.46.1 with about 4,800 stars, 539 forks and 59 open issues.</p>
+<div class="why"><b>Why it matters:</b> If you build a product on a coding agent, the harness is the part that keeps changing under you, and this turns it into a configuration choice: the same API selects a different harness for a new task, while a continued session stays on the harness that started it. The protocol is the more durable artifact, since you can implement it without their cloud. On evidence, 46 releases and steady issue traffic are real activity, but the traction is stars and forks rather than named deployments, so treat adoption as unproven. Smallest test: deploy the community edition locally with your own keys and run one task through two different harnesses to see what the abstraction hides.</div>
+<div class="meta">
+<a class="srclink" href="https://github.com/HarnessRouter/harnessrouter" rel="noopener" target="_blank">GitHub →</a>
+<a class="srclink" href="https://harnessrouter.ai/" rel="noopener" target="_blank">harnessrouter.ai →</a>
+</div>
+</div>
+</details>
+
+<details class="card t-craft" data-tagcls="t-craft" data-title="Failure patterns come from annotating your own traces, not from asking a model to evaluate the app" data-url="https://www.decodingai.com/p/failure-patterns-in-ai-traces" id="s-error-discovery">
+<summary>
+<span class="chev">&#8250;</span>
+<div class="sum-main">
+<h3><a href="https://www.decodingai.com/p/failure-patterns-in-ai-traces" rel="noopener" target="_blank">Failure patterns come from annotating your own traces, not from asking a model to evaluate the app</a></h3>
+<div class="meta in-summary">
+<span class="tag t-craft">From production</span>
+<span class="tag t-research">Evals</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Antaripa Saha and Shreya Shankar walk through error discovery on 33 articles from a writing assistant: read traces, highlight what you would change and what you would keep, and only when the same request shows up repeatedly do you have a failure pattern worth an eval. Asked to evaluate the app cold, Claude named the repetitive voice its biggest problem, which was the one thing the author wanted. The practical trick is to have a coding agent build a review app around your data, with a Map tab that helps pick a varied sample of traces to read instead of a clustered or random one, and a Progress tab that groups your annotations into candidate failure modes as you work.</p>
+<div class="why"><b>Why it matters:</b> It gives you an order of operations for evals: annotate first, name the pattern, then measure it, then fix it, rather than asking a model for quality scores you cannot compare across runs. The sampling detail matters more than it sounds, because reading thirty near-identical traces is how error analysis dies. Smallest test: take twenty of your own agent traces, have a coding agent build the viewer, annotate ten, and see whether two of your notes describe the same failure.</div>
+<div class="meta">
+<a class="srclink" href="https://www.decodingai.com/p/failure-patterns-in-ai-traces" rel="noopener" target="_blank">Decoding AI →</a>
 </div>
 </div>
 </details>
