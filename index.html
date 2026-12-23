@@ -277,7 +277,7 @@ section.day[hidden] { display: none !important; }
 <div class="layout"><aside class="side"><div class="scan">
 <div class="scan-head">
 <h2>The 30-second version</h2>
-<span>10 stories, zero scrolling</span>
+<span>14 stories, zero scrolling</span>
 </div>
 <div class="scan-day">
 <div class="sd">Mon 21</div>
@@ -345,6 +345,33 @@ section.day[hidden] { display: none !important; }
 </a>
 </div>
 </div>
+<div class="scan-day">
+<div class="sd">Wed 23</div>
+<div class="scan-line t-tools">
+<span class="bullet"></span>
+<a href="#s-google-skills">
+<b>Google publishes Agent Skills for its cloud and AI products, installed with npx skills add google/skills.</b> <span class="rest">27,000 stars, 2,200 forks and Apache-2.0, with skills for Cloud onboarding, RAG on GKE and AlloyDB, agent evaluation and Model Garden.</span>
+</a>
+</div>
+<div class="scan-line t-tools">
+<span class="bullet"></span>
+<a href="#s-neutts-mini">
+<b>NeuTTS Mini 1 runs speech on the device at 47 ms to first sound, with no GPU, no PyTorch and no server.</b> <span class="rest">An 80 MB open model with 22 voices, cloning from seconds of audio, nine languages and word timings, with Python, Swift, Android and C runtimes.</span>
+</a>
+</div>
+<div class="scan-line t-craft">
+<span class="bullet"></span>
+<a href="#s-deepeval-agent-metrics">
+<b>DeepEval&#x27;s agent metrics score plan quality, adherence and step efficiency, not just whether the task finished.</b> <span class="rest">Four trace-level metrics plus tool and argument correctness catch the agent that got there by retrying, with @observe wiring the trace.</span>
+</a>
+</div>
+<div class="scan-line t-mlops">
+<span class="bullet"></span>
+<a href="#s-llmd-tiered-cache">
+<b>llm-d&#x27;s three-tier KV cache on Cloud TPU v7 cut median time to first token by up to 91.4% on 256k-token traces.</b> <span class="rest">Prefix-aware routing over TPU memory, pinned host RAM and shared Lustre keeps the cache alive across pod restarts and across replicas.</span>
+</a>
+</div>
+</div>
 </div>
 
 
@@ -376,6 +403,7 @@ section.day[hidden] { display: none !important; }
 <nav class="daynav">
 <a href="#mon">Mon 21</a>
 <a href="#tue">Tue 22</a>
+<a href="#wed">Wed 23</a>
 <a href="#saved" id="nav-saved">Saved</a>
 <a href="#archive">Archive</a>
 </nav> <section class="day" id="mon">
@@ -643,6 +671,114 @@ section.day[hidden] { display: none !important; }
 <div class="why"><b>Why it matters:</b> It gives you an order of operations for evals: annotate first, name the pattern, then measure it, then fix it, rather than asking a model for quality scores you cannot compare across runs. The sampling detail matters more than it sounds, because reading thirty near-identical traces is how error analysis dies. Smallest test: take twenty of your own agent traces, have a coding agent build the viewer, annotate ten, and see whether two of your notes describe the same failure.</div>
 <div class="meta">
 <a class="srclink" href="https://www.decodingai.com/p/failure-patterns-in-ai-traces" rel="noopener" target="_blank">Decoding AI →</a>
+</div>
+</div>
+</details>
+
+</section>
+<section class="day" id="wed">
+<div class="day-head">
+<h2>Wednesday</h2>
+<span>Dec 23</span>
+</div>
+<details class="card t-tools" data-tagcls="t-tools" data-title="Google now publishes agent skills for its own products, installed with one command" data-url="https://github.com/google/skills" id="s-google-skills">
+<summary>
+<span class="chev">&#8250;</span>
+<div class="sum-main">
+<h3><a href="https://github.com/google/skills" rel="noopener" target="_blank">Google now publishes agent skills for its own products, installed with one command</a></h3>
+<div class="meta in-summary">
+<span class="tag t-tools">Tools</span>
+<span class="tag t-open">Open</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">google/skills is Google&#x27;s Apache-2.0 repository of Agent Skills for its products and technologies, Google Cloud included: onboarding and IAM, solution-architecture workflows, RAG on GKE and AlloyDB, agent gateway security, plus a long AI/ML section covering agent platform evaluation, autoraters, endpoint management and Model Garden. You install them with npx skills add google/skills, picking individual skills, target agents and project or global scope, and update with npx skills update. The repo carries about 27,000 stars, 2,200 forks and 56 open issues, and most of its commits arrive through a mirror bot rather than individual contributors.</p>
+<div class="why"><b>Why it matters:</b> This is the clearest sign so far that Agent Skills is becoming the format vendors ship their own product knowledge in, which means the skills you write can sit next to Google&#x27;s in the same installer. Practical use: install the AI/ML set, run one skill against a real task, then read its SKILL.md to see how Google scopes tool permissions and failure handling, because that part transfers to your own skills. The caveat is provenance: vendor-authored and mirror-synced, so read a skill before letting an agent use your cloud credentials with it.</div>
+<div class="meta">
+<a class="srclink" href="https://github.com/google/skills" rel="noopener" target="_blank">google/skills →</a>
+</div>
+</div>
+</details>
+
+<details class="card t-tools" data-tagcls="t-tools" data-title="NeuTTS Mini 1 puts text-to-speech on the device at 47 ms, with no GPU and no server" data-url="https://github.com/neuphonic/neutts" id="s-neutts-mini">
+<summary>
+<span class="chev">&#8250;</span>
+<div class="sum-main">
+<h3><a href="https://github.com/neuphonic/neutts" rel="noopener" target="_blank">NeuTTS Mini 1 puts text-to-speech on the device at 47 ms, with no GPU and no server</a></h3>
+<div class="meta in-summary">
+<span class="tag t-tools">Tools</span>
+<span class="tag t-craft">Product</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">NeuTTS Mini 1 is Neuphonic&#x27;s 80 MB speech model that runs on device without PyTorch or a GPU: pip install neutts gives a Python runtime, and Swift, Android AAR and C libraries cover phones and embedded targets. It speaks nine languages, ships 22 stock voices, clones a voice from a few seconds of audio on the device, returns word timings for captions, and reads numbers, dates and prices the way each language says them. Medians over 43 Android phones put it at 47 ms to first speech against 209 ms for Phonon 40M and 2,752 ms for Kokoro-82M, at 206 MB peak memory, and the repo reports first place on the Open TTS Leaderboard on Dec 22.</p>
+<div class="why"><b>Why it matters:</b> Voice in an app usually means a cloud call per sentence: you pay per character, you need the network, and user audio leaves the device. A 47 ms local model removes all three and makes streaming speech and on-device cloning practical in a mobile or desktop app. On evidence, the speed numbers are the vendor&#x27;s own medians, but the runtimes are installable code and the leaderboard claim is checkable. Smallest test: pip install neutts, synthesize one sentence, and time it on the slowest device you care about.</div>
+<div class="meta">
+<a class="srclink" href="https://github.com/neuphonic/neutts" rel="noopener" target="_blank">neutts →</a>
+</div>
+</div>
+</details>
+
+<details class="card t-craft" data-tagcls="t-craft" data-title="Six metrics that catch the agent that took nine tool calls to do a three-call job" data-url="https://github.com/confident-ai/deepeval" id="s-deepeval-agent-metrics">
+<summary>
+<span class="chev">&#8250;</span>
+<div class="sum-main">
+<h3><a href="https://github.com/confident-ai/deepeval" rel="noopener" target="_blank">Six metrics that catch the agent that took nine tool calls to do a three-call job</a></h3>
+<div class="meta in-summary">
+<span class="tag t-craft">Craft</span>
+<span class="tag t-research">Evals</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">The Daily Dose walkthrough of DeepEval&#x27;s agent metrics starts with a gap that end-to-end scoring hides: an agent that finishes in three tool calls and one that takes nine both score 1.0 on task completion, while only your bill and latency see the difference. DeepEval ships six agentic metrics in two layers, four that read the whole trace (plan quality, plan adherence, task completion, step efficiency) and two that inspect a single span (tool correctness against expected tools, and argument correctness, which judges arguments without a reference answer). Wiring is a decorator: mark functions with @observe and the metrics read the trace. The framework is Apache-2.0 with about 20,000 stars.</p>
+<div class="why"><b>Why it matters:</b> If you score only final answers you cannot see an agent that got there by retrying, duplicating calls or ignoring its own plan, and that is where cost and fragility hide. The trace-versus-span split is the useful idea, because it tells you whether to fix the planner or the tool call. Smallest test: decorate one agent, write ten golden inputs, and run the four trace metrics before changing anything, so you have a step-efficiency baseline and not just pass rates.</div>
+<div class="meta">
+<a class="srclink" href="https://github.com/confident-ai/deepeval" rel="noopener" target="_blank">DeepEval →</a>
+<a class="srclink" href="https://deepeval.com" rel="noopener" target="_blank">deepeval.com →</a>
+</div>
+</div>
+</details>
+
+<details class="card t-mlops" data-tagcls="t-mlops" data-title="Tiered KV caching on TPUs cut median time to first token by up to 91% at 256k context" data-url="https://llm-d.ai/blog/scaling-256k-tpu-tiered-kv-cache-on-llm-d" id="s-llmd-tiered-cache">
+<summary>
+<span class="chev">&#8250;</span>
+<div class="sum-main">
+<h3><a href="https://llm-d.ai/blog/scaling-256k-tpu-tiered-kv-cache-on-llm-d" rel="noopener" target="_blank">Tiered KV caching on TPUs cut median time to first token by up to 91% at 256k context</a></h3>
+<div class="meta in-summary">
+<span class="tag t-mlops">From production</span>
+<span class="tag t-craft">Serving</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Google engineers documented a three-tier KV cache for llm-d on Cloud TPU v7: approximate prefix-aware routing over TPU high-bandwidth memory, pinned host CPU RAM, and a shared POSIX layer such as Cloud Managed Lustre, running Qwen3.5-397B-A17B-FP8 on two tpu7x-standard-4t nodes with 256k-token coding traces. Against a round-robin baseline with accelerator and host caching it cut median time to first token by up to 91.4%, was 11.6 times faster at concurrency 64, cut median inter-token latency by up to 29%, and raised input-token throughput 1.66 times at concurrency 128. The third tier is the change that matters: a pod&#x27;s warm cache no longer dies with the pod, and prefix hits can cross replicas.</p>
+<div class="why"><b>Why it matters:</b> Long-context serving is usually bounded by where the prefix cache lives, and the older two-tier setup lost the cache on restart and could not share it between replicas, so every new replica paid the prefill again. The transferable move is to treat cache as a shared tier and route by prefix rather than round-robin, which costs routing complexity and buys the tail. Smallest test: measure median time to first token on repeated long prompts with round-robin routing, then with prefix-aware routing, before touching hardware.</div>
+<div class="meta">
+<a class="srclink" href="https://llm-d.ai/blog/scaling-256k-tpu-tiered-kv-cache-on-llm-d" rel="noopener" target="_blank">llm-d →</a>
+<a class="srclink" href="https://github.com/llm-d/llm-d/blob/main/guides/tiered-prefix-cache/README.md" rel="noopener" target="_blank">Guide →</a>
 </div>
 </div>
 </details>
