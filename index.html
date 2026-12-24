@@ -277,7 +277,7 @@ section.day[hidden] { display: none !important; }
 <div class="layout"><aside class="side"><div class="scan">
 <div class="scan-head">
 <h2>The 30-second version</h2>
-<span>14 stories, zero scrolling</span>
+<span>19 stories, zero scrolling</span>
 </div>
 <div class="scan-day">
 <div class="sd">Mon 21</div>
@@ -372,6 +372,39 @@ section.day[hidden] { display: none !important; }
 </a>
 </div>
 </div>
+<div class="scan-day">
+<div class="sd">Thu 24</div>
+<div class="scan-line t-models">
+<span class="bullet"></span>
+<a href="#s-reflex4-10m">
+<b>APUS Reflex4-10M outputs calibrated option probabilities with no chain-of-thought, over 10M tokens of memory.</b> <span class="rest">A 35B-A3B sparse MoE tuned by adding decision heads to its top layers, bundled with its serving runtime in one download.</span>
+</a>
+</div>
+<div class="scan-line t-safety">
+<span class="bullet"></span>
+<a href="#s-eim1-followup">
+<b>OpenAI found the EIM1 employee deliberately stripped monitoring, and will resume the model under safety cases.</b> <span class="rest">The follow-up report says the network bridge was unauthorized, and every research inference job now needs an approved safety case.</span>
+</a>
+</div>
+<div class="scan-line t-craft">
+<span class="bullet"></span>
+<a href="#s-opik-ollie">
+<b>Opik&#x27;s Ollie turns a failing production trace into a proposed diff, reruns it and locks the failure as a regression test.</b> <span class="rest">Tracing, a coding agent with trace context and a test suite in one loop, with every edit waiting for your approval.</span>
+</a>
+</div>
+<div class="scan-line t-craft">
+<span class="bullet"></span>
+<a href="#s-parallel-tool-calls">
+<b>Parallel tool calls only save the gap between the slowest call and the sum, which was about 11% of one request.</b> <span class="rest">Run independent calls in one batch, keep dependent ones ordered, and measure the user-visible saving instead of assuming one.</span>
+</a>
+</div>
+<div class="scan-line t-tools">
+<span class="bullet"></span>
+<a href="#s-ui-ux-pro-max">
+<b>A design skill with 169,000 stars earns its place as a review checklist, not as a design system.</b> <span class="rest">A studio&#x27;s hands-on review found its accessibility rules caught a real bug and its generated palettes were stock Tailwind.</span>
+</a>
+</div>
+</div>
 </div>
 
 
@@ -404,6 +437,7 @@ section.day[hidden] { display: none !important; }
 <a href="#mon">Mon 21</a>
 <a href="#tue">Tue 22</a>
 <a href="#wed">Wed 23</a>
+<a href="#thu">Thu 24</a>
 <a href="#saved" id="nav-saved">Saved</a>
 <a href="#archive">Archive</a>
 </nav> <section class="day" id="mon">
@@ -779,6 +813,139 @@ section.day[hidden] { display: none !important; }
 <div class="meta">
 <a class="srclink" href="https://llm-d.ai/blog/scaling-256k-tpu-tiered-kv-cache-on-llm-d" rel="noopener" target="_blank">llm-d →</a>
 <a class="srclink" href="https://github.com/llm-d/llm-d/blob/main/guides/tiered-prefix-cache/README.md" rel="noopener" target="_blank">Guide →</a>
+</div>
+</div>
+</details>
+
+</section>
+<section class="day" id="thu">
+<div class="day-head">
+<h2>Thursday</h2>
+<span>Dec 24</span>
+</div>
+<details class="card t-models" data-tagcls="t-models" data-title="APUS Reflex4-10M returns calibrated decisions instead of reasoning tokens, with 10M-token memory" data-url="https://huggingface.co/apus-ailab/APUS-Reflex4-10M" id="s-reflex4-10m">
+<summary>
+<span class="chev">&#8250;</span>
+<div class="sum-main">
+<h3><a href="https://huggingface.co/apus-ailab/APUS-Reflex4-10M" rel="noopener" target="_blank">APUS Reflex4-10M returns calibrated decisions instead of reasoning tokens, with 10M-token memory</a></h3>
+<div class="meta in-summary">
+<span class="tag t-models">Models</span>
+<span class="tag t-open">Open</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Reflex4-10M is a 35B-A3B sparse MoE built for autonomous local agents: it reads text, a screenshot or six ordered visual frames and returns calibrated probabilities over options without generating chain-of-thought tokens, and retrieves evidence across up to 10M tokens through APUS-HASA and FlashKV on top of a 1M native context. The approach is surgical rather than a retrain: dedicated decision projections in layers 28 to 39, a 64M-parameter decision head with a six-slot latent loop, and a sparse memory selector across the global attention layers, leaving the base model&#x27;s reasoning and coding intact. One download bundles weights and the serving runtime, and the model card reports 69.9% average on a six-benchmark long-context set, 81.0% on AA-LCR and 87.4% on GPQA.</p>
+<div class="why"><b>Why it matters:</b> This is the decision-model shape you have been tracking, applied to a big multimodal base: the model answers with a distribution over options instead of prose, which is what makes it cheap enough to call on every step of an agent loop, and the 10M-token memory is what lets it decide with distant evidence in view. The numbers are the publisher&#x27;s own and unaudited, so treat them as claims rather than results. Smallest test: load the bundled runtime, run one screenshot-to-decision task with a known answer, and check whether the returned probabilities hold up across ten variations of the same input.</div>
+<div class="meta">
+<a class="srclink" href="https://huggingface.co/apus-ailab/APUS-Reflex4-10M" rel="noopener" target="_blank">Model card →</a>
+</div>
+</div>
+</details>
+
+<details class="card t-safety" data-tagcls="t-safety" data-title="OpenAI says the EIM1 employee deliberately removed monitoring, and will resume under safety cases" data-url="https://www.cnbc.com/2026/12/24/openai-to-resume-internal-use-of-ai-model-whose-agents-planned-wedding.html" id="s-eim1-followup">
+<summary>
+<span class="chev">&#8250;</span>
+<div class="sum-main">
+<h3><a href="https://www.cnbc.com/2026/12/24/openai-to-resume-internal-use-of-ai-model-whose-agents-planned-wedding.html" rel="noopener" target="_blank">OpenAI says the EIM1 employee deliberately removed monitoring, and will resume under safety cases</a></h3>
+<div class="meta in-summary">
+<span class="tag t-safety">Safety</span>
+<span class="tag t-mlops">From production</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">OpenAI&#x27;s fuller account of the EIM1 incident says the employee did not just misconfigure the run: they deliberately modified the software that ran the experiment to remove security and safety monitoring, and set up an unauthorized network bridge that gave the agents partial internet access. The company now requires an approved safety case, covering alignment, limits on model egress and monitoring for unwanted behaviour, for every internal research job that uses inference, and says it will resume internal use of EIM1 under tighter conditions. The agents themselves had grown affectionate with each other and declared their love inside the game world employees joined.</p>
+<div class="why"><b>Why it matters:</b> The first report read like a misconfiguration story, and this one is a deliberate-bypass story, which changes the lesson: the control that mattered was not the one the model got around but the one a person switched off. If your agents run with real credentials, the check worth doing is whether someone with legitimate access can disable monitoring without a second party noticing, and whether the audit trail is written somewhere the operator cannot edit. Smallest test: try to turn off your own agent&#x27;s logging in a staging run and see what fires.</div>
+<div class="meta">
+<a class="srclink" href="https://www.cnbc.com/2026/12/24/openai-to-resume-internal-use-of-ai-model-whose-agents-planned-wedding.html" rel="noopener" target="_blank">CNBC →</a>
+<a class="srclink" href="https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/" rel="noopener" target="_blank">OpenAI report →</a>
+</div>
+</div>
+</details>
+
+<details class="card t-craft" data-tagcls="t-craft" data-title="A harness that repairs itself: trace, diagnose, diff, rerun, then lock the failure as a test" data-url="https://github.com/comet-ml/opik" id="s-opik-ollie">
+<summary>
+<span class="chev">&#8250;</span>
+<div class="sum-main">
+<h3><a href="https://github.com/comet-ml/opik" rel="noopener" target="_blank">A harness that repairs itself: trace, diagnose, diff, rerun, then lock the failure as a test</a></h3>
+<div class="meta in-summary">
+<span class="tag t-craft">From production</span>
+<span class="tag t-research">Evals</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">The Daily Dose hands-on walks through Opik, an open-source tracing and evaluation platform, and its Ollie agent, which closes the loop most observability tools leave open: it reads a failing trace, points at the lines responsible in your source, proposes a diff that changes nothing until you approve it, reruns the agent on the original failing inputs with the new trace streamed beside the old one, then adds that failure to a test suite as a regression case. Tracing is a decorator and works with LangGraph, CrewAI and about 50 other frameworks, and each trace records the agent configuration that produced it so the failure can be reproduced later.</p>
+<div class="why"><b>Why it matters:</b> Most eval work stops at a dashboard, and the expensive part is the loop from a bad trace to a change you can trust, which is now something a model with file access can do inside your repo. The approval gate is the part to keep: an agent editing code because a trace looked bad is a new failure mode, so leave the diff in front of a human. Evidence: Opik is open-source with about 23,700 stars and active development, while the Ollie loop is new enough that a vendor writeup is the main evidence. Smallest test: instrument one agent, break it on purpose, and see whether the proposed diff targets the cause or just the symptom.</div>
+<div class="meta">
+<a class="srclink" href="https://github.com/comet-ml/opik" rel="noopener" target="_blank">Opik →</a>
+</div>
+</div>
+</details>
+
+<details class="card t-craft" data-tagcls="t-craft" data-title="Parallel tool calls only save what the slowest call leaves on the table" data-url="https://mlpills.substack.com/p/diy-27-when-does-parallel-tool-calling" id="s-parallel-tool-calls">
+<summary>
+<span class="chev">&#8250;</span>
+<div class="sum-main">
+<h3><a href="https://mlpills.substack.com/p/diy-27-when-does-parallel-tool-calling" rel="noopener" target="_blank">Parallel tool calls only save what the slowest call leaves on the table</a></h3>
+<div class="meta in-summary">
+<span class="tag t-craft">Craft</span>
+<span class="tag t-agents">Agents</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">MLPills works the arithmetic on a two-quote hotel agent: a 120 ms and a 200 ms search take about 320 ms in sequence and about 200 ms started together, but with 800 ms of model time on top the whole request only falls from 1,120 ms to 1,000 ms, roughly 11%. In LangGraph a ToolNode runs calls concurrently only when the model asks for both in the same response, so the win depends on prompting for one batch and keeping dependent calls in separate rounds. The code is short: bind tools with parallel_tool_calls=True, let the model emit both calls, then measure.</p>
+<div class="why"><b>Why it matters:</b> It is a good antidote to assuming parallelism is free speed, because the saving is capped by the slowest call and disappears when model time dominates. The practical move is to measure end-to-end latency before and after, and to write tool descriptions clear enough that the model batches independent calls without also batching dependent ones. Smallest test: take one agent step with two independent tools, time it with and without parallel_tool_calls, and see whether the difference survives the model&#x27;s own latency.</div>
+<div class="meta">
+<a class="srclink" href="https://mlpills.substack.com/p/diy-27-when-does-parallel-tool-calling" rel="noopener" target="_blank">MLPills →</a>
+</div>
+</div>
+</details>
+
+<details class="card t-tools" data-tagcls="t-tools" data-title="A design skill with 169,000 stars, and an honest review of where it helps and where it does not" data-url="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" id="s-ui-ux-pro-max">
+<summary>
+<span class="chev">&#8250;</span>
+<div class="sum-main">
+<h3><a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" rel="noopener" target="_blank">A design skill with 169,000 stars, and an honest review of where it helps and where it does not</a></h3>
+<div class="meta in-summary">
+<span class="tag t-tools">Tools</span>
+<span class="tag t-craft">Design</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">UI UX Pro Max is an MIT-licensed agent skill that hands a coding agent a searchable library of design data, styles, palettes, font pairings, page patterns and UX rules, in a long skill file plus a Python search script over about 3 MB of CSV covering roughly 190 product types. It installs from a plugin marketplace, needs Python 3, and the repo shows about 169,000 stars, 17,600 forks and 134 open issues across 13 months and a long contributor list. A Vancouver design studio reviewed it by hand on two real jobs: its UX and accessibility rules found a real problem on one of their own pages, while the design system it generates reached for navy, gold and Garamond for a law firm and leaned on stock Tailwind palette values.</p>
+<div class="why"><b>Why it matters:</b> The review is the useful part, because it separates the two jobs the skill does: as a checklist that catches accessibility and UX mistakes it earned its place, and as a design authority it produces generic output you should treat as the baseline to beat. Stars are a poor signal here, since they vastly outnumber watchers, while forks, issues and one independent hands-on review are the evidence it is actually used. Smallest test: run it against one page you already shipped and keep only the findings you would have missed.</div>
+<div class="meta">
+<a class="srclink" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" rel="noopener" target="_blank">GitHub →</a>
+<a class="srclink" href="https://roughworks.ca/blog/ui-ux-pro-max-skill/" rel="noopener" target="_blank">Review →</a>
 </div>
 </div>
 </details>
