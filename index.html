@@ -277,7 +277,7 @@ section.day[hidden] { display: none !important; }
 <div class="layout"><aside class="side"><div class="scan">
 <div class="scan-head">
 <h2>The 30-second version</h2>
-<span>19 stories, zero scrolling</span>
+<span>22 stories, zero scrolling</span>
 </div>
 <div class="scan-day">
 <div class="sd">Mon 21</div>
@@ -405,6 +405,27 @@ section.day[hidden] { display: none !important; }
 </a>
 </div>
 </div>
+<div class="scan-day">
+<div class="sd">Fri 25</div>
+<div class="scan-line t-craft">
+<span class="bullet"></span>
+<a href="#s-permission-rag">
+<b>Indexed chunks lose the source document&#x27;s permissions, so a vector search can answer from a document the user was never allowed to open.</b> <span class="rest">Filter with ACLs inside the search, verify the survivors against the source, and reconcile permissions so stale metadata stops leaking documents.</span>
+</a>
+</div>
+<div class="scan-line t-tools">
+<span class="bullet"></span>
+<a href="#s-open-code-review">
+<b>Alibaba open-sourced its internal AI code reviewer: a CLI that reviews diffs with a tool-using agent.</b> <span class="rest">Apache-2.0, 61,000 stars, rulesets for null-pointer, thread-safety, XSS and SQL-injection bugs, and any OpenAI or Anthropic endpoint.</span>
+</a>
+</div>
+<div class="scan-line t-tools">
+<span class="bullet"></span>
+<a href="#s-gemini-demolab">
+<b>Google&#x27;s Gemini team open-sourced the skills it builds demos with, including a multi-agent deep-research skill.</b> <span class="rest">Apache-2.0, four skills, and a claim that judges preferred the deep-research output over 90% of the time in blind evaluations.</span>
+</a>
+</div>
+</div>
 </div>
 
 
@@ -438,6 +459,7 @@ section.day[hidden] { display: none !important; }
 <a href="#tue">Tue 22</a>
 <a href="#wed">Wed 23</a>
 <a href="#thu">Thu 24</a>
+<a href="#fri">Fri 25</a>
 <a href="#saved" id="nav-saved">Saved</a>
 <a href="#archive">Archive</a>
 </nav> <section class="day" id="mon">
@@ -946,6 +968,87 @@ section.day[hidden] { display: none !important; }
 <div class="meta">
 <a class="srclink" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" rel="noopener" target="_blank">GitHub →</a>
 <a class="srclink" href="https://roughworks.ca/blog/ui-ux-pro-max-skill/" rel="noopener" target="_blank">Review →</a>
+</div>
+</div>
+</details>
+
+</section>
+<section class="day" id="fri">
+<div class="day-head">
+<h2>Friday</h2>
+<span>Dec 25</span>
+</div>
+<details class="card t-craft" data-tagcls="t-craft" data-title="Permission-aware RAG: enforce access before the chunk reaches the model" data-url="https://blog.dailydoseofds.com/p/how-to-build-permission-aware-rag" id="s-permission-rag">
+<summary>
+<span class="chev">&#8250;</span>
+<div class="sum-main">
+<h3><a href="https://blog.dailydoseofds.com/p/how-to-build-permission-aware-rag" rel="noopener" target="_blank">Permission-aware RAG: enforce access before the chunk reaches the model</a></h3>
+<div class="meta in-summary">
+<span class="tag t-craft">From production</span>
+<span class="tag t-safety">Security</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">The Daily Dose walks through why RAG breaks access control: ingestion downloads a document with the connector&#x27;s permissions, splits it, embeds it and stores the text, and the original ACL is gone, so a similarity search can hand a restricted chunk to someone who could never open the file, and a system prompt telling the model to respect permissions cannot fix that. Two filters are compared: post-filtering the top results by checking each source document against the user&#x27;s access, which starves users with narrow permissions because the chunks they can read never made the first cut, and pre-filtering inside the vector search with ACL metadata such as tenant, document and allowed groups, or an authorization service that returns accessible document IDs. Permissions then drift, so it covers change events, periodic reconciliation, and the point that a permission-only change needs no re-embedding.</p>
+<div class="why"><b>Why it matters:</b> Most RAG systems enforce access in the wrong place, and the failure is silent: the model answers fluently from a document the user should not see. The design worth copying is two-stage authorization, an ACL filter to narrow the candidates and then a check of current permissions against the source or an authorization service, because index metadata is always a little stale, and missing permission metadata should mean deny rather than allow. Smallest test: index one group-restricted document and try to retrieve it as a user outside the group; if it comes back, the filter sits in the wrong stage.</div>
+<div class="meta">
+<a class="srclink" href="https://blog.dailydoseofds.com/p/how-to-build-permission-aware-rag" rel="noopener" target="_blank">Daily Dose →</a>
+</div>
+</div>
+</details>
+
+<details class="card t-tools" data-tagcls="t-tools" data-title="Alibaba open-sources the AI code reviewer it ran internally for two years" data-url="https://github.com/alibaba/open-code-review" id="s-open-code-review">
+<summary>
+<span class="chev">&#8250;</span>
+<div class="sum-main">
+<h3><a href="https://github.com/alibaba/open-code-review" rel="noopener" target="_blank">Alibaba open-sources the AI code reviewer it ran internally for two years</a></h3>
+<div class="meta in-summary">
+<span class="tag t-tools">Tools</span>
+<span class="tag t-open">Open</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Open Code Review is the open-source release of Alibaba&#x27;s internal AI code review assistant, which the README says served tens of thousands of developers over two years and found millions of defects. It is a CLI: you point it at a Git diff, it sends the changed files to a configurable model through an agent that can read full files, search the codebase and check other changed files for context, and it returns line-level review comments. The hybrid part is a deterministic pipeline alongside the agent, with built-in multi-language rulesets for problems such as null-pointer exceptions, thread safety, XSS and SQL injection, and it works with OpenAI- and Anthropic-compatible endpoints. Apache-2.0, about 61,000 stars, 4,700 forks and 326 open issues.</p>
+<div class="why"><b>Why it matters:</b> Code review is where an agent&#x27;s context handling shows up first, and this one is built around the parts that matter: repo-level context, a ruleset that does not depend on the model noticing a bug, and a CLI you can drop into CI. A named internal deployment is stronger adoption evidence than stars are. Smallest test: run it on one real pull request in a repo you know, with your own endpoint, and compare its comments against what your reviewers actually said.</div>
+<div class="meta">
+<a class="srclink" href="https://github.com/alibaba/open-code-review" rel="noopener" target="_blank">GitHub →</a>
+</div>
+</div>
+</details>
+
+<details class="card t-tools" data-tagcls="t-tools" data-title="Google&#x27;s Gemini team publishes the skills behind its demos, with a measured claim attached" data-url="https://github.com/google-gemini/demolab" id="s-gemini-demolab">
+<summary>
+<span class="chev">&#8250;</span>
+<div class="sum-main">
+<h3><a href="https://github.com/google-gemini/demolab" rel="noopener" target="_blank">Google&#x27;s Gemini team publishes the skills behind its demos, with a measured claim attached</a></h3>
+<div class="meta in-summary">
+<span class="tag t-tools">Tools</span>
+<span class="tag t-research">Research</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Gemini DemoLab is a small Apache-2.0 library of agent skills the Gemini team uses to build its demos: deep-research spawns parallel subagents that search, verify primary sources and synthesize a cited report; gemini-frontend-design covers layout, colour, typography, imagery and motion when building interfaces; nano-banana-parallax builds scroll-driven 4K 2.5D parallax sites from Nano Banana 3 transparency plus a Playwright pixel-contrast check; research-visuals turns verified evidence into charts, diagrams and maps. The README claims that in hundreds of blind evaluations with Gemini 4 models, judges preferred the deep-research output more than 90% of the time. The repo has about 9,900 stars and 623 forks.</p>
+<div class="why"><b>Why it matters:</b> Two things are worth taking: deep-research is a concrete recipe for parallel subagents with source verification, and the repo shows a vendor shipping craft as skills rather than as documentation. The blind-evaluation claim is self-reported, so treat the 90% as a hypothesis to test on your own topics. Smallest test: install the deep-research skill, run it on a question whose answer you already know, and check whether the citations survive a click.</div>
+<div class="meta">
+<a class="srclink" href="https://github.com/google-gemini/demolab" rel="noopener" target="_blank">GitHub →</a>
 </div>
 </div>
 </details>
