@@ -277,7 +277,7 @@ section.day[hidden] { display: none !important; }
 <div class="layout"><aside class="side"><div class="scan">
 <div class="scan-head">
 <h2>The 30-second version</h2>
-<span>22 stories, zero scrolling</span>
+<span>25 stories, zero scrolling</span>
 </div>
 <div class="scan-day">
 <div class="sd">Mon 21</div>
@@ -426,6 +426,27 @@ section.day[hidden] { display: none !important; }
 </a>
 </div>
 </div>
+<div class="scan-day">
+<div class="sd">Sat 26</div>
+<div class="scan-line t-models">
+<span class="bullet"></span>
+<a href="#s-claude-56-migration">
+<b>Switching to Claude Opus 5.6 with only the model ID changed can return a 400, because thinking can no longer be turned off.</b> <span class="rest">Forced tool calls, thinking budgets, sampling parameters and prefill get rejected, the default effort is lower, and self-serve carries a retention default to check.</span>
+</a>
+</div>
+<div class="scan-line t-tools">
+<span class="bullet"></span>
+<a href="#s-resumable-messages">
+<b>Resumable Messages let a turn that hits max_tokens or a timeout continue from a token instead of starting over.</b> <span class="rest">Send the completed blocks back with a resumption token, let the SDK auto-resume, and count the extra requests because each one bills.</span>
+</a>
+</div>
+<div class="scan-line t-open">
+<span class="bullet"></span>
+<a href="#s-glm-54-weights">
+<b>Z.ai published GLM-5.4, a 754B flagship built on its Loop Transformer architecture, as open weights.</b> <span class="rest">About 9,000 downloads in the first days with SGLang and vLLM recipes, and a licence that asks large model-as-a-service providers to pass a security review.</span>
+</a>
+</div>
+</div>
 </div>
 
 
@@ -460,6 +481,7 @@ section.day[hidden] { display: none !important; }
 <a href="#wed">Wed 23</a>
 <a href="#thu">Thu 24</a>
 <a href="#fri">Fri 25</a>
+<a href="#sat">Sat 26</a>
 <a href="#saved" id="nav-saved">Saved</a>
 <a href="#archive">Archive</a>
 </nav> <section class="day" id="mon">
@@ -1049,6 +1071,88 @@ section.day[hidden] { display: none !important; }
 <div class="why"><b>Why it matters:</b> Two things are worth taking: deep-research is a concrete recipe for parallel subagents with source verification, and the repo shows a vendor shipping craft as skills rather than as documentation. The blind-evaluation claim is self-reported, so treat the 90% as a hypothesis to test on your own topics. Smallest test: install the deep-research skill, run it on a question whose answer you already know, and check whether the citations survive a click.</div>
 <div class="meta">
 <a class="srclink" href="https://github.com/google-gemini/demolab" rel="noopener" target="_blank">GitHub →</a>
+</div>
+</div>
+</details>
+
+</section>
+<section class="day" id="sat">
+<div class="day-head">
+<h2>Saturday</h2>
+<span>Dec 26</span>
+</div>
+<details class="card t-models" data-tagcls="t-models" data-title="Changing only the model ID to Claude 5.6 can return a 400, and thinking is no longer optional" data-url="https://platform.claude.com/docs/en/models/opus-5-6/migration-guide" id="s-claude-56-migration">
+<summary>
+<span class="chev">&#8250;</span>
+<div class="sum-main">
+<h3><a href="https://platform.claude.com/docs/en/models/opus-5-6/migration-guide" rel="noopener" target="_blank">Changing only the model ID to Claude 5.6 can return a 400, and thinking is no longer optional</a></h3>
+<div class="meta in-summary">
+<span class="tag t-models">Models</span>
+<span class="tag t-mlops">Production</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Anthropic&#x27;s Opus 5.6 migration guide spells out what breaks when you only swap the model ID: requests that worked before can return a 400, thinking cannot be disabled, tool calls cannot be forced, and depending on which model you migrate from the API rejects thinking budgets, sampling parameters and assistant prefill. The default effort setting is also lower, so the same text can cost fewer tokens than on older models while behaving differently. The guide puts data retention first on its checklist, since self-serve Opus 5.6 carries a default retention period and zero retention has to be applied for. Prices stay where Opus 5.5 left them.</p>
+<div class="why"><b>Why it matters:</b> Model migrations fail in the plumbing, not in the prompts, and a shared client that disables thinking or forces a tool call breaks every workflow using it at once. The effort default is the second trap, because lower default effort means the bill drops and output quality can shift silently. Smallest test: replay a day of production requests against the new model unchanged and count how many fail validation before you touch a single prompt.</div>
+<div class="meta">
+<a class="srclink" href="https://platform.claude.com/docs/en/models/opus-5-6/migration-guide" rel="noopener" target="_blank">Migration guide →</a>
+</div>
+</div>
+</details>
+
+<details class="card t-tools" data-tagcls="t-tools" data-title="Anthropic&#x27;s Resumable Messages finish a long turn instead of starting it over" data-url="https://platform.claude.com/docs/en/build-with-claude/resumption" id="s-resumable-messages">
+<summary>
+<span class="chev">&#8250;</span>
+<div class="sum-main">
+<h3><a href="https://platform.claude.com/docs/en/build-with-claude/resumption" rel="noopener" target="_blank">Anthropic&#x27;s Resumable Messages finish a long turn instead of starting it over</a></h3>
+<div class="meta in-summary">
+<span class="tag t-tools">Tools</span>
+<span class="tag t-craft">Craft</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Resumable Messages are a beta feature in the Claude API: when a response stops at max_tokens, at the server timeout or with pause_turn, the API can pause the turn and hand back a resumption token, and the client sends the completed blocks with that token so Claude continues where it stopped instead of regenerating the whole answer. The API replays the incomplete block itself, a resuming request can pause again, and the SDKs wrap it in an auto-resume middleware with a cap on resumes per turn. Every one of those requests is billed, and output Claude sees again counts as input, which is the arithmetic to check before switching it on.</p>
+<div class="why"><b>Why it matters:</b> Long tool calls and long generations are where agents fail ugliest today: half a JSON object and a decision about what to retry. Resuming at the block level turns that into one turn that finishes, and the auto-resume middleware keeps the retry logic out of your code. The cost model is the catch, since a single reply in your interface can hide several billable requests. Smallest test: force a mid-call cutoff on a long tool call and check that the completed tool runs exactly once rather than twice.</div>
+<div class="meta">
+<a class="srclink" href="https://platform.claude.com/docs/en/build-with-claude/resumption" rel="noopener" target="_blank">Docs →</a>
+</div>
+</div>
+</details>
+
+<details class="card t-open" data-tagcls="t-open" data-title="Z.ai puts a 754B flagship on Hugging Face under a licence with a security-review clause" data-url="https://huggingface.co/zai-org/GLM-5.4" id="s-glm-54-weights">
+<summary>
+<span class="chev">&#8250;</span>
+<div class="sum-main">
+<h3><a href="https://huggingface.co/zai-org/GLM-5.4" rel="noopener" target="_blank">Z.ai puts a 754B flagship on Hugging Face under a licence with a security-review clause</a></h3>
+<div class="meta in-summary">
+<span class="tag t-open">Open</span>
+<span class="tag t-models">Models</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">GLM-5.4 is on Hugging Face as a 754B-parameter model, the first flagship on Z.ai&#x27;s Loop Transformer architecture, which the card says reaches intelligence comparable to 2T-3T parameter models by running a smaller stack of layers more than once. Weights ship with SGLang, vLLM, TokenSpeed and Transformers recipes, and the repo has collected about 9,000 downloads and 860 likes since the upload on Dec 23. The licence is MIT-like with one condition worth reading: a licensee running a model-as-a-service business with more than a billion dollars of revenue over any 12 months must pass Z.ai&#x27;s security review before commercial use, while models embedded in product features and plain relaying are excluded.</p>
+<div class="why"><b>Why it matters:</b> Open weights from a frontier-adjacent lab change the hosting maths, and the loop architecture is the interesting part because it trades compute for memory: fewer layers stored, more passes paid for. For you the question is not whether to self-host a 754B model but what the licence and the architecture mean if you build on it, which makes the model-as-a-service clause and the hardware commitment the parts to read first. The capability comparison is the lab&#x27;s own claim. Smallest test: price a week of your real traffic against a hosted endpoint, idle hours included, before considering weights.</div>
+<div class="meta">
+<a class="srclink" href="https://huggingface.co/zai-org/GLM-5.4" rel="noopener" target="_blank">Model card →</a>
+<a class="srclink" href="https://huggingface.co/zai-org/GLM-5.4/raw/main/LICENSE" rel="noopener" target="_blank">Licence →</a>
 </div>
 </div>
 </details>
