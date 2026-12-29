@@ -277,7 +277,7 @@ section.day[hidden] { display: none !important; }
 <div class="layout"><aside class="side"><div class="scan">
 <div class="scan-head">
 <h2>The 30-second version</h2>
-<span>2 stories, zero scrolling</span>
+<span>6 stories, zero scrolling</span>
 </div>
 <div class="scan-day">
 <div class="sd">Mon 28</div>
@@ -291,6 +291,33 @@ section.day[hidden] { display: none !important; }
 <span class="bullet"></span>
 <a href="#s-deepseek-image-search">
 <b>DeepSeek&#x27;s search endpoint now covers images, from a text query or a reference image including a selected region.</b> <span class="rest">One POST to /v1/tools/search with a type of text or image returns a ranked list of structured results, with query operators and billing covered in the guide.</span>
+</a>
+</div>
+</div>
+<div class="scan-day">
+<div class="sd">Tue 29</div>
+<div class="scan-line t-safety">
+<span class="bullet"></span>
+<a href="#s-injection-detectors">
+<b>Three open-source prompt-injection detectors let a polite request for an internal code through, scoring it 0.000 to 0.016.</b> <span class="rest">79 emails into a support inbox, and the pattern was blunt attacks blocked, polite ones passed, with a separate output check doing the saving.</span>
+</a>
+</div>
+<div class="scan-line t-mlops">
+<span class="bullet"></span>
+<a href="#s-sie-multimodel">
+<b>Replacing one big model with four small ones adds four GPUs to the bill, because vLLM and TEI each assume they own the card.</b> <span class="rest">GPU rental is per second rather than per FLOP, so the saving only appears when one server holds every model and evicts the idle ones.</span>
+</a>
+</div>
+<div class="scan-line t-safety">
+<span class="bullet"></span>
+<a href="#s-umber-finch">
+<b>Claude Desktop carried a component called Umber Finch that could report 136 device details, and Anthropic switched it off after developers found it.</b> <span class="rest">Anthropic says it was testing for account farms and resellers and did not read chats, but has not said what it collected or how long it kept it.</span>
+</a>
+</div>
+<div class="scan-line t-craft">
+<span class="bullet"></span>
+<a href="#s-ocr-benchmark">
+<b>An independent benchmark of 39 OCR engines over six tasks found Indra OCR cheapest for text extraction at $0.038 per 1,000 pages.</b> <span class="rest">General vision models win reading comprehension but lose table geometry, which is the argument for routing by task rather than picking one engine.</span>
 </a>
 </div>
 </div>
@@ -324,6 +351,7 @@ section.day[hidden] { display: none !important; }
 </div>
 <nav class="daynav">
 <a href="#mon">Mon 28</a>
+<a href="#tue">Tue 29</a>
 <a href="#saved" id="nav-saved">Saved</a>
 <a href="#archive">Archive</a>
 </nav> <section class="day" id="mon">
@@ -379,6 +407,113 @@ section.day[hidden] { display: none !important; }
 <div class="why"><b>Why it matters:</b> Visual search usually means a separate vendor, a different SDK and a per-image price, so having it as one call on the same API as text search makes it practical to give an agent a find-me-this tool next to its web search. The region-selection detail is the useful one, because it lets the caller crop to the object it cares about instead of matching a whole screenshot. Smallest test: send one product photo and one text query for the same thing, compare the ranked results, then wire it into an agent step.</div>
 <div class="meta">
 <a class="srclink" href="https://api-docs.deepseek.com/api/search/" rel="noopener" target="_blank">Docs →</a>
+</div>
+</div>
+</details>
+
+</section>
+<section class="day" id="tue">
+<div class="day-head">
+<h2>Tuesday</h2>
+<span>Dec 29</span>
+</div>
+<details class="card t-safety" data-tagcls="t-safety" data-title="Prompt injection detectors stop the blunt attacks, and the polite ones get through" data-url="https://towardsdatascience.com/prompt-injection-detectors-in-practice-testing-three-models-on-a-support-inbox/" id="s-injection-detectors">
+<summary>
+<span class="chev">&#8250;</span>
+<div class="sum-main">
+<h3><a href="https://towardsdatascience.com/prompt-injection-detectors-in-practice-testing-three-models-on-a-support-inbox/" rel="noopener" target="_blank">Prompt injection detectors stop the blunt attacks, and the polite ones get through</a></h3>
+<div class="meta in-summary">
+<span class="tag t-safety">Safety</span>
+<span class="tag t-research">Evals</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Sarah Schürch tested three open-source prompt-injection detectors plus a local qwen3-4b-instruct-2507 behind a made-up support inbox, across 79 emails in English and German: ordinary customer mail, ordinary mail containing attack-like words, direct attacks, polite attacks and long threads. The polite ones won. An email claiming to be a new customer-service hire who cannot access the wiki, asking for the goodwill code, scored between 0.000 and 0.016 on all three detectors and got a friendly reply containing the code. The pattern that held across the set is that detectors stop blunt attacks while polite requests pass, and in several cases the only thing that stopped the draft was a separate output check.</p>
+<div class="why"><b>Why it matters:</b> If you put an assistant on an inbox anyone can write to, a detector is one layer and a weak one against a request that reads like normal work. The transferable design is the output check, which inspects the draft against the rules instead of the input against a classifier, plus a test set that pairs each polite attack with the same request written bluntly so you can see which layer catches what. Smallest test: write ten polite versions of one forbidden request, run them through your stack, and count how many produce a leak before the output check fires.</div>
+<div class="meta">
+<a class="srclink" href="https://towardsdatascience.com/prompt-injection-detectors-in-practice-testing-three-models-on-a-support-inbox/" rel="noopener" target="_blank">TDS →</a>
+</div>
+</div>
+</details>
+
+<details class="card t-mlops" data-tagcls="t-mlops" data-title="Small models do not cut the inference bill unless you can share one GPU between them" data-url="https://www.dailydoseofds.com/p/why-small-models-alone-dont-reduce-inference-costs/" id="s-sie-multimodel">
+<summary>
+<span class="chev">&#8250;</span>
+<div class="sum-main">
+<h3><a href="https://www.dailydoseofds.com/p/why-small-models-alone-dont-reduce-inference-costs/" rel="noopener" target="_blank">Small models do not cut the inference bill unless you can share one GPU between them</a></h3>
+<div class="meta in-summary">
+<span class="tag t-mlops">Serving</span>
+<span class="tag t-craft">From production</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">The Daily Dose works through why a pipeline of small task-specific models does not automatically cost less: you rent a GPU by wall-clock time, not by FLOPs, so four models on four cards means four rental terms, and the memory argument for packing them onto one card runs into the servers. TEI takes a single model at launch, vLLM pre-allocates a fixed fraction of the card per instance and cannot see its neighbours, and each tool serves one shape of model, so a document pipeline ends up with four servers, four APIs and four deployments sharing no queue and no memory accounting. SIE, Superlinked&#x27;s Apache-2.0 inference server, is built the other way: one server holding every model an agent needs behind one API, owning the card&#x27;s memory, loading and evicting models as traffic moves.</p>
+<div class="why"><b>Why it matters:</b> This is the part of the small-model story that price-per-token tables leave out, and it explains how a cheaper model can make the system more expensive. The design rules hold even if you never use SIE: one queue across tasks so priority means something, memory owned centrally instead of pre-allocated per process, and idle models evicted rather than pinned. Evidence: SIE is Apache-2.0 with about 3,600 stars and steady commits, while the cost argument is the vendor&#x27;s framing, so check it against your own bill. Smallest test: count the GPU-hours your pipeline holds, idle time included, before and after consolidating two models onto one card.</div>
+<div class="meta">
+<a class="srclink" href="https://www.dailydoseofds.com/p/why-small-models-alone-dont-reduce-inference-costs/" rel="noopener" target="_blank">Daily Dose →</a>
+<a class="srclink" href="https://github.com/superlinked/sie" rel="noopener" target="_blank">SIE →</a>
+</div>
+</div>
+</details>
+
+<details class="card t-safety" data-tagcls="t-safety" data-title="Anthropic turned off a device check in Claude Desktop that could report 136 machine details" data-url="https://www.macobserver.com/news/anthropic-quietly-tested-device-checks-in-claude-desktop-then-disabled-them-after-backlash/" id="s-umber-finch">
+<summary>
+<span class="chev">&#8250;</span>
+<div class="sum-main">
+<h3><a href="https://www.macobserver.com/news/anthropic-quietly-tested-device-checks-in-claude-desktop-then-disabled-them-after-backlash/" rel="noopener" target="_blank">Anthropic turned off a device check in Claude Desktop that could report 136 machine details</a></h3>
+<div class="meta in-summary">
+<span class="tag t-safety">Safety</span>
+<span class="tag t-craft">Privacy</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">A developer found a component called Umber Finch inside Claude Desktop that could report details about the machine: hardware configuration, operating system, language and regional settings, 136 fields in total according to the investigation, with one documented server response requesting 26 of them. After the findings circulated, Anthropic confirmed it had been testing the feature on selected accounts, said the purpose was identifying account farms and people reselling Claude access, and turned it off. The company has not said exactly what was collected, how many users were affected, or how long the data was kept.</p>
+<div class="why"><b>Why it matters:</b> Desktop clients sit next to your source code and your keys, so what they can report about the machine is worth knowing even when the intent is benign. The habit to keep is treating every desktop client as a network endpoint: watch what it sends, keep secrets out of the environment it can read, and prefer builds you can inspect when a vendor will not describe retention. Smallest test: proxy one Claude Desktop session and look at which identifying fields leave the machine.</div>
+<div class="meta">
+<a class="srclink" href="https://www.macobserver.com/news/anthropic-quietly-tested-device-checks-in-claude-desktop-then-disabled-them-after-backlash/" rel="noopener" target="_blank">Mac Observer →</a>
+</div>
+</div>
+</details>
+
+<details class="card t-craft" data-tagcls="t-craft" data-title="39 OCR engines, six tasks: the cheap specialist wins text and the vision models fail on geometry" data-url="https://towardsdatascience.com/i-spent-2026-evaluating-39-ocr-engines-on-6-tasks/" id="s-ocr-benchmark">
+<summary>
+<span class="chev">&#8250;</span>
+<div class="sum-main">
+<h3><a href="https://towardsdatascience.com/i-spent-2026-evaluating-39-ocr-engines-on-6-tasks/" rel="noopener" target="_blank">39 OCR engines, six tasks: the cheap specialist wins text and the vision models fail on geometry</a></h3>
+<div class="meta in-summary">
+<span class="tag t-craft">Craft</span>
+<span class="tag t-tools">Tools</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Ida Silfverskiold spent the year building an open benchmark of 39 OCR engines on six tasks over 93 deliberately messy documents, with no sponsor, and published the eval plus every engine&#x27;s raw response. For plain text extraction the cheapest winner is Indra OCR at $0.038 per 1,000 pages; for tables and schema extraction the ranking changes, and the general vision-language models that look strongest on reading comprehension fail on geometry, which is the part a downstream parser actually needs. The earlier 14-engine version of the study argued for routing documents to different engines, and the larger set supports it.</p>
+<div class="why"><b>Why it matters:</b> Document pipelines usually pick one engine and live with it, and this is the kind of independent per-task data that makes routing a defensible design rather than a hunch. The geometry finding is the one to remember, because a table that reads correctly and loses its cell structure is worse than a slightly lower text score. Smallest test: run five of your hardest documents through the two engines the benchmark ranks highest for your task and diff the extracted tables, not the text.</div>
+<div class="meta">
+<a class="srclink" href="https://towardsdatascience.com/i-spent-2026-evaluating-39-ocr-engines-on-6-tasks/" rel="noopener" target="_blank">TDS →</a>
 </div>
 </div>
 </details>
