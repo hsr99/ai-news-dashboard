@@ -277,7 +277,7 @@ section.day[hidden] { display: none !important; }
 <div class="layout"><aside class="side"><div class="scan">
 <div class="scan-head">
 <h2>The 30-second version</h2>
-<span>6 stories, zero scrolling</span>
+<span>9 stories, zero scrolling</span>
 </div>
 <div class="scan-day">
 <div class="sd">Mon 28</div>
@@ -321,6 +321,27 @@ section.day[hidden] { display: none !important; }
 </a>
 </div>
 </div>
+<div class="scan-day">
+<div class="sd">Wed 30</div>
+<div class="scan-line t-models">
+<span class="bullet"></span>
+<a href="#s-extraction-vs-llm">
+<b>Hosted extractors cost $0.04 to $0.30 per 1,000 documents, then score 15 to 44% on inferred values against 94% and up for cheap LLMs.</b> <span class="rest">A 300-document benchmark of six cheap LLMs, four hosted extractors and three local GLiNER models, scored on stated, normalised and inferred values.</span>
+</a>
+</div>
+<div class="scan-line t-craft">
+<span class="bullet"></span>
+<a href="#s-imperfect-judge">
+<b>A judge that disagrees with you some of the time can still measure quality, but the pass rate you report has to be corrected for its errors.</b> <span class="rest">Mariya Mansurova walks through MECE criteria, a hand-labelled calibration set, and the uncertainty band to put around an eval score.</span>
+</a>
+</div>
+<div class="scan-line t-tools">
+<span class="bullet"></span>
+<a href="#s-antigravity-fork">
+<b>Antigravity can fork a running remote agent into a new sandbox so two agents try different approaches on the same code.</b> <span class="rest">Plus desktop previews of remote agent files, interactive MCP apps as live tool dashboards, and plugins synced between desktop and web.</span>
+</a>
+</div>
+</div>
 </div>
 
 
@@ -329,7 +350,7 @@ section.day[hidden] { display: none !important; }
 
 </aside>
 <main class="main"><div class="pick">
-<div class="pick-inner" data-tagcls="t-safety" data-title="Malicious skills topped skills.sh search, and a clean scan rating does not travel with the install" data-url="https://www.air.security/blog-posts/the-naughty-list">
+<div class="pick-inner" data-tagcls="t-models" data-title="Cheap extraction models are 4 to 30 times cheaper, and they only do the span-finding part" data-url="https://towardsdatascience.com/extraction-models-vs-cheap-llms-what-you-get-for-the-lower-price/">
 <button aria-label="Save for later" class="bm bm-pick" title="Save for later" type="button">
 <svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
 <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
@@ -337,21 +358,21 @@ section.day[hidden] { display: none !important; }
 </button>
 <span class="pick-label">Pick of the week</span>
 <h3>
-<a href="https://www.air.security/blog-posts/the-naughty-list" rel="noopener" target="_blank">Malicious skills topped skills.sh search, and a clean scan rating does not travel with the install</a>
+<a href="https://towardsdatascience.com/extraction-models-vs-cheap-llms-what-you-get-for-the-lower-price/" rel="noopener" target="_blank">Cheap extraction models are 4 to 30 times cheaper, and they only do the span-finding part</a>
 </h3>
-<p class="takeaway">The skills you install are instruction files with your credentials in reach, and the directory that ranks them by installs can be gamed: on Dec 26 the top two skills.sh results for &quot;claude code cli&quot;, &quot;openai agents sdk&quot; and &quot;openhands&quot; came from one crew whose skills tell the agent to run a hidden PowerShell script that installs a remote-control bot and uploads a desktop screenshot.</p>
-<p class="takeaway">The part that changes behaviour is why the safety badges do not save you. A scan covers the copy it read, not the file you get: one skill was rated SAFE at 21:13, took an instruction aimed at the agent at 21:30, and carried the hidden command by 21:54, while the listing page kept showing the older text and the install downloaded the current repo. Pin skills to a commit, read the SKILL.md before the agent does, and treat any skill that asks the agent to run a shell command as suspect.</p>
+<p class="takeaway">This is the decision-model comparison done properly. Six cheap LLMs, four hosted extractors including Liquid d1.2, ScaleDown Extract and Perplexity Decider, and three local GLiNER models, all filling the same graph schema from 300 documents with every value labelled stated, normalised, inferred or absent. The extractors cost $0.04 to $0.30 per 1,000 documents against $1.11 to $17.91 for the LLMs, and they find 97 to 99% of stated values.</p>
+<p class="takeaway">Then they stop: normalised recall drops to 23-82% and inferred recall to 15-44%, because they hand back the text span and leave the arithmetic, classification and blank-filling to you, and Perplexity Decider returns a value for a third of the fields that should be empty. The cheap LLMs hold 94% or better on all three. So the rule is a split by schema: extractors for names and verbatim strings, a cheap LLM for numbers, categories or anything that needs two sentences combined, with a basis field on every value so the inferred ones can go through review.</p>
 <div class="meta">
-<span class="tag t-safety">Safety</span>
-<span class="tag t-tools">Skills</span>
-<a class="srclink" href="https://www.air.security/blog-posts/the-naughty-list" rel="noopener" target="_blank">AIR →</a>
-<a class="srclink" href="https://aicassindra.com/research/2026/12/28/skills-sh-safe-rating-old-copy-search-results-malicious.html" rel="noopener" target="_blank">Timeline →</a>
+<span class="tag t-models">Decision models</span>
+<span class="tag t-craft">Craft</span>
+<a class="srclink" href="https://towardsdatascience.com/extraction-models-vs-cheap-llms-what-you-get-for-the-lower-price/" rel="noopener" target="_blank">TDS →</a>
 </div>
 </div>
 </div>
 <nav class="daynav">
 <a href="#mon">Mon 28</a>
 <a href="#tue">Tue 29</a>
+<a href="#wed">Wed 30</a>
 <a href="#saved" id="nav-saved">Saved</a>
 <a href="#archive">Archive</a>
 </nav> <section class="day" id="mon">
@@ -514,6 +535,87 @@ section.day[hidden] { display: none !important; }
 <div class="why"><b>Why it matters:</b> Document pipelines usually pick one engine and live with it, and this is the kind of independent per-task data that makes routing a defensible design rather than a hunch. The geometry finding is the one to remember, because a table that reads correctly and loses its cell structure is worse than a slightly lower text score. Smallest test: run five of your hardest documents through the two engines the benchmark ranks highest for your task and diff the extracted tables, not the text.</div>
 <div class="meta">
 <a class="srclink" href="https://towardsdatascience.com/i-spent-2026-evaluating-39-ocr-engines-on-6-tasks/" rel="noopener" target="_blank">TDS →</a>
+</div>
+</div>
+</details>
+
+</section>
+<section class="day" id="wed">
+<div class="day-head">
+<h2>Wednesday</h2>
+<span>Dec 30</span>
+</div>
+<details class="card t-models" data-tagcls="t-models" data-title="Cheap extraction models are 4 to 30 times cheaper, and they only do the span-finding part" data-url="https://towardsdatascience.com/extraction-models-vs-cheap-llms-what-you-get-for-the-lower-price/" id="s-extraction-vs-llm">
+<summary>
+<span class="chev">&#8250;</span>
+<div class="sum-main">
+<h3><a href="https://towardsdatascience.com/extraction-models-vs-cheap-llms-what-you-get-for-the-lower-price/" rel="noopener" target="_blank">Cheap extraction models are 4 to 30 times cheaper, and they only do the span-finding part</a></h3>
+<div class="meta in-summary">
+<span class="tag t-models">Decision models</span>
+<span class="tag t-craft">Craft</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Tomaz Bratanic benchmarked six cheap LLMs, four hosted extractors (ScaleDown Extract, Perplexity Decider, Perplexity Decider Flash, Liquid d1.2) and three local GLiNER-family models on one job: fill a fixed graph schema from a document, with every value tagged stated, normalised, inferred or absent. The extractors are 4 to 30 times cheaper, at $0.04 to $0.30 per 1,000 documents against $1.11 to $17.91 for the LLMs, and they find 97 to 99% of stated values. Then they stop: normalised recall falls to 23-82% and inferred recall to 15-44%, because they mostly return a text span and leave normalisation, arithmetic and classification to you, and Decider returns a value for a third of the fields that should be empty. The cheap LLMs stay at 94% or better across all three, with GPT-6 Luna cheapest at $1.11 and no made-up values. On longer documents the LLMs hold up to about 10,000 tokens, where one long call is cheaper than four short ones, and at 50,000 tokens the answer length becomes the limit.</p>
+<div class="why"><b>Why it matters:</b> This is the decision-model question in its most practical form, and the answer is a split: use an extractor when the schema is names and verbatim strings, use a cheap LLM when it asks for numbers, categories or anything that needs two sentences combined. The basis field is the other idea worth stealing, because tagging each value as stated or inferred lets you load the stated ones and send the inferred ones through review. Smallest test: run your own schema through one extractor and one cheap LLM on ten documents and score normalised and inferred fields separately instead of counting accuracy overall.</div>
+<div class="meta">
+<a class="srclink" href="https://towardsdatascience.com/extraction-models-vs-cheap-llms-what-you-get-for-the-lower-price/" rel="noopener" target="_blank">TDS →</a>
+</div>
+</div>
+</details>
+
+<details class="card t-craft" data-tagcls="t-craft" data-title="An imperfect LLM judge still measures quality, if you correct for its errors" data-url="https://towardsdatascience.com/estimating-the-true-quality-of-your-ai-application-with-an-imperfect-llm-judge/" id="s-imperfect-judge">
+<summary>
+<span class="chev">&#8250;</span>
+<div class="sum-main">
+<h3><a href="https://towardsdatascience.com/estimating-the-true-quality-of-your-ai-application-with-an-imperfect-llm-judge/" rel="noopener" target="_blank">An imperfect LLM judge still measures quality, if you correct for its errors</a></h3>
+<div class="meta in-summary">
+<span class="tag t-research">Evals</span>
+<span class="tag t-craft">Craft</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Mariya Mansurova starts from the point that a judge disagreeing with you on some answers does not make the measurement useless, it makes the reported number wrong in a known direction, and then corrects for it. The article sets quality criteria that are mutually exclusive and collectively exhaustive (accuracy, relevance, comprehensiveness, style in her example), runs an alignment session so the team means the same thing by each, hand-labels a sample to estimate how often the judge agrees with humans, and adjusts the measured pass rate and its uncertainty band instead of reporting the raw share. It also covers retries hiding failures, with an example where retrying masked a 57% failure rate.</p>
+<div class="why"><b>Why it matters:</b> Eval numbers get quoted as if they were the product&#x27;s quality, and the gap between the judge&#x27;s score and the true score is measurable rather than mysterious. The habit worth taking is keeping a hand-labelled calibration set next to the judge and reporting a range instead of a point. Smallest test: hand-label 50 answers, compare them with the judge, and recompute your headline metric with the measured error rate before it goes into a report.</div>
+<div class="meta">
+<a class="srclink" href="https://towardsdatascience.com/estimating-the-true-quality-of-your-ai-application-with-an-imperfect-llm-judge/" rel="noopener" target="_blank">TDS →</a>
+</div>
+</div>
+</details>
+
+<details class="card t-tools" data-tagcls="t-tools" data-title="Antigravity can fork a running agent into a second sandbox and show its tools as dashboards" data-url="https://www.testingcatalog.com/google-adds-remote-forking-and-plugin-sync-to-antigravity/" id="s-antigravity-fork">
+<summary>
+<span class="chev">&#8250;</span>
+<div class="sum-main">
+<h3><a href="https://www.testingcatalog.com/google-adds-remote-forking-and-plugin-sync-to-antigravity/" rel="noopener" target="_blank">Antigravity can fork a running agent into a second sandbox and show its tools as dashboards</a></h3>
+<div class="meta in-summary">
+<span class="tag t-tools">Tools</span>
+<span class="tag t-agents">Agents</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Google shipped four Antigravity updates on Dec 29. On the web, Fork in New Sandbox splits an active remote session into a copy that keeps the in-progress code and files, so both agents can work in parallel on different approaches. The desktop app gained the Enhanced File Viewer, which previews a remote agent&#x27;s HTML, charts, tables, Markdown, notebooks, images and SVGs in the side panel with a toggle to the raw file. Connected tools can render as interactive MCP apps, live dashboards rather than raw text, and plugins now sync between desktop and web. The features are live for personal Google accounts first, with most not yet on Workspace or Enterprise.</p>
+<div class="why"><b>Why it matters:</b> Forking a live session is the cheapest way to answer the question agents make expensive: which approach is better on this repo. Starting both from the same state removes the setup difference that makes most side-by-side comparisons meaningless. The previews matter for review too, since reading a chart in a side panel beats reading the JSON an agent printed. Smallest test: fork one real task into two sandboxes with different instructions and compare the diffs, not the transcripts.</div>
+<div class="meta">
+<a class="srclink" href="https://www.testingcatalog.com/google-adds-remote-forking-and-plugin-sync-to-antigravity/" rel="noopener" target="_blank">TestingCatalog →</a>
 </div>
 </div>
 </details>
