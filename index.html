@@ -277,7 +277,7 @@ section.day[hidden] { display: none !important; }
 <div class="layout"><aside class="side"><div class="scan">
 <div class="scan-head">
 <h2>The 30-second version</h2>
-<span>9 stories, zero scrolling</span>
+<span>12 stories, zero scrolling</span>
 </div>
 <div class="scan-day">
 <div class="sd">Mon 28</div>
@@ -342,6 +342,27 @@ section.day[hidden] { display: none !important; }
 </a>
 </div>
 </div>
+<div class="scan-day">
+<div class="sd">Thu 31</div>
+<div class="scan-line t-rag">
+<span class="bullet"></span>
+<a href="#s-prolog-kb">
+<b>A pipeline where Claude only writes Prolog facts and queries scored 0.968 F1 against 0.861 for RAG over the top three passages, on 705 held-out questions.</b> <span class="rest">84 knowledge representations compared across five multi-hop corpora and three factuality benchmarks: what the query writer could see of the knowledge base mattered far more than the logic formalism.</span>
+</a>
+</div>
+<div class="scan-line t-tools">
+<span class="bullet"></span>
+<a href="#s-skills-library">
+<b>mattpocock/skills has 363,000 stars, 30,700 forks and 199 merged community pull requests, and installs as a plugin in Claude Code, Codex and Copilot.</b> <span class="rest">Twenty engineering skills (tdd, code-review, diagnosing-bugs, to-spec, to-tickets, prototype) and seven productivity ones, MIT-licensed small files you copy and edit, not a framework that owns the process.</span>
+</a>
+</div>
+<div class="scan-line t-inference">
+<span class="bullet"></span>
+<a href="#s-gemini-price">
+<b>Gemini 3.8 Flash and 3.6 Flash go from $0.75 to $1.50 per million input tokens and $3.75 to $7.50 output on January 1, 2027.</b> <span class="rest">The introductory pricing on the whole Flash line ends at once: context caching doubles to $0.15, the TTS models double, and the robotics vision endpoints go from $1.00 to $2.00 input.</span>
+</a>
+</div>
+</div>
 </div>
 
 
@@ -373,6 +394,7 @@ section.day[hidden] { display: none !important; }
 <a href="#mon">Mon 28</a>
 <a href="#tue">Tue 29</a>
 <a href="#wed">Wed 30</a>
+<a href="#thu">Thu 31</a>
 <a href="#saved" id="nav-saved">Saved</a>
 <a href="#archive">Archive</a>
 </nav> <section class="day" id="mon">
@@ -616,6 +638,87 @@ section.day[hidden] { display: none !important; }
 <div class="why"><b>Why it matters:</b> Forking a live session is the cheapest way to answer the question agents make expensive: which approach is better on this repo. Starting both from the same state removes the setup difference that makes most side-by-side comparisons meaningless. The previews matter for review too, since reading a chart in a side panel beats reading the JSON an agent printed. Smallest test: fork one real task into two sandboxes with different instructions and compare the diffs, not the transcripts.</div>
 <div class="meta">
 <a class="srclink" href="https://www.testingcatalog.com/google-adds-remote-forking-and-plugin-sync-to-antigravity/" rel="noopener" target="_blank">TestingCatalog →</a>
+</div>
+</div>
+</details>
+
+</section>
+<section class="day" id="thu">
+<div class="day-head">
+<h2>Thursday</h2>
+<span>Dec 31</span>
+</div>
+<details class="card t-rag" data-tagcls="t-rag" data-title="LLM-written Prolog beats RAG on multi-hop questions, and every answer comes with the facts it used" data-url="https://towardsdatascience.com/llm-written-prolog-knowledge-bases-beat-rag-0968-f1-to-0861/" id="s-prolog-kb">
+<summary>
+<span class="chev">&#8250;</span>
+<div class="sum-main">
+<h3><a href="https://towardsdatascience.com/llm-written-prolog-knowledge-bases-beat-rag-0968-f1-to-0861/" rel="noopener" target="_blank">LLM-written Prolog beats RAG on multi-hop questions, and every answer comes with the facts it used</a></h3>
+<div class="meta in-summary">
+<span class="tag t-rag">RAG</span>
+<span class="tag t-craft">Craft</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Sergiu Nistor restricts the language models to translation. A corpus encoder reads the text once and writes it down as Prolog facts and rules, a query writer turns each question into a single Prolog clause, and SWI-Prolog executes that clause, so no model composes the answer and every answer comes back with the facts and passages behind it. The study compares 84 representations (14 semantics, 3 levels of query grounding, facts with or without Horn rules) with Opus and Haiku 5.5 on five multi-hop corpora and three factuality benchmarks. On 705 held-out questions the pipeline reaches 0.968 F1 with Opus against 0.861 for RAG@3 and 0.791 closed-book, and 0.977 against 0.827 on MoreHopQA, a corpus never used for learning. Reliability moves more than the average: on FEVER the best representations get 2.2 to 4.4% wrong answers against 6.7% for RAG@3, on FACTS Grounding the best reaches 0.895 against 0.737, and with Opus every representation declines all nine unanswerable FaithEval questions. The biggest design lever is what the query writer can see: the full knowledge base scores 0.666 mean F1, a keyword search over it 0.633, and predicate declarations alone 0.462. Horn rules versus plain facts made almost no difference, 0.591 against 0.584. A rewriting loop that learns the formalism from its own failures adds 0.010 for Opus and 0.027 for Haiku, taking one Haiku property-graph run from 0.783 to 0.854 in two rounds.</p>
+<div class="why"><b>Why it matters:</b> If you run multi-hop questions over a corpus that changes slowly, this is a route to answers you can audit and correct one fact at a time, and the gap that shows up is in wrong answers rather than in averages. The finding that transfers even if you never write Prolog is the grounding one: an agent given only a schema of what exists writes far worse queries than one that can see or search the data. Smallest test: encode one small corpus as facts, answer 20 multi-hop questions you already have a RAG baseline for, and compare the share of wrong answers rather than the mean score.</div>
+<div class="meta">
+<a class="srclink" href="https://towardsdatascience.com/llm-written-prolog-knowledge-bases-beat-rag-0968-f1-to-0861/" rel="noopener" target="_blank">TDS →</a>
+</div>
+</div>
+</details>
+
+<details class="card t-tools" data-tagcls="t-tools" data-title="A 363,000-star skills library for real engineering now installs as one plugin in Claude Code, Codex and Copilot" data-url="https://github.com/mattpocock/skills" id="s-skills-library">
+<summary>
+<span class="chev">&#8250;</span>
+<div class="sum-main">
+<h3><a href="https://github.com/mattpocock/skills" rel="noopener" target="_blank">A 363,000-star skills library for real engineering now installs as one plugin in Claude Code, Codex and Copilot</a></h3>
+<div class="meta in-summary">
+<span class="tag t-tools">Tools</span>
+<span class="tag t-agents">Agents</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Matt Pocock&#x27;s repo holds the agent skills he uses for ordinary engineering work, written as small composable files rather than a process framework, and it has become the default place people copy agent behaviour from: 363,000 stars, 30,700 forks, 1,828 watchers, 247 open issues, 199 merged pull requests and commits as recent as Dec 28, so the forks are not just bookmarks. The skills are grouped into engineering (tdd, code-review, diagnosing-bugs, codebase-design, domain-modeling, implement-spec, improve-codebase-architecture, to-spec, to-tickets, prototype, research, retro, triage, pr) and productivity (grill-me, grilling, handoff, teach, writing-for-agents). You install one channel per agent, because installing both gives you every skill twice: claude plugin install mattpocock-skills@claude-plugins-official for Claude Code, codex plugin marketplace add mattpocock/skills then codex plugin add for Codex, and copilot plugin marketplace add then copilot plugin install for Copilot. Plugins update themselves; skills.sh copies editable files into your project that you then update by hand.</p>
+<div class="why"><b>Why it matters:</b> Most agent setups are a pile of prompts nobody else has read, and these are the same thing with the rough edges worn off by hundreds of contributors. The useful part is that they are small enough to read in a minute and fork rather than adopt whole, so you can take tdd or diagnosing-bugs and drop the rest. Smallest test: install the Claude Code plugin, run one skill on a real small task, and diff its behaviour against your usual prompt before copying anything into your own setup.</div>
+<div class="meta">
+<a class="srclink" href="https://github.com/mattpocock/skills" rel="noopener" target="_blank">GitHub →</a>
+</div>
+</div>
+</details>
+
+<details class="card t-inference" data-tagcls="t-inference" data-title="Gemini 3.8 and 3.6 Flash double in price on January 1" data-url="https://ai.google.dev/gemini-api/docs/pricing" id="s-gemini-price">
+<summary>
+<span class="chev">&#8250;</span>
+<div class="sum-main">
+<h3><a href="https://ai.google.dev/gemini-api/docs/pricing" rel="noopener" target="_blank">Gemini 3.8 and 3.6 Flash double in price on January 1</a></h3>
+<div class="meta in-summary">
+<span class="tag t-inference">Cost</span>
+<span class="tag t-models">Models</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Google&#x27;s own pricing page states the change row by row: Gemini 3.8 Flash and 3.6 Flash cost $0.75 per million input tokens and $3.75 per million output tokens through December 31, 2026, then $1.50 and $7.50 starting January 1, 2027. Context caching doubles with them, from $0.075 to $0.15 per million tokens, and cache storage from $0.50 to $1.00 per million tokens per hour. The rest of the Flash line follows: Gemini 3.8 Flash TTS goes from $0.50 to $1.00 input and $9 to $18 audio output, Flash-Lite TTS from $6 to $12 audio output, and the robotics vision endpoints from $1.00 to $2.00 input and $5.00 to $10.00 output. Separately, from January 12, 2027 cache writes on all Gemini 4 models cost 1.25x your tier&#x27;s base input rate. The batch API still halves the price, and the free tier is unchanged.</p>
+<div class="why"><b>Why it matters:</b> Any pipeline, agent loop or eval harness running on Flash doubles its bill tomorrow, and the cache and TTS line items double with it, so the cheap default in a config file is no longer the cheap option. Smallest test: take last month&#x27;s token counts, price them at the new rates, and compare against the same workload on a cheaper tier, batch mode or a local model before the change lands.</div>
+<div class="meta">
+<a class="srclink" href="https://ai.google.dev/gemini-api/docs/pricing" rel="noopener" target="_blank">Google pricing →</a>
 </div>
 </div>
 </details>
