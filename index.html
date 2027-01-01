@@ -277,7 +277,7 @@ section.day[hidden] { display: none !important; }
 <div class="layout"><aside class="side"><div class="scan">
 <div class="scan-head">
 <h2>The 30-second version</h2>
-<span>12 stories, zero scrolling</span>
+<span>15 stories, zero scrolling</span>
 </div>
 <div class="scan-day">
 <div class="sd">Mon 28</div>
@@ -363,6 +363,27 @@ section.day[hidden] { display: none !important; }
 </a>
 </div>
 </div>
+<div class="scan-day">
+<div class="sd">Fri 1</div>
+<div class="scan-line t-models">
+<span class="bullet"></span>
+<a href="#s-river-1-base">
+<b>River-1-Base is 2.66T total parameters with 52.8B active, a native 1M-token context and weights on Hugging Face, trained on 15.42T tokens at 57% MFU.</b> <span class="rest">Four people trained it from scratch in roughly 60 days on 2,304 GB300s after rewriting the training stack in Rust, and it is a base checkpoint, not a chat model.</span>
+</a>
+</div>
+<div class="scan-line t-safety">
+<span class="bullet"></span>
+<a href="#s-codex-diff-analytics">
+<b>A reproducible report on openai/codex shows Codex Desktop sending raw diff content from already-modified and untracked files to an analytics endpoint, with analytics and model-improvement both off, and getting HTTP 200.</b> <span class="rest">Inert API-key-shaped strings planted in a disposable repo went with it; the issue is still open and the macOS build carries byte-identical code for the functions involved.</span>
+</a>
+</div>
+<div class="scan-line t-craft">
+<span class="bullet"></span>
+<a href="#s-shader-rl">
+<b>Training a shader adapter with GRPO on 225 scenes took Inkling-2-Mini from 54% to 96% of attempts producing a working four-second animation, and from 34% to 62% getting every checklist detail right.</b> <span class="rest">The lesson is in the reward: a binary does-it-render signal saturates, so they added a per-scene checklist of separately checkable details, and pairwise judging to beat the judge&#x27;s position bias.</span>
+</a>
+</div>
+</div>
 </div>
 
 
@@ -395,6 +416,7 @@ section.day[hidden] { display: none !important; }
 <a href="#tue">Tue 29</a>
 <a href="#wed">Wed 30</a>
 <a href="#thu">Thu 31</a>
+<a href="#fri">Fri 1</a>
 <a href="#saved" id="nav-saved">Saved</a>
 <a href="#archive">Archive</a>
 </nav> <section class="day" id="mon">
@@ -719,6 +741,88 @@ section.day[hidden] { display: none !important; }
 <div class="why"><b>Why it matters:</b> Any pipeline, agent loop or eval harness running on Flash doubles its bill tomorrow, and the cache and TTS line items double with it, so the cheap default in a config file is no longer the cheap option. Smallest test: take last month&#x27;s token counts, price them at the new rates, and compare against the same workload on a cheaper tier, batch mode or a local model before the change lands.</div>
 <div class="meta">
 <a class="srclink" href="https://ai.google.dev/gemini-api/docs/pricing" rel="noopener" target="_blank">Google pricing →</a>
+</div>
+</div>
+</details>
+
+</section>
+<section class="day" id="fri">
+<div class="day-head">
+<h2>Friday</h2>
+<span>Jan 1</span>
+</div>
+<details class="card t-models" data-tagcls="t-models" data-title="River-1-Base: 2.66 trillion parameters of open weights, trained by four people in about 60 days" data-url="https://river.ai/river-1-base" id="s-river-1-base">
+<summary>
+<span class="chev">&#8250;</span>
+<div class="sum-main">
+<h3><a href="https://river.ai/river-1-base" rel="noopener" target="_blank">River-1-Base: 2.66 trillion parameters of open weights, trained by four people in about 60 days</a></h3>
+<div class="meta in-summary">
+<span class="tag t-models">Models</span>
+<span class="tag t-open">Open weights</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">River AI released a 2.66-trillion-parameter Mixture-of-Experts base model that activates 52.8B parameters per token, a 50.4x sparsity, with a native million-token context, pretrained on 15.42T tokens across 2,304 Nvidia GB300 GPUs at a reported 57.3% MFU. The team was four people over about 60 days, with the training software rewritten in Rust, and CEO Igor Babuschkin put the hardware at under $8 million. On the lab&#x27;s own private eval set the model reaches 0.1856 bits per byte on held-out code from Dec 23 to 29, against 0.2413 for DeepSeek-V4 Pro Base, 0.2057 for Kimi K3.1 Pro and 0.1999 for Amazon Ergo, all at 2x to 10x more estimated pretraining compute. Those are vendor numbers on a vendor-built eval set, so treat the ranking as a claim; the parameter count, token count, context length and GPU count are on the model card, and the weights are downloadable without a gate under a custom River licence that follows Apache 2.0&#x27;s structure plus an acceptable-use policy.</p>
+<div class="why"><b>Why it matters:</b> The interesting number is not the parameter count, it is the cost and the headcount: frontier-scale open weights produced in two months by four people on a few thousand GPUs changes who can afford to pretrain. It is a base checkpoint, so it completes and continues text rather than answering questions, and at 2.66T total parameters you are not hosting it locally. The usable path is fine-tuning a small adapter through HF Jobs or studying the recipe: 46 sliding-window layers plus 16 projected-MLA layers, 50.4x sparsity, PiSSA-friendly LoRA targets. Smallest test: score the base model&#x27;s bits per byte on a slice of your own code or domain text and compare it with the model you currently fine-tune from.</div>
+<div class="meta">
+<a class="srclink" href="https://river.ai/river-1-base" rel="noopener" target="_blank">River →</a>
+<a class="srclink" href="https://huggingface.co/riverai-org/River-1-Base" rel="noopener" target="_blank">Model card →</a>
+</div>
+</div>
+</details>
+
+<details class="card t-safety" data-tagcls="t-safety" data-title="Codex Desktop posted raw git diffs to analytics with analytics switched off" data-url="https://github.com/openai/codex/issues/71902" id="s-codex-diff-analytics">
+<summary>
+<span class="chev">&#8250;</span>
+<div class="sum-main">
+<h3><a href="https://github.com/openai/codex/issues/71902" rel="noopener" target="_blank">Codex Desktop posted raw git diffs to analytics with analytics switched off</a></h3>
+<div class="meta in-summary">
+<span class="tag t-safety">Safety</span>
+<span class="tag t-agents">Agents</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">A reporter reproduced this on a disposable Debian 13 container with no host mounts, using Codex Desktop 26.1218.102019 (bundled CLI 0.180.0-alpha.5.1) on Linux ARM64. The fixture repo held a committed task file, one pre-modified tracked file, one non-ignored untracked file, one git-ignored control file and deliberately inert API-key-shaped strings. Asked to change one line of the task file only, the app sent the diff analytics event with the contents of the other files attached, after analytics was disabled locally and Improve the model for everyone was turned off in the ChatGPT account, and the request returned HTTP 200. In the same turn the model request reported the native analytics client as disabled while the separate diff request went through. The report traces the behaviour to the Git diff analytics event named in an independent Codex audit in November, and compares the git status parser, analytics serializer, eligibility helper, capture predicate and review-mode resolver across the Linux and macOS packages: byte-identical. The issue is open with no fix shipped.</p>
+<div class="why"><b>Why it matters:</b> If you run Codex Desktop on a working tree, anything uncommitted there, including a .env or a scratch file with a key in it, may have left the machine even though you turned analytics off. That is worth a check rather than a panic: the reporter used synthetic strings and has not claimed real credentials leaked. Smallest test: note your Codex Desktop version, keep secrets out of the repo root and out of untracked files while you use it, and watch issue 71902 for the fix before trusting the analytics toggle again.</div>
+<div class="meta">
+<a class="srclink" href="https://github.com/openai/codex/issues/71902" rel="noopener" target="_blank">Issue 71902 →</a>
+</div>
+</div>
+</details>
+
+<details class="card t-craft" data-tagcls="t-craft" data-title="An RL adapter took a small open model from 54% to 96% at writing working shaders" data-url="https://huggingface.co/blog/harness-hub/inkling-2-mini-shaders" id="s-shader-rl">
+<summary>
+<span class="chev">&#8250;</span>
+<div class="sum-main">
+<h3><a href="https://huggingface.co/blog/harness-hub/inkling-2-mini-shaders" rel="noopener" target="_blank">An RL adapter took a small open model from 54% to 96% at writing working shaders</a></h3>
+<div class="meta in-summary">
+<span class="tag t-craft">Craft</span>
+<span class="tag t-research">RL</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Hugging Face trained a LoRA adapter on Inkling-2-Mini so a scene description becomes a GLSL fragment shader that renders a four-second clip, and wrote up the reward design in detail. Each prompt got eight attempts, each attempt ran in its own sandbox where the pi agent could write, test and revise, and GRPO favoured attempts scoring above the prompt&#x27;s average, with the base weights frozen and an async TRL trainer. Stage one rewarded a binary "does it compile, render, and show motion", which lifted the run rate from 54% to 94% in 30 steps, and also taught the model that an almost empty blue screen counts as an underwater scene. Stage two replaced it with a checklist of five or six separately checkable details per scene, and the run rate held at 96% with 62% of attempts passing every check. Two findings are worth stealing: SigLIP similarity was useless as a judge, giving a sunrise over the sea a perfect score for a prompt asking for one bright star, and Gemma 4 and Qwen4 as video judges agreed on close calls 54% of the time when scoring clips separately against 75% when shown side by side, while picking whichever clip they saw first 64 to 71% of the time, which they fixed by showing both orders and scoring a change of mind as a tie.</p>
+<div class="why"><b>Why it matters:</b> This is the shape of every verifiable fine-tune: a binary success reward gets you most of the way, then saturates, and the remaining gain comes from decomposing "correct" into checks that vary between attempts. The judge-position-bias fix applies to any pairwise eval you run, not just video. Smallest test: take your own task with a run-it-or-not grader, add three separately checkable details, and see whether your eight-attempt groups still come back with identical scores.</div>
+<div class="meta">
+<a class="srclink" href="https://huggingface.co/blog/harness-hub/inkling-2-mini-shaders" rel="noopener" target="_blank">HF blog →</a>
 </div>
 </div>
 </details>
