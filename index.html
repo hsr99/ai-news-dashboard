@@ -277,7 +277,7 @@ section.day[hidden] { display: none !important; }
 <div class="layout"><aside class="side"><div class="scan">
 <div class="scan-head">
 <h2>The 30-second version</h2>
-<span>15 stories, zero scrolling</span>
+<span>17 stories, zero scrolling</span>
 </div>
 <div class="scan-day">
 <div class="sd">Mon 28</div>
@@ -384,6 +384,21 @@ section.day[hidden] { display: none !important; }
 </a>
 </div>
 </div>
+<div class="scan-day">
+<div class="sd">Sat 2</div>
+<div class="scan-line t-tools">
+<span class="bullet"></span>
+<a href="#s-tinyasr">
+<b>tinyasr ships INT4 models at 30 to 38 MiB each covering 75 languages, at about 48 times realtime on a phone, 155 times on Apple Silicon and 65 times single-threaded in WebAssembly.</b> <span class="rest">Apache 2.0, around 120 MiB of RAM, streaming plus a second full-context pass, with punctuation, word timestamps, Silero VAD, end-of-turn detection and a 4 MiB language-ID model.</span>
+</a>
+</div>
+<div class="scan-line t-craft">
+<span class="bullet"></span>
+<a href="#s-kreflux-reward">
+<b>Kreflux-Reward-27B scores 79.33 on RewardBench 2 in one forward pass with zero generated tokens, up 4.12 points on its 9B sibling, at 9.75 answers per second on a single A100.</b> <span class="rest">It is a vision-stripped Qwen3.5-27B turned into a scalar classifier and trained on 7,023 human preference pairs; the scores are prompt-relative, not calibrated across prompts.</span>
+</a>
+</div>
+</div>
 </div>
 
 
@@ -417,6 +432,7 @@ section.day[hidden] { display: none !important; }
 <a href="#wed">Wed 30</a>
 <a href="#thu">Thu 31</a>
 <a href="#fri">Fri 1</a>
+<a href="#sat">Sat 2</a>
 <a href="#saved" id="nav-saved">Saved</a>
 <a href="#archive">Archive</a>
 </nav> <section class="day" id="mon">
@@ -823,6 +839,64 @@ section.day[hidden] { display: none !important; }
 <div class="why"><b>Why it matters:</b> This is the shape of every verifiable fine-tune: a binary success reward gets you most of the way, then saturates, and the remaining gain comes from decomposing "correct" into checks that vary between attempts. The judge-position-bias fix applies to any pairwise eval you run, not just video. Smallest test: take your own task with a run-it-or-not grader, add three separately checkable details, and see whether your eight-attempt groups still come back with identical scores.</div>
 <div class="meta">
 <a class="srclink" href="https://huggingface.co/blog/harness-hub/inkling-2-mini-shaders" rel="noopener" target="_blank">HF blog →</a>
+</div>
+</div>
+</details>
+
+</section>
+<section class="day" id="sat">
+<div class="day-head">
+<h2>Saturday</h2>
+<span>Jan 2</span>
+</div>
+<details class="card t-tools" data-tagcls="t-tools" data-title="Telegram put 75 languages of speech recognition into 30 MiB that runs in a browser" data-url="https://huggingface.co/TelegramMessenger/TinyASR" id="s-tinyasr">
+<summary>
+<span class="chev">&#8250;</span>
+<div class="sum-main">
+<h3><a href="https://huggingface.co/TelegramMessenger/TinyASR" rel="noopener" target="_blank">Telegram put 75 languages of speech recognition into 30 MiB that runs in a browser</a></h3>
+<div class="meta in-summary">
+<span class="tag t-tools">Tools</span>
+<span class="tag t-open">Open weights</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Telegram Messenger released tinyasr, a Rust library with INT4 Zipformer and Zapformer models (plus float32 checkpoints) that do multilingual speech recognition in 30 to 38 MiB per language pack, about 120 MiB resident. It runs at roughly 48 times realtime on a Galaxy Z Fold7, 155 times realtime on an Apple Silicon M5 Pro with four threads, and 65 times single-threaded in WebAssembly, so it works on a phone, on a desktop and in a browser tab with no server. Each pack streams live with a second full-context pass over finished audio, and output already carries punctuation, capitalisation, word timestamps, paragraph splitting for long text, Silero VAD, end-of-turn detection and a separate 4 MiB 78-language ID model that only listens to speech the VAD found. The repo was created on Dec 17 and now sits at 391,000 downloads and 4,459 likes, and the English model was replaced today with one the maintainers report as 25% more accurate. The speed and accuracy charts are the project&#x27;s own benchmarks, so treat them as vendor numbers until you run your own audio through it.</p>
+<div class="why"><b>Why it matters:</b> On-device speech recognition that fits in 30 MiB changes the design of anything with voice in it: no upload, no per-minute API bill, no round trip, and it runs in a browser tab. The VAD, timestamps, end-of-turn detection and language ID mean the awkward parts of a voice pipeline are already built. Smallest test: open the web demo, run five minutes of your own audio through it, and compare the transcript against whatever you use now before wiring in the C or Rust API.</div>
+<div class="meta">
+<a class="srclink" href="https://huggingface.co/TelegramMessenger/TinyASR" rel="noopener" target="_blank">Model card →</a>
+<a class="srclink" href="https://github.com/dkaraush/tinyasr" rel="noopener" target="_blank">GitHub →</a>
+</div>
+</div>
+</details>
+
+<details class="card t-craft" data-tagcls="t-craft" data-title="A 25.6B single-pass reward model scores 79.3 on RewardBench 2, ahead of 70B scorers and Opus 4 as a judge" data-url="https://huggingface.co/blog/Kreflux/kreflux-reward-27b" id="s-kreflux-reward">
+<summary>
+<span class="chev">&#8250;</span>
+<div class="sum-main">
+<h3><a href="https://huggingface.co/blog/Kreflux/kreflux-reward-27b" rel="noopener" target="_blank">A 25.6B single-pass reward model scores 79.3 on RewardBench 2, ahead of 70B scorers and Opus 4 as a judge</a></h3>
+<div class="meta in-summary">
+<span class="tag t-craft">Evals</span>
+<span class="tag t-open">Open weights</span>
+</div>
+</div>
+<button aria-label="Save for later" class="bm" title="Save for later" type="button">
+<svg fill="none" height="17" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+</svg>
+</button>
+</summary>
+<div class="card-body">
+<p class="takeaway">Kreflux took Qwen3.5-27B, removed the vision tower, replaced the language head with a single linear projection to one scalar, and trained a rank-32 LoRA for two epochs (439 steps) on 7,023 human-ranked preference pairs from the HelpSteer2 subset of Skywork-Reward-Preference-80K, with a Bradley-Terry ranking loss. The result scores 79.33 on RewardBench 2, up from 75.21 for the same recipe at 9B, with gains in all six categories and no regressions, and it runs the full 1,865-question suite in 920 seconds on one A100 at 9.75 answers per second. The authors compare it against generative judges: above Claude Opus 4 (76.48), within 0.15 points of Gemini 2.5 Pro (79.48), and ahead of 70B scalar reward models, which is the point of a single prefill pass with no decoding, no parser and no verdict extraction to break. The 48 GatedDeltaNet layers keep long agent traces inside the 262,144-token context cheaply. Two caveats: these are the vendor&#x27;s own numbers on a three-day-old release with 536 downloads, and the output is an unbounded logit, so it ranks candidates for the same prompt and is not a calibrated quality score across prompts.</p>
+<div class="why"><b>Why it matters:</b> If you judge with a generative model, you pay for reasoning tokens, wait for variable latency and then parse a verdict out of prose. A scalar reward model collapses that to one prefill pass, which is the cheap half of any eval or Best-of-N loop. The prompt-relative caveat is the trap: use it to rank candidates for one prompt, not to compare scores between prompts. Smallest test: score 200 pairs you have already labelled, check agreement with your labels, then compare the cost and latency against the judge you run today.</div>
+<div class="meta">
+<a class="srclink" href="https://huggingface.co/blog/Kreflux/kreflux-reward-27b" rel="noopener" target="_blank">HF blog →</a>
+<a class="srclink" href="https://huggingface.co/Kreflux-AI/Kreflux-Reward-27B" rel="noopener" target="_blank">Model card →</a>
 </div>
 </div>
 </details>
